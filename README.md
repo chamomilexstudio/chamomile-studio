@@ -6,6 +6,6 @@ The main pages live at the repository root. Journal entries and curated links li
 
 ## Design
 
-The homepage centers a slim photograph over a softly washed background. The sideways links and wordmark face inward from opposite sides, with the gammadion centered between the two words.
+The homepage centers a slim photograph over a softly washed background. The wordmark sits on the left and the links on the right. Both read from bottom to top, with the gammadion centered between the two words of the wordmark.
 
 Inner pages use a centered, left-aligned reading column and a single menu in the footer. Keep the warm paper, serif type, thin gold seam, and forest-green notes. Set archival photo captions beside their images on wider screens and below them on phones.

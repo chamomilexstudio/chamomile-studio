@@ -216,7 +216,7 @@ footer nav a[aria-current="page"] {
   }
 }
 
-/* ---- Home page: centered photograph with opposing text ---- */
+/* ---- Home page: centered photograph with sideways text ---- */
 
 .home-page {
   background-image: linear-gradient(
@@ -250,24 +250,21 @@ footer nav a[aria-current="page"] {
 .home-nav {
   writing-mode: vertical-rl;
   white-space: nowrap;
-}
-
-.home-wordmark {
-  grid-area: 1 / 3;
-  margin: 0;
-  font-size: clamp(1.25rem, 2.5vw, 1.75rem);
   transform: rotate(180deg);
 }
 
+.home-wordmark {
+  margin: 0;
+  font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+}
+
 .home-photo {
-  grid-area: 1 / 2;
   width: clamp(3.25rem, 7.5vw, 5.5rem);
   height: clamp(19rem, 64svh, 33rem);
   object-fit: cover;
 }
 
 .home-nav {
-  grid-area: 1 / 1;
   display: flex;
   align-items: center;
   flex-direction: column;
