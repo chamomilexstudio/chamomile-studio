@@ -168,7 +168,7 @@ img {
 
 a.wordmark:hover { color: var(--ember); }
 
-.gammadion {
+.chamomile-mark {
   width: 0.9em;
   height: 0.9em;
 }
@@ -516,3 +516,16 @@ blockquote .attribution {
 }
 
 a:focus-visible { outline: 2px solid var(--ember); outline-offset: 3px; }
+
+/* Small screens and short viewports: retain the photograph, make navigation legible. */
+@media (max-width: 540px), (max-height: 510px) {
+  .home-composition { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .home-wordmark, .home-nav { writing-mode: horizontal-tb; white-space: normal; }
+  .home-nav { transform: none; width: 100%; }
+  .home-nav-group { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem .75rem; }
+  .home-photo { width: clamp(4rem, 15vw, 5.5rem); height: clamp(12rem, 43svh, 20rem); }
+  .home-nav a { min-width: 2.75rem; min-height: 2.75rem; }
+}
+.timeline dt { font-family: var(--font-mono); color: var(--forest); font-size: .85rem; margin-top: 1rem; }
+.timeline dd { margin: .25rem 0 1rem; }
+@media (prefers-reduced-motion: reduce) { a { transition: none; } }
