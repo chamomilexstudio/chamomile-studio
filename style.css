@@ -200,99 +200,79 @@ footer nav {
   gap: 0.4rem 1.3rem;
 }
 
-/* ---- Home page: milk strip ---- */
-
-.milk-strip {
-  position: fixed;
-  top: 0;
-  right: 8vw;
-  width: 0.65in;
-  height: 100vh;
-  background-image: url('assets/images/web/milk-strip.jpg');
-  background-size: cover;
-  background-position: center;
-  opacity: 0.92;
-}
-
-@media (max-width: 1000px) {
-  .milk-strip {
-    display: none;
-  }
-}
-
-/* ---- Home page: jo-ha-kyū (quiet → development → close) ---- */
+/* ---- Home page: centered photograph with opposing text ---- */
 
 .home {
   min-height: 100vh;
   min-height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 34rem);
+  place-content: center;
+  gap: 1.25rem;
+  padding: clamp(1.5rem, 4vw, 2.5rem) 1.5rem;
+}
+
+.home-composition {
+  display: grid;
+  grid-template-columns: minmax(2.75rem, 1fr) auto minmax(2.75rem, 1fr);
+  align-items: center;
+  justify-items: center;
+}
+
+.home-wordmark,
+.home-nav {
   display: flex;
-  flex-direction: column;
-  justify-content: center;
-  max-width: 38rem;
-  margin: 0 auto 0 var(--gutter);
-  padding: 3rem 1.5rem 3rem 0;
-}
-
-.home-beat {
-  animation: rise 0.45s ease both;
-}
-
-@keyframes rise {
-  from { transform: translateY(4px); }
-  to { transform: translateY(0); }
+  align-items: center;
+  writing-mode: vertical-rl;
+  white-space: nowrap;
 }
 
 .home-wordmark {
+  gap: 0.45em;
+  margin: 0;
+  color: var(--ink);
+  font: 400 clamp(1.25rem, 2.5vw, 1.75rem)/1.25 var(--font-display);
+  letter-spacing: 0.04em;
+}
+
+.home-photo {
+  width: auto;
+  height: clamp(25rem, 71svh, 37rem);
+  max-width: none;
+}
+
+.home-nav {
+  gap: 0.2rem;
+  transform: rotate(180deg);
+  font: 400 clamp(0.75rem, 0.625rem + 0.4vw, 0.875rem)/1.4 var(--font-mono);
+}
+
+.home-nav a {
   display: inline-flex;
   align-items: center;
-  gap: 0.4em;
-  font-family: var(--font-display);
-  font-size: 1.3rem;
-  letter-spacing: 0.03em;
-  color: var(--ink-soft);
+  justify-content: center;
+  min-inline-size: 2.75rem;
+  min-block-size: 2.75rem;
+  padding-inline: 0.2rem;
 }
 
-.home-wordmark .gammadion {
-  width: 0.75em;
-  height: 0.75em;
+.home-greeting {
+  text-align: center;
 }
 
-/* beat 2 — one line of development */
+.home-greeting .seam {
+  width: 4.5rem;
+  margin: 0 auto 0.75rem;
+}
+
 .home-line {
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 5vw, 3.25rem);
-  line-height: 1.24;
-  color: var(--ink);
-  margin: 1.5rem 0 0;
-  max-width: 23ch;
-  animation-delay: 0.08s;
-}
-
-.home-line .gammadion {
-  width: 0.8em;
-  height: 0.8em;
-}
-
-/* beat 3 — fast close into nav */
-.home-nav {
-  margin-top: 2.5rem;
-  animation-delay: 0.16s;
-}
-
-.home-nav .seam {
-  margin: 0 0 1.5rem;
-}
-
-.home-nav nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem 1.25rem;
-  font-family: var(--font-mono);
-  font-size: 0.95rem;
+  max-width: 32ch;
+  margin: 0 auto;
+  font: 400 clamp(1.125rem, 2.4vw, 1.375rem)/1.35 var(--font-body);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .home-beat { animation: none; }
+  html { scroll-behavior: auto; }
   .gammadion { animation: none; }
 }
 
@@ -478,8 +458,6 @@ blockquote .attribution {
     margin: 0 auto;
     padding: 2rem 1.5rem 3.5rem;
   }
-
-  .home { margin: 0; padding: 2rem 1.5rem; }
 }
 
 @media (max-width: 380px) {
@@ -490,7 +468,6 @@ blockquote .attribution {
 
 @media (pointer: coarse) {
   .site-nav a,
-  .home-nav a,
   footer nav a {
     display: inline-flex;
     align-items: center;
