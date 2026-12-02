@@ -245,6 +245,7 @@ footer nav a[aria-current="page"] {
 .home-wordmark {
   margin: 0;
   font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+  transform: rotate(180deg);
 }
 
 .home-photo {
@@ -259,7 +260,6 @@ footer nav a[aria-current="page"] {
   align-items: center;
   flex-direction: column;
   gap: var(--space-small);
-  transform: rotate(180deg);
   font: 400 clamp(0.75rem, 0.625rem + 0.4vw, 0.875rem)/1.4 var(--font-mono);
 }
 
