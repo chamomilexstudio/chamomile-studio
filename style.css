@@ -206,7 +206,7 @@ footer nav a[aria-current="page"] {
   }
 }
 
-/* ---- Home page: centered photograph with sideways text ---- */
+/* ---- Home page: centered photograph with inward-facing text ---- */
 
 .home-page {
   background-image: linear-gradient(
@@ -240,7 +240,6 @@ footer nav a[aria-current="page"] {
 .home-nav {
   writing-mode: vertical-rl;
   white-space: nowrap;
-  transform: rotate(180deg);
 }
 
 .home-wordmark {
@@ -252,6 +251,7 @@ footer nav a[aria-current="page"] {
   width: clamp(3.25rem, 7.5vw, 5.5rem);
   height: clamp(19rem, 64svh, 33rem);
   object-fit: cover;
+  object-position: 52% center;
 }
 
 .home-nav {
@@ -259,6 +259,7 @@ footer nav a[aria-current="page"] {
   align-items: center;
   flex-direction: column;
   gap: var(--space-small);
+  transform: rotate(180deg);
   font: 400 clamp(0.75rem, 0.625rem + 0.4vw, 0.875rem)/1.4 var(--font-mono);
 }
 
