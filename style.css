@@ -13,6 +13,7 @@
   --gold: #AD7F35;
   --ember: #903E32;
   --moss: #47563E;
+  --forest: #446254;
   --border: #DFD8C6;
 
   --font-display: 'Shippori Mincho', serif;
@@ -207,12 +208,14 @@ a.wordmark:hover { color: var(--ember); }
   place-items: center;
   min-height: 2.75rem;
   padding-inline: 0.125rem;
+  color: var(--forest);
   text-align: center;
 }
 
+.site-nav a:hover,
 .site-nav a[aria-current="page"],
 footer a[aria-current="page"] {
-  color: var(--ink);
+  color: var(--ember);
   text-decoration-thickness: 0.1em;
 }
 
@@ -432,11 +435,33 @@ footer nav {
   width: 100%;
 }
 
+.gallery-portrait img {
+  max-width: 22rem;
+  margin-inline: auto;
+}
+
 figcaption {
   margin-top: 0.5rem;
   font: 400 0.8125rem/1.5 var(--font-mono);
-  color: var(--ink-faint);
+  color: var(--forest);
   text-align: center;
+}
+
+@media (min-width: 48rem) {
+  .gallery-portrait {
+    display: grid;
+    grid-template-columns: 1fr minmax(0, 22rem) 1fr;
+    gap: 1.25rem;
+    align-items: center;
+  }
+
+  .gallery-portrait img { grid-column: 2; }
+
+  .gallery-portrait figcaption {
+    grid-column: 3;
+    margin-top: 0;
+    text-align: start;
+  }
 }
 
 .gallery {
