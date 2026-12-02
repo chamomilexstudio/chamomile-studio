@@ -11,16 +11,16 @@
   --ink-soft: #58524A;
   --ink-faint: #685F52;
   --gold: #AD7F35;
-  --ember: #9C3B2E;
+  --ember: #903E32;
   --moss: #47563E;
   --border: #DFD8C6;
 
   --font-display: 'Shippori Mincho', serif;
   --font-body: 'EB Garamond', Georgia, serif;
-  --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+  --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
 
   --gutter: max(6vw, 1.5rem);
-  --measure: 42rem;
+  --measure: 65ch;
 }
 
 *, *::before, *::after {
@@ -37,8 +37,9 @@ body {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-body);
-  font-size: 1.15rem;
-  line-height: 1.7;
+  font-size: 1.25rem;
+  line-height: 1.6;
+  overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -51,7 +52,7 @@ body {
 
 .seam {
   height: 2px;
-  margin: 2.75rem 0;
+  margin: 2rem 0;
   background: linear-gradient(
     to right,
     var(--gold) 0 21%,
@@ -70,13 +71,18 @@ body {
 h1, h2, h3 {
   font-family: var(--font-display);
   font-weight: 400;
+  line-height: 1.25;
+}
+
+h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin-bottom: 1rem;
 }
 
 h2 {
-  font-size: 1.35rem;
+  font-size: 1.5rem;
   color: var(--ink-soft);
-  margin: 3rem 0 1rem;
-  letter-spacing: 0.02em;
+  margin: 2.5rem 0 0.75rem;
 }
 
 h3 {
@@ -99,13 +105,16 @@ small {
 }
 
 a {
-  color: var(--ink);
-  text-decoration-color: var(--gold);
+  color: var(--ember);
+  text-decoration-thickness: 0.06em;
   text-underline-offset: 3px;
   transition: color 0.2s ease;
 }
 
-a:hover { color: var(--ember); }
+a:hover {
+  color: var(--ink);
+  text-decoration-thickness: 0.1em;
+}
 
 img {
   max-width: 100%;
@@ -116,9 +125,13 @@ img {
 /* ---- Page layout — asymmetric, not centered ---- */
 
 .page {
-  max-width: var(--measure);
+  max-width: calc(var(--measure) + 1.5rem);
   margin: 0 auto 0 var(--gutter);
-  padding: 3.5rem 1.5rem 5rem 0;
+  padding: 3.5rem 1.5rem 4rem 0;
+}
+
+.page > footer {
+  margin-top: 2.5rem;
 }
 
 /* ---- Site header / nav (inner pages) ---- */
@@ -159,31 +172,25 @@ img {
 }
 
 .site-nav {
-  margin-top: 1.25rem;
+  margin-top: 0.8rem;
   font-family: var(--font-mono);
-  font-size: 0.82rem;
-  letter-spacing: 0.02em;
+  font-size: 0.875rem;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem 1.3rem;
+  gap: 0.25rem 1rem;
 }
 
-.site-nav a {
-  text-decoration: none;
-  color: var(--ink-soft);
-}
-
-.site-nav a:hover { color: var(--ember); }
-
-.site-nav a.current {
-  color: var(--ember);
+.site-nav a[aria-current="page"],
+footer a[aria-current="page"] {
+  color: var(--ink);
+  text-decoration-thickness: 0.1em;
 }
 
 /* ---- Footer (inner pages) ---- */
 
 footer {
   font-family: var(--font-mono);
-  font-size: 0.82rem;
+  font-size: 0.875rem;
   color: var(--ink-faint);
 }
 
@@ -192,13 +199,6 @@ footer nav {
   flex-wrap: wrap;
   gap: 0.4rem 1.3rem;
 }
-
-footer nav a {
-  text-decoration: none;
-  color: var(--ink-faint);
-}
-
-footer nav a:hover { color: var(--ember); }
 
 /* ---- Home page: milk strip ---- */
 
@@ -211,8 +211,6 @@ footer nav a:hover { color: var(--ember); }
   background-image: url('assets/images/web/milk-strip.jpg');
   background-size: cover;
   background-position: center;
-  border-left: 1px solid var(--gold);
-  border-right: 1px solid var(--gold);
   opacity: 0.92;
 }
 
@@ -226,27 +224,22 @@ footer nav a:hover { color: var(--ember); }
 
 .home {
   min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  max-width: 34rem;
+  max-width: 38rem;
   margin: 0 auto 0 var(--gutter);
-  padding: 3rem 1.5rem;
+  padding: 3rem 1.5rem 3rem 0;
 }
 
 .home-beat {
-  opacity: 0;
-  animation: rise 0.9s ease forwards;
+  animation: rise 0.45s ease both;
 }
 
 @keyframes rise {
-  from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-/* beat 1 — quiet opening */
-.home-quiet {
-  animation-delay: 0s;
+  from { transform: translateY(4px); }
+  to { transform: translateY(0); }
 }
 
 .home-wordmark {
@@ -267,12 +260,12 @@ footer nav a:hover { color: var(--ember); }
 /* beat 2 — one line of development */
 .home-line {
   font-family: var(--font-display);
-  font-size: clamp(1.5rem, 4vw, 2.1rem);
-  line-height: 1.45;
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.24;
   color: var(--ink);
   margin: 1.5rem 0 0;
-  max-width: 22ch;
-  animation-delay: 0.35s;
+  max-width: 23ch;
+  animation-delay: 0.08s;
 }
 
 .home-line .gammadion {
@@ -283,7 +276,7 @@ footer nav a:hover { color: var(--ember); }
 /* beat 3 — fast close into nav */
 .home-nav {
   margin-top: 2.5rem;
-  animation-delay: 0.85s;
+  animation-delay: 0.16s;
 }
 
 .home-nav .seam {
@@ -293,22 +286,13 @@ footer nav a:hover { color: var(--ember); }
 .home-nav nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 1.75rem;
+  gap: 0.4rem 1.25rem;
   font-family: var(--font-mono);
   font-size: 0.95rem;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
 }
-
-.home-nav a {
-  text-decoration: none;
-  color: var(--ink);
-}
-
-.home-nav a:hover { color: var(--ember); }
 
 @media (prefers-reduced-motion: reduce) {
-  .home-beat { animation: none; opacity: 1; }
+  .home-beat { animation: none; }
   .gammadion { animation: none; }
 }
 
@@ -348,25 +332,52 @@ footer nav a:hover { color: var(--ember); }
 
 /* ---- Gallery ---- */
 
+.gallery-page {
+  max-width: 58rem;
+}
+
+.gallery-page > main > p,
+.gallery-page .site-header,
+.gallery-page .seam {
+  max-width: var(--measure);
+}
+
 .gallery-section {
-  margin: 0 0 2.5rem;
+  margin: 0 0 3rem;
+}
+
+.gallery-feature {
+  margin-bottom: 1.5rem;
+}
+
+.gallery-feature img {
+  width: 100%;
+}
+
+figcaption {
+  margin-top: 0.5rem;
+  font: 400 0.8125rem/1.5 var(--font-mono);
+  color: var(--ink-faint);
 }
 
 .gallery {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
-  gap: 0.5rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.875rem;
   margin: 0.8rem 0;
 }
 
 .gallery img {
   width: 100%;
-  aspect-ratio: 1;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
-  transition: opacity 0.2s;
 }
 
-.gallery img:hover { opacity: 0.85; }
+@media (min-width: 860px) {
+  .gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
 
 /* ---- Quotes ---- */
 
@@ -375,22 +386,11 @@ footer nav a:hover { color: var(--ember); }
 }
 
 blockquote {
-  border-left: none;
+  border-left: 1px solid var(--border);
   padding-left: 1.25rem;
-  position: relative;
   margin: 1.5rem 0;
   font-style: italic;
   line-height: 1.8;
-}
-
-blockquote::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0.15em;
-  bottom: 0.15em;
-  width: 2px;
-  background: linear-gradient(to bottom, var(--gold) 0 40%, transparent 40% 55%, var(--gold) 55% 85%, var(--ember) 85% 88%, var(--gold) 88% 100%);
 }
 
 blockquote .attribution {
@@ -419,6 +419,26 @@ blockquote .attribution {
 
 .entries li:last-child { border-bottom: none; }
 
+.library-index li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.25rem 1rem;
+  padding: 0.5rem 0;
+}
+
+.library-index li:first-child {
+  border-top: 1px solid var(--border);
+}
+
+.library-index li:last-child {
+  border-bottom: 1px solid var(--border);
+}
+
+.resource-type {
+  font: 400 0.75rem/1.5 var(--font-mono);
+  color: var(--ink-faint);
+}
+
 .entry-date {
   font-family: var(--font-mono);
   font-size: 0.78rem;
@@ -432,10 +452,6 @@ blockquote .attribution {
 }
 
 /* ---- Blog article (single entry) ---- */
-
-.article {
-  max-width: var(--measure);
-}
 
 .article .meta {
   font-family: var(--font-mono);
@@ -453,30 +469,32 @@ blockquote .attribution {
   margin-bottom: 2.5rem;
   font-family: var(--font-mono);
   font-size: 0.82rem;
-  color: var(--ink-soft);
-  text-decoration: none;
 }
-
-.back-link:hover { color: var(--ember); }
 
 /* ---- Responsive ---- */
 
 @media (max-width: 640px) {
   .page {
     margin: 0 auto;
-    padding: 2.5rem 1.25rem 3.5rem;
+    padding: 2rem 1.5rem 3.5rem;
   }
 
-  .home { margin: 0; padding: 2rem 1.25rem; }
+  .home { margin: 0; padding: 2rem 1.5rem; }
+}
 
-  .home-nav a { padding-block: 0.4rem; }
-
-  .profile {
-    flex-direction: column;
+@media (max-width: 380px) {
+  .library-index li {
+    grid-template-columns: minmax(0, 1fr);
   }
+}
 
-  .gallery {
-    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+@media (pointer: coarse) {
+  .site-nav a,
+  .home-nav a,
+  footer nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
   }
 }
 
