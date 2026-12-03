@@ -13,3 +13,7 @@ Inner pages retain a warm paper tone and serif reading typography with restraine
 ## Content and privacy
 
 Chamomile is a personal portfolio, journal and photographic archive. Koliada is an independent developing initiative, not a subsidiary. Keep the full autobiography, private family records and internal organizational documents out of this public repository. Preserve historical entries and existing URLs. Before deployment, check rendered layouts, external links and photo metadata. Fonts remain externally hosted to preserve the current typography.
+
+## Release checks
+
+Run `python3 scripts/check-site.py` before review. See [deployment checklist](DEPLOYMENT.md) for the existing manual hosting workflow. The collected photo notes use optimized local WebP assets with source credits in the gallery.

@@ -1,30 +1,19 @@
-/* Prefer local editorial assets. A preview branch can use the credited Pexels
-   originals while those binary files are being added. Keep a readable fallback. */
+/* A quiet daily discovery, drawn exclusively from the existing public gallery. */
 (() => {
-  const root = document.body;
-  if (root.classList.contains('field-home')) {
-    const local = 'assets/images/editorial/pexels-ron-lach-10607995.webp';
-    const remote = 'https://images.pexels.com/photos/10607995/pexels-photo-10607995.jpeg?auto=compress&cs=tinysrgb&w=1600';
-    const image = new Image();
-    image.onload = () => root.style.setProperty('--forest-photograph', 'url("' + image.src + '")');
-    image.onerror = () => {
-      if (image.src !== remote) image.src = remote;
-      else image.onerror = null;
-    };
-    image.src = local;
-  }
-  document.querySelectorAll('img[data-pexels-fallback]').forEach(img => {
-    const fallback = () => {
-      const url = img.dataset.pexelsFallback;
-      if (url) {
-        delete img.dataset.pexelsFallback;
-        img.src = url;
-      } else {
-        img.removeEventListener('error', fallback);
-        img.closest('figure')?.setAttribute('hidden','');
-      }
-    };
-    img.addEventListener('error', fallback);
-    if (img.complete && !img.naturalWidth) fallback();
-  });
+  const note = document.querySelector('[data-little-thing]');
+  if (!note) return;
+  const photos = [
+    ['assets/images/web/Duck.webp', 'Duck'],
+    ['assets/images/web/Phrog.webp', 'Frog'],
+    ['assets/images/web/gas-station-cat.webp', 'Gas station cat'],
+    ['assets/images/web/water.webp', 'Water'],
+    ['assets/images/web/Kitty.webp', 'Kitten']
+  ];
+  const day = Math.floor(Date.now() / 86400000);
+  const [src, caption] = photos[day % photos.length];
+  const image = note.querySelector('img');
+  const text = note.querySelector('figcaption');
+  image.src = src;
+  image.alt = caption;
+  text.textContent = caption + ' · a little thing from the gallery';
 })();
