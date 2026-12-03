@@ -11,8 +11,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=Shippori+Mincho:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script src="little-adventures.js" defer></script>
 </head>
-<body>
+<body class="section-quotes">
+  <a class="skip" href="#content">Skip to content</a>
 
   <div class="page">
 
@@ -22,13 +24,24 @@
         <img class="gammadion" src="gammadion.svg" alt="" width="16" height="16">
         <span>studio</span>
       </a>
+    <nav class="room-nav" aria-label="Main navigation">
+        <a href="about.html">about</a>
+        <a href="gallery.html">gallery</a>
+        <a href="quotes.html" class="current" aria-current="page">library</a>
+        <a href="blog.html">journal</a>
+        <a href="vocation.html">vocation</a>
+        <a href="projects.html">projects</a>
+        <a href="mailto:hello@chamomile.studio">contact</a>
+      
+      </nav>
     </header>
 
-    <main>
-    <h1>Library</h1>
+    <main id="content">
+    <p class="section-kicker">Reading / commonplace book</p><h1>Library</h1>
 
     <p>Quotes, sayings, and words worth keeping.</p>
-    <h2>Reading and resources</h2>
+    <nav class="section-index" aria-label="Library sections"><a href="#reading">Resources</a><a href="#desk">On my desk</a><a href="#interests">Reading interests</a><a href="#commonplace">Commonplace book</a></nav>
+    <h2 id="reading">Reading and resources</h2>
     <ul class="entries library-index">
       <li><a href="blog/links.html">Curated links</a><span class="resource-type">Web directory</span></li>
       <li><a href="blog/maxims.html">55 Maxims of the Christian Life</a><span class="resource-type">Audio &amp; transcript</span></li>
@@ -37,14 +50,14 @@
       <li><a href="https://brain.fm">Brain.fm</a><span class="resource-type">Listening</span></li>
     </ul>
 
-    <h2>On my desk</h2>
+    <h2 id="desk">On my desk</h2>
     <p class="section-description">Reading and listening from earlier versions of this site.</p>
     <ul class="entries library-index">
       <li><span><cite>The Northern Thebaid</cite>, on monastic saints of the Russian North</span><span class="resource-type">Colorado reading</span></li>
       <li><span>“Step” by Vampire Weekend, from <cite>Modern Vampires of the City</cite></span><span class="resource-type">2025 homepage</span></li>
     </ul>
 
-    <h2>Reading interests</h2>
+    <h2 id="interests">Reading interests</h2>
     <p class="section-description">A small selection of books to return to or explore; not a record of completed reading.</p>
     <h3>Learning and judgment</h3>
     <ul class="entries library-index">
@@ -67,7 +80,12 @@
       <li><span><cite>Unequal Childhoods</cite></span><span class="resource-type">Annette Lareau</span></li>
     </ul>
 
-    <h2>Commonplace book</h2>
+    <h2 id="commonplace">Commonplace book</h2>
+    <div class="little-adventure" data-commonplace>
+      <button type="button" class="adventure-button">Open to a random passage <span aria-hidden="true">↗</span></button>
+      <p class="adventure-note">A page at random, from this very commonplace book.</p>
+      <div class="drawn-passage" aria-live="polite" hidden></div>
+    </div>
 
     <!-- ======================== -->
     <!-- PHILOSOPHY               -->
@@ -174,6 +192,7 @@
     </main>
 
     <footer>
+      <a class="back-to-top" href="#content">↑ back to beginning</a>
       <nav aria-label="Footer">
         <a href="index.html">home</a>
         <a href="about.html">about</a>
