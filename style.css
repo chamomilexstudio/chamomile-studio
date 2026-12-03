@@ -4,25 +4,23 @@
    ============================ */
 
 :root {
-  --paper: #F3EFE6;
-  --ink: #221F1C;
-  --ink-soft: #58524A;
-  --ink-faint: #685F52;
-  --gold: #AD7F35;
-  --ember: #903E32;
-  --moss: #47563E;
-  --forest: #446254;
-  --border: #DFD8C6;
-
+  --paper: #f0ede4;
+  --ink: #252a25;
+  --ink-soft: #41473f;
+  --ink-faint: #555e51;
+  --gold: #9a6227;
+  --ember: #75392b;
+  --moss: #445c4c;
+  --forest: #304e3e;
+  --border: #c9cbbd;
   --font-display: 'Shippori Mincho', serif;
   --font-body: 'EB Garamond', Georgia, serif;
   --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
-
-  --measure: 62ch;
-  --space-small: 0.5rem;
-  --space-medium: 1rem;
-  --space-large: 1.5rem;
-  --space-section: 2.5rem;
+  --measure: 66ch;
+  --space-small: .65rem;
+  --space-medium: 1.15rem;
+  --space-large: 1.85rem;
+  --space-section: 3rem;
 }
 
 *, *::before, *::after {
@@ -204,93 +202,6 @@ footer nav a[aria-current="page"] {
   footer nav {
     grid-template-columns: repeat(8, minmax(0, 1fr));
   }
-}
-
-/* ---- Home page: centered photograph with inward-facing text ---- */
-
-.home-page {
-  background-image: linear-gradient(
-    to bottom,
-    rgb(243 239 230 / 76%),
-    rgb(243 239 230 / 72%) 55%,
-    rgb(243 239 230 / 82%)
-  ), url('assets/images/web/curtain-light.jpg');
-  background-position: 54% 60%;
-  background-size: cover;
-}
-
-.home {
-  min-height: 100vh;
-  min-height: 100svh;
-  display: grid;
-  grid-template-columns: minmax(0, 34rem);
-  place-content: center;
-  gap: var(--space-large);
-  padding: clamp(1.5rem, 4vw, 2.5rem) 1.5rem;
-}
-
-.home-composition {
-  display: grid;
-  grid-template-columns: minmax(2.75rem, 1fr) auto minmax(2.75rem, 1fr);
-  align-items: center;
-  justify-items: center;
-}
-
-.home-wordmark,
-.home-nav {
-  writing-mode: vertical-rl;
-  white-space: nowrap;
-}
-
-.home-wordmark {
-  margin: 0;
-  font-size: clamp(1.25rem, 2.5vw, 1.75rem);
-  transform: rotate(180deg);
-}
-
-.home-photo {
-  width: clamp(3.25rem, 7.5vw, 5.5rem);
-  height: clamp(19rem, 64svh, 33rem);
-  object-fit: cover;
-  object-position: 52% center;
-}
-
-.home-nav {
-  display: flex;
-  align-items: center;
-  flex-direction: column;
-  gap: var(--space-small);
-  font: 400 clamp(0.75rem, 0.625rem + 0.4vw, 0.875rem)/1.4 var(--font-mono);
-}
-
-.home-nav-group {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: clamp(4.25rem, 6vw, 5rem);
-  gap: var(--space-small);
-}
-
-.home-nav a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-inline-size: 2.75rem;
-  min-block-size: 2.75rem;
-  color: #602C24;
-}
-
-.home-nav a:hover { color: var(--ink); }
-
-.home-greeting {
-  text-align: center;
-}
-
-.home-greeting::before { margin-bottom: var(--space-medium); }
-
-.home-line {
-  max-width: 32ch;
-  margin: 0 auto;
-  font: 400 clamp(1.125rem, 2.4vw, 1.375rem)/1.35 var(--font-body);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -517,23 +428,8 @@ blockquote .attribution {
 
 a:focus-visible { outline: 2px solid var(--ember); outline-offset: 3px; }
 
-/* ---- Forest & faded paper — experimental review direction ---- */
-:root {
-  --paper: #e8e3d3;
-  --ink: #262c25;
-  --ink-soft: #41483d;
-  --ink-faint: #5d6253;
-  --gold: #b77830;
-  --ember: #6c362c;
-  --moss: #405843;
-  --forest: #354f3d;
-  --border: #c4c3af;
-  --measure: 65ch;
-  --space-small: .65rem;
-  --space-medium: 1.15rem;
-  --space-large: 1.85rem;
-  --space-section: 3rem;
-}
+/* ---- Interior typography and editorial details ---- */
+
 body {
   font-size: clamp(1.16rem, 1.1rem + .22vw, 1.32rem);
   line-height: 1.65;
@@ -559,56 +455,6 @@ h3 { font-size: 1.15rem; }
   width: 3rem;
   background: var(--gold);
 }
-.home-page {
-  --ink: #f1ead9;
-  --ink-soft: #d9d8c6;
-  --gold: #dda65a;
-  --ember: #f0c285;
-  background-color: #263d32;
-  background-image: linear-gradient(145deg, rgb(35 57 45 / 93%), rgb(25 39 32 / 94%)), url('assets/images/web/curtain-light.jpg');
-  background-position: 54% 60%;
-  background-size: cover;
-  color: var(--ink);
-}
-.home {
-  grid-template-columns: minmax(0, 40rem);
-  gap: clamp(1.4rem, 3vw, 2.5rem);
-  padding: clamp(1.25rem, 4vw, 3rem) 1.125rem;
-}
-.home-composition {
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-}
-.home-wordmark {
-  font-size: clamp(1.45rem, 3vw, 2rem);
-  font-weight: 400;
-  letter-spacing: .055em;
-  gap: .65em;
-  color: #f1ead9;
-}
-.home-wordmark .gammadion {
-  width: 1.45em;
-  height: 1.45em;
-  padding: 0;
-  background: none;
-  border-radius: 0;
-}
-.home-photo {
-  width: clamp(3.5rem, 9vw, 7rem);
-  height: clamp(18rem, 61svh, 35rem);
-  outline: 1px solid #c4a476;
-  outline-offset: 5px;
-}
-.home-nav { font-size: clamp(.78rem, .66rem + .35vw, .92rem); letter-spacing: .06em; }
-.home-nav-group { grid-auto-columns: clamp(3.8rem, 6vw, 5rem); }
-.home-nav a { color: #eadfcb; text-decoration-color: #b99b71; }
-.home-nav a:hover { color: #f4bc6b; }
-.home-line {
-  font: 400 italic clamp(1.35rem, 2.8vw, 1.8rem)/1.4 var(--font-body);
-  color: #f1ead9;
-  max-width: 30ch;
-}
-.home-greeting::before { margin-bottom: 1.3rem; }
-.home-page a:focus-visible { outline-color: #f0c285; }
 blockquote { border-left: 1px solid var(--gold); padding-left: 1.4rem; }
 figcaption { letter-spacing: .025em; }
 .gallery-feature img { border: 1px solid var(--border); }
@@ -618,30 +464,12 @@ figcaption { letter-spacing: .025em; }
 .archival-print figcaption span { color: var(--gold); }
 .gallery-section + .gallery-section { padding-top: 1.1rem; border-top: 1px solid var(--border); }
 .entries li { padding-block: .8rem; }
-@media (max-width: 390px) {
-  .home { padding-inline: .65rem; }
-  .home-photo { outline-offset: 3px; width: 3.4rem; }
-  .home-wordmark { font-size: 1.35rem; }
-  .home-nav { gap: .18rem; font-size: .72rem; letter-spacing: .01em; }
-  .home-nav-group { grid-auto-columns: 3.65rem; gap: .15rem; }
-  .home-nav a { min-block-size: 2.2rem; }
-}
+
 .archive-opening h2 { text-align: center; }
 .archive-opening { border-top: 1px solid var(--border); padding-top: 1.1rem; }
 
-/* ---- Editorial edition: different rooms, one visual language ---- */
-:root {
-  --paper: #f0ede4;
-  --ink: #252a25;
-  --ink-soft: #41473f;
-  --ink-faint: #555e51;
-  --gold: #9a6227;
-  --ember: #75392b;
-  --moss: #445c4c;
-  --forest: #304e3e;
-  --border: #c9cbbd;
-  --measure: 66ch;
-}
+/* ---- Section-specific editorial layouts ---- */
+
 body { font-size: clamp(1.17rem, 1.08rem + .32vw, 1.34rem); line-height:1.63; }
 h1 { font-weight:400; letter-spacing:-.04em; }
 h2 { color:var(--ink); font-weight:400; letter-spacing:-.025em; }
@@ -657,24 +485,6 @@ h3 { font-weight:500; letter-spacing:0; }
 .section-index { display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;justify-content:center;padding:.9rem 0;border-block:1px solid var(--border);margin:1.5rem 0 2.5rem;font:.75rem/1.5 var(--font-mono); }
 .section-index a { color:var(--forest); }
 :target { scroll-margin-top:2rem; }
-.edition-home {
-  background-color:#e0e2d5;
-  background-image:linear-gradient(to bottom, rgb(233 234 221 / 88%), rgb(217 222 207 / 92%)),url('assets/images/web/curtain-light.jpg');
-  --ink:#26352c;--ink-soft:#46554b;--gold:#89643b;--ember:#783d28;color:var(--ink);
-}
-.edition-home .home { grid-template-columns:minmax(0,41rem);gap:1.8rem; }
-.home-index-note { text-align:center;color:#425347;font:.82rem/1.6 var(--font-mono);margin:1rem auto 0;max-width:42ch; }
-.edition-home .home-composition { position:relative; border-block:1px solid #9fa89a; padding:clamp(1rem,3vw,2rem) 0; }
-.edition-home .home-wordmark { color:#23372b;font-size:clamp(1.35rem,2.9vw,2rem);font-weight:500;letter-spacing:.02em; }
-.edition-home .home-wordmark .gammadion { background:#304e3e;padding:.21em;border-radius:50%;width:1.55em;height:1.55em; }
-.edition-home .home-photo { outline:1px solid #6f7c6e;outline-offset:5px;width:clamp(3.7rem,8.7vw,6.5rem);height:clamp(17rem,57svh,32rem); }
-.edition-home .home-nav a { color:#334b3b;text-decoration: none;letter-spacing:.035em; }
-.edition-home .home-nav a:hover { text-decoration:underline; }
-.edition-home .home-line { font-style:normal;color:#26352c;max-width:32ch;font-size:clamp(1.35rem,2.75vw,1.85rem); }
-.edition-home .home-greeting::before { display:none; }
-.edition-home a:focus-visible { outline-color:#75392b; }
-.folio-mark { position:absolute;top:.5rem;left:.1rem;font:.65rem var(--font-mono);letter-spacing:.1em;color:#58675b; }
-
 /* About: an intimate letter, portrait and name form the opening. */
 .section-about .profile { flex-direction:row;align-items:center;text-align:left;justify-content:flex-start;border-block:1px solid var(--border);padding:1.4rem 0;gap:1.6rem; }
 .section-about .portrait { width:clamp(84px,18vw,124px);height:auto;aspect-ratio:1; }
@@ -709,7 +519,7 @@ h3 { font-weight:500; letter-spacing:0; }
 .section-article .article { max-width:64ch;margin-inline:auto; }
 .section-article .article ul,.section-article .article ol { padding-inline-start:1.5rem; }
 .section-article .article li { margin-block:.35rem; }
-/* Vocation: compact chronological field record, with no decorative photos. */
+/* Vocation: compact chronological field record. */
 .experience-record { border-left:1px solid var(--border);padding-left:1.35rem;margin-bottom:2rem; }
 .experience-record h3 { font:500 .82rem/1.6 var(--font-mono);color:var(--forest);position:relative; }
 .experience-record h3::before { content:'';position:absolute;left:-1.64rem;top:.55em;width:.55rem;height:.55rem;border-radius:100%;background:var(--gold); }
@@ -717,13 +527,7 @@ h3 { font-weight:500; letter-spacing:0; }
 /* Projects: each separate effort receives its own simple editorial entry. */
 .section-projects h2 { padding-top:1rem;border-top:1px solid var(--border); }
 .section-projects h2:first-of-type { margin-top:0; }
-@media(max-width:390px){
- .edition-home .home { padding-inline:.65rem;gap:1.25rem; }
- .edition-home .home-photo { width:3.4rem;outline-offset:3px; }
- .edition-home .home-wordmark { font-size:1.25rem; }
- .edition-home .home-nav a { letter-spacing:0; }
- .section-quotes .quote-section { padding:1rem; }
-}
+@media(max-width:390px){.section-quotes .quote-section {padding:1rem;}}
 
 /* ---- Shared wayfinding and a handful of quiet discoveries ---- */
 .site-header { margin-bottom:clamp(1.8rem,4vw,3rem); }
@@ -776,4 +580,26 @@ footer nav a:hover {text-decoration:underline;text-underline-offset:4px}
  .page {padding-inline:1.15rem;}
  .section-index {gap:.15rem .8rem;}
  .colophon-flower {gap:.7rem;}
+}
+
+/* Editorial refinements — quiet design, clear wayfinding. */
+.room-nav {font-size:.8rem;gap:.2rem clamp(.65rem,1.95vw,1.35rem);}
+.room-nav a {min-height:2.75rem}
+.page > main {min-width:0;}
+.section-about .profile {padding-block:1.25rem;gap:clamp(.8rem,3vw,1.4rem);}
+.section-about .profile p {font-size:clamp(1.2rem,3vw,1.5rem);}
+.section-about .portrait {width:clamp(84px,17vw,116px)}
+.between-homes .section-description {text-align:center;font-size:1rem;}
+.between-homes figcaption {text-align:center}
+.field-record-photo {margin:1.7rem auto 2.6rem;max-width:23rem;}
+.field-record-photo img {width:100%;max-height:24rem;object-fit:contain;}
+.field-record-photo figcaption {font-size:.76rem;}
+.project-note {font:.72rem/1.5 var(--font-mono);color:var(--forest);text-transform:uppercase;letter-spacing:.07em;margin:.1rem 0 .85rem;}
+.section-projects h2 {margin-bottom:.35rem;}
+.daily-note {margin-bottom:1.4rem;}
+.daily-note figure img {max-height:20rem;object-fit:contain;}
+@media(max-width:560px){
+ .room-nav {gap:.1rem .2rem;}
+ .room-nav a {flex:0 0 23%;font-size:.76rem;}
+ .section-index {justify-content:center;gap:.2rem .85rem;}
 }
