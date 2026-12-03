@@ -6,9 +6,9 @@ The main pages live at the repository root. Journal entries and curated links li
 
 ## Design
 
-The homepage centers a slim crop of the full milk photograph over a softly washed background. The wordmark on the left faces right and the links on the right face left, toward the photo. The botanical chamomile mark sits between the two words of the wordmark. Its legacy filename, `gammadion.svg`, is retained to keep existing references working.
+The homepage uses a centered, slim crop of the original milk photograph and inward-facing wordmark and navigation. A single botanical-mark button switches between dark Field Notebook and light curtain-photo backgrounds. Both modes share geometry, typography and spacing; no content is added or removed by toggling. The default is dark. Plain HTML, CSS and a tiny local script are sufficient.
 
-Inner pages use a centered, left-aligned reading column and a single menu in the footer. Keep the warm paper, serif type, still botanical mark, one short gold rule per page, and forest-green notes. Use even spacing between photos and center incomplete rows. Set archival photo captions beside their images on wider screens and below them on phones.
+Inner pages retain a warm paper tone and serif reading typography with restrained editorial variations. The navigation is accessible from the header and footer. Gallery and Library have section indexes, and Gallery, Library and Journal have optional small discoveries. Vocation and Projects remain practical and distinct. Preserve the existing public assets and historical URLs.
 
 ## Content and privacy
 

@@ -12,7 +12,8 @@
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=Shippori+Mincho:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="section-gallery">
+  <a class="skip" href="#content">Skip to content</a>
 
   <div class="page gallery-page">
 
@@ -22,13 +23,24 @@
         <img class="gammadion" src="gammadion.svg" alt="" width="16" height="16">
         <span>studio</span>
       </a>
+    <nav class="room-nav" aria-label="Main navigation">
+        <a href="about.html">about</a>
+        <a href="gallery.html" class="current" aria-current="page">gallery</a>
+        <a href="quotes.html">library</a>
+        <a href="blog.html">journal</a>
+        <a href="vocation.html">vocation</a>
+        <a href="projects.html">projects</a>
+        <a href="mailto:hello@chamomile.studio">contact</a>
+      
+      </nav>
     </header>
 
-    <main>
-    <h1>Gallery</h1>
+    <main id="content">
+    <p class="section-kicker">Photographs & collected images</p><h1>Gallery</h1>
 
     <p><em>Wabi-sabi</em> — the beauty in imperfection, impermanence, and the natural.</p>
 
+<nav class="section-index" aria-label="Gallery sections"><a href="#colorado-west">West</a><a href="#ohio">Ohio</a><a href="#iowa">Iowa</a><a href="#street">Street</a><a href="#film">Film</a><a href="#quiet">Quiet moments</a></nav>
     <!-- Colorado & the West -->
     <div class="gallery-section">
       <h2 id="colorado-west">colorado &amp; the west</h2>
@@ -51,7 +63,7 @@
 
     <!-- Ohio -->
     <div class="gallery-section">
-      <h2>ohio</h2>
+      <h2 id="ohio">ohio</h2>
       <figure class="gallery-feature gallery-portrait">
         <img src="assets/images/archives/galloway-portrait.webp" width="1365" height="1447" loading="lazy" alt="Self-portrait outside a building, framed by the sprocket holes of the film">
         <figcaption>Self-portrait<br>Galloway, Ohio<br>35 mm film</figcaption>
@@ -73,7 +85,7 @@
 
     <!-- Iowa -->
     <div class="gallery-section">
-      <h2>iowa</h2>
+      <h2 id="iowa">iowa</h2>
       <div class="gallery">
         <img loading="lazy" src="assets/images/web/Iowa.webp" alt="Iowa">
         <img loading="lazy" src="assets/images/web/iowa-dome.webp" alt="Iowa State Capitol Dome">
@@ -88,7 +100,7 @@
 
     <!-- Street & People -->
     <div class="gallery-section">
-      <h2>street & people</h2>
+      <h2 id="street">street & people</h2>
       <div class="gallery">
         <img loading="lazy" src="assets/images/web/couple-skaters.webp" alt="Couple skating">
         <img loading="lazy" src="assets/images/web/couple-skaters-2.webp" alt="Couple skating">
@@ -107,7 +119,7 @@
 
     <!-- Film -->
     <div class="gallery-section">
-      <h2>film</h2>
+      <h2 id="film">film</h2>
       <div class="gallery">
         <img loading="lazy" src="assets/images/web/self-dev-1.webp" alt="Self-developed film">
         <img loading="lazy" src="assets/images/web/self-dev-2.webp" alt="Self-developed film">
@@ -128,7 +140,7 @@
 
     <!-- Quiet moments -->
     <div class="gallery-section">
-      <h2>quiet moments</h2>
+      <h2 id="quiet">quiet moments</h2>
       <div class="gallery">
         <img loading="lazy" src="assets/images/web/water.webp" alt="Water">
         <img loading="lazy" src="assets/images/web/Serenity.webp" alt="Serenity">
@@ -151,9 +163,16 @@
 
     <p><small><a href="https://www.flickr.com/people/chamomilestudio/">More on Flickr</a></small></p>
 
+    <aside class="gallery-detour">
+      <details class="little-detour">
+        <summary>A very important interruption <span aria-hidden="true">✳</span></summary>
+        <figure><img src="assets/images/web/gas-station-cat.webp" alt="A cat at a gas station" width="320" loading="lazy"><figcaption>Gas Station Cat.</figcaption></figure>
+      </details>
+    </aside>
     </main>
 
     <footer>
+      <a class="back-to-top" href="#content">↑ back to beginning</a>
       <nav aria-label="Footer">
         <a href="index.html">home</a>
         <a href="about.html">about</a>

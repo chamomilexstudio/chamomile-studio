@@ -11,15 +11,19 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=Shippori+Mincho:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="home.css">
+  <script src="home.js" defer></script>
 </head>
-<body class="home-page">
+<body class="home-page field-home">
+  <div class="secret-background" aria-hidden="true"></div>
 
   <main class="home">
-
     <div class="home-composition">
       <p class="wordmark home-wordmark">
         <span>chamomile</span>
-        <img class="gammadion" src="gammadion.svg" alt="" width="16" height="16">
+        <button class="daisy-switch" type="button" aria-label="Reveal the sunny side" aria-pressed="false" title="A little secret…">
+          <img class="gammadion" src="gammadion.svg" alt="" width="32" height="32">
+        </button>
         <span>studio</span>
       </p>
 
@@ -44,6 +48,7 @@
       <h1 class="home-line">Dear Friend, welcome to my corner of the internet.</h1>
     </div>
 
+    <p class="theme-status sr-only" aria-live="polite"></p>
   </main>
 
 </body>

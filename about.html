@@ -12,7 +12,8 @@
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=Shippori+Mincho:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="section-about">
+  <a class="skip" href="#content">Skip to content</a>
 
   <div class="page">
 
@@ -22,10 +23,20 @@
         <img class="gammadion" src="gammadion.svg" alt="" width="16" height="16">
         <span>studio</span>
       </a>
+    <nav class="room-nav" aria-label="Main navigation">
+        <a href="about.html" class="current" aria-current="page">about</a>
+        <a href="gallery.html">gallery</a>
+        <a href="quotes.html">library</a>
+        <a href="blog.html">journal</a>
+        <a href="vocation.html">vocation</a>
+        <a href="projects.html">projects</a>
+        <a href="mailto:hello@chamomile.studio">contact</a>
+      
+      </nav>
     </header>
 
-    <main>
-    <h1>About</h1>
+    <main id="content">
+    <p class="section-kicker">Correspondence & identity</p><h1>About</h1>
 
     <div class="profile">
       <img class="portrait" src="assets/images/serafeim.png" alt="Serafeim">
@@ -50,7 +61,11 @@
     <p>I write about emergency medical services and rescue under <a href="vocation.html">Vocation</a>. <a href="projects.html">Projects</a> brings together my design and photography work and introduces <a href="projects.html#koliada">Koliada</a>.</p>
 
     <h2>Colophon</h2>
-    <p>This is a small, independent website built with HTML and CSS. It uses Shippori Mincho, EB Garamond and IBM Plex Mono, with a warm paper palette and a quiet reading column. It is intended to be read at your own pace, rather than compete for your attention.</p>
+    <details class="little-detour colophon-note">
+      <summary>A note about this little flower <span aria-hidden="true">✳</span></summary>
+      <div class="colophon-flower"><img src="gammadion.svg" alt="" width="80" height="80"><p>The little flower is also a small door on the homepage.</p></div>
+    </details>
+    <p>This is a small, independent website built with HTML and CSS. It uses Shippori Mincho, EB Garamond and IBM Plex Mono, with a restrained palette and readable, editorial layouts. It is intended to be read at your own pace, rather than compete for your attention.</p>
     <p class="section-description">The personal archive behind this site is separate from what I choose to publish here.</p>
 
     <p class="contact-line">
@@ -62,6 +77,7 @@
     </main>
 
     <footer>
+      <a class="back-to-top" href="#content">↑ back to beginning</a>
       <nav aria-label="Footer">
         <a href="index.html">home</a>
         <a href="about.html" class="current" aria-current="page">about</a>
