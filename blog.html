@@ -11,8 +11,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=Shippori+Mincho:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script src="little-adventures.js" defer></script>
 </head>
-<body>
+<body class="section-blog">
+  <a class="skip" href="#content">Skip to content</a>
 
   <div class="page">
 
@@ -22,19 +24,34 @@
         <img class="gammadion" src="gammadion.svg" alt="" width="16" height="16">
         <span>studio</span>
       </a>
+    <nav class="room-nav" aria-label="Main navigation">
+        <a href="about.html">about</a>
+        <a href="gallery.html">gallery</a>
+        <a href="quotes.html">library</a>
+        <a href="blog.html" class="current" aria-current="page">journal</a>
+        <a href="vocation.html">vocation</a>
+        <a href="projects.html">projects</a>
+        <a href="mailto:hello@chamomile.studio">contact</a>
+      
+      </nav>
     </header>
 
-    <main>
-      <h1>Journal</h1>
+    <main id="content">
+      <p class="section-kicker">Essays & earlier entries</p><h1>Journal</h1>
       <p>Notes on places, work, reading and the things I am learning. Older entries are preserved as a record of their time, rather than rewritten to reflect my present circumstances.</p>
+      <div class="journal-detour" data-journal>
+        <button type="button" class="adventure-button">Take me somewhere unexpected <span aria-hidden="true">↝</span></button>
+        <p class="adventure-note">An earlier writing, chosen at random.</p>
+        <p class="journal-choice" aria-live="polite" hidden><a href="blog/intro.html"></a></p>
+      </div>
       <h2>Essays</h2>
       <ul class="entries">
-        <li><a href="blog/good-design.html">On Good Design</a></li>
+        <li class="lead-entry"><a href="blog/good-design.html">On Good Design</a><span>Design &amp; the web</span></li>
       </ul>
 
       <h2 id="colorado-years">Colorado years</h2>
       <p class="section-description">Selections from an earlier version of Chamomile Studio.</p>
-      <ul class="entries">
+      <ul class="entries archive-entries">
         <li><a href="blog/intro.html">Hello, you found me!</a></li>
         <li><a href="blog/camping.html">Camping Setup</a></li>
         <li><a href="blog/cds.html">CD Collection</a></li>
@@ -47,6 +64,7 @@
     </main>
 
     <footer>
+      <a class="back-to-top" href="#content">↑ back to beginning</a>
       <nav aria-label="Footer">
         <a href="index.html">home</a>
         <a href="about.html">about</a>
