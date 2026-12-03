@@ -12,7 +12,8 @@
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=Shippori+Mincho:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../style.css">
 </head>
-<body>
+<body class="section-article">
+  <a class="skip" href="#content">Skip to content</a>
 
   <div class="page">
 
@@ -22,9 +23,19 @@
         <img class="gammadion" src="../gammadion.svg" alt="" width="16" height="16">
         <span>studio</span>
       </a>
+    <nav class="room-nav" aria-label="Main navigation">
+        <a href="../about.html">about</a>
+        <a href="../gallery.html">gallery</a>
+        <a href="../quotes.html" class="section-parent">library</a>
+        <a href="../blog.html">journal</a>
+        <a href="../vocation.html">vocation</a>
+        <a href="../projects.html">projects</a>
+        <a href="mailto:hello@chamomile.studio">contact</a>
+      
+      </nav>
     </header>
 
-    <main>
+    <main id="content">
     <a class="back-link" href="../quotes.html">← back to the library</a>
     <h1>Links</h1>
 
@@ -64,6 +75,7 @@
     </main>
 
     <footer>
+      <a class="back-to-top" href="#content">↑ back to beginning</a>
       <nav aria-label="Footer">
         <a href="../index.html">home</a>
         <a href="../about.html">about</a>
