@@ -11,13 +11,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=Shippori+Mincho:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../geometry.css">
 </head>
 <body class="section-article">
   <a class="skip" href="#content">Skip to content</a>
 
-  <div class="page article">
+  <div class="page layout-shell article">
 
-    <header class="site-header">
+    <header class="site-header" id="top">
       <a class="wordmark" href="../index.html">
         <span>chamomile</span>
         <img class="gammadion" src="../gammadion.svg" alt="" width="16" height="16">
@@ -30,8 +31,8 @@
         <a href="../blog.html" class="section-parent">journal</a>
         <a href="../vocation.html">vocation</a>
         <a href="../projects.html">projects</a>
+        <a href="../listen.html">listen</a>
         <a href="mailto:hello@chamomile.studio">contact</a>
-      
       </nav>
     </header>
 
@@ -46,17 +47,20 @@
     </main>
 
     <footer>
-      <a class="back-to-top" href="#content">↑ back to beginning</a>
       <nav aria-label="Footer">
-        <a href="../index.html">home</a>
         <a href="../about.html">about</a>
         <a href="../gallery.html">gallery</a>
         <a href="../quotes.html">library</a>
-        <a href="../blog.html">journal</a>
+        <a href="../blog.html" class="section-parent">journal</a>
         <a href="../vocation.html">vocation</a>
         <a href="../projects.html">projects</a>
+        <a href="../listen.html">listen</a>
         <a href="mailto:hello@chamomile.studio">contact</a>
       </nav>
+      <div class="footer-utilities">
+        <a href="../index.html">home</a>
+        <a class="back-to-top" href="#top">↑ top</a>
+      </div>
     </footer>
 
   </div>
