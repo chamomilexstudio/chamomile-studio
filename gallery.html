@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="geometry.css">
   <link rel="stylesheet" href="gallery-curated.css?v=2">
   <link rel="stylesheet" href="archive-media.css">
+  <script src="archive-media.js" defer></script>
 </head>
 <body class="section-gallery section-gallery-curated">
   <a class="skip" href="#content">Skip to content</a>
@@ -45,7 +46,7 @@
           <p class="gallery-subtitle">Selected photographs</p>
         </div>
         <nav class="gallery-links" aria-label="Gallery navigation">
-          <a href="#short-film">Film</a>
+          <a href="#short-film">Films</a>
           <a href="#contact-sheet">Index</a>
           <a href="gallery-archive.html">Archive</a>
           <a href="https://www.flickr.com/people/chamomilestudio/">Flickr</a>
@@ -87,16 +88,47 @@
       </section>
       <section class="gallery-motion" id="short-film" aria-labelledby="film-title">
         <div class="chapter-title">
-          <h2 id="film-title">Short film</h2>
-          <span class="chapter-folio">00:05</span>
+          <h2 id="film-title">Short films</h2>
+          <span class="chapter-folio">04 films</span>
         </div>
-        <figure class="moving-print">
-          <video class="archive-video" controls playsinline preload="none" width="540" height="960" poster="assets/media/autumn-woodland.jpg" aria-label="Autumn stream, stepping stones and woodland">
+        <div class="film-series" id="third-beach">
+          <div class="film-heading">
+            <h3>Third Beach</h3>
+            <p>Near Forks, Washington · 23rd birthday</p>
+          </div>
+          <div class="film-pair beach-pair">
+          <figure class="moving-print">
+            <video class="archive-video" controls playsinline preload="none" width="540" height="960" poster="assets/media/third-beach-waves.jpg" aria-label="Waves and driftwood">
+          <source src="assets/media/third-beach-waves.mp4" type="video/mp4">
+          <a href="assets/media/third-beach-waves.mp4">Open video</a>
+        </video>
+            <figcaption><span>Waves and driftwood</span><span>00:18</span></figcaption>
+          </figure>
+          <figure class="moving-print">
+            <video class="archive-video" controls playsinline preload="none" width="540" height="960" poster="assets/media/third-beach-sunset.jpg" aria-label="Sunset on the coast">
+          <source src="assets/media/third-beach-sunset.mp4" type="video/mp4">
+          <a href="assets/media/third-beach-sunset.mp4">Open video</a>
+        </video>
+            <figcaption><span>Sunset on the coast</span><span>00:14</span></figcaption>
+          </figure>
+          </div>
+        </div>
+        <div class="film-pair film-notes">
+          <figure class="moving-print" id="colorado-arrival">
+            <video class="archive-video" controls playsinline preload="none" width="540" height="960" poster="assets/media/colorado-rv.jpg" aria-label="Colorado, 2023 · Arrival in the RV">
+          <source src="assets/media/colorado-rv.mp4" type="video/mp4">
+          <a href="assets/media/colorado-rv.mp4">Open video</a>
+        </video>
+            <figcaption><span>Colorado, 2023 · Arrival in the RV</span><span>00:03</span></figcaption>
+          </figure>
+          <figure class="moving-print">
+            <video class="archive-video" controls playsinline preload="none" width="540" height="960" poster="assets/media/autumn-woodland.jpg" aria-label="Autumn woodland">
           <source src="assets/media/autumn-woodland.mp4" type="video/mp4">
           <a href="assets/media/autumn-woodland.mp4">Open video</a>
         </video>
-          <figcaption>Autumn woodland</figcaption>
-        </figure>
+            <figcaption><span>Autumn woodland</span><span>00:05</span></figcaption>
+          </figure>
+        </div>
       </section>
       <section class="contact-sheet-section" id="contact-sheet" aria-labelledby="sheet-title">
         <div class="chapter-title">
