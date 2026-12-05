@@ -12,7 +12,7 @@ Inner pages retain a warm paper tone and serif reading typography with restraine
 
 ## Content and privacy
 
-Chamomile is a personal portfolio, journal and photographic archive. Koliada is an independent developing initiative, not a subsidiary. Keep the full autobiography, private family records and internal organizational documents out of this public repository. Preserve historical entries and existing URLs. Before deployment, check rendered layouts, external links and photo metadata. Fonts remain externally hosted to preserve the current typography.
+Chamomile is a personal portfolio, journal and photographic archive. Koliada is an independent developing initiative, not a subsidiary. Keep unpublished personal records and internal organizational documents out of this public repository. Historical journal entries and photographs stand on their own. Preserve historical entries and existing URLs. Before deployment, check rendered layouts, external links and photo metadata. Fonts remain externally hosted to preserve the current typography.
 
 ## Research direction
 
