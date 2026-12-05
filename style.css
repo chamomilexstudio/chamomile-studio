@@ -444,8 +444,8 @@ h3 { font-size: 1.15rem; }
 .site-header { margin-bottom: 2.4rem; }
 .wordmark { font-size: 1.2rem; letter-spacing: .01em; }
 .gammadion {
-  width: 1.25em;
-  height: 1.25em;
+  width: .93em;
+  height: .93em;
   padding: 0;
   background: none;
   object-fit: contain;
