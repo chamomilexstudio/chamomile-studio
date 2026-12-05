@@ -52,11 +52,11 @@
 .field-home .daisy-switch .gammadion {
   display:block;width:29px;height:29px;padding:0;
   background:none;border-radius:0;object-fit:contain;
-  transition:transform .35s,filter .45s;
+  transition:opacity .2s;
 }
-.daisy-switch:hover .gammadion {transform:rotate(20deg)}
-/* Keep the purchased flower’s original cream and orange colors in both modes. */
-.sunny-side .daisy-switch .gammadion {filter:drop-shadow(0 0 1px #54483e) drop-shadow(0 1px 1px #54483e70)}
+.daisy-switch:hover .gammadion {opacity:.85}
+/* In day mode the same flower uses a warm, thin vector keyline for contrast. */
+.sunny-side .daisy-switch .gammadion {content:url("gammadion.svg");}
 .field-home .home-photo {
   width:clamp(3.6rem,7.7vw,5.75rem);height:clamp(18.5rem,55svh,29rem);
   object-fit:cover;object-position:52% center;border:0;
@@ -73,9 +73,9 @@
   letter-spacing:.035em;border-radius:2px;
 }
 .field-home .home-nav a:hover {background:var(--home-hover);color:var(--home-accent);text-decoration:underline;text-underline-offset:4px}
-.field-home .home-greeting {text-align:center}
+.field-home .home-greeting {text-align:center;min-width:0;}
 .field-home .home-greeting::before {margin-bottom:1rem;background:var(--home-rule);width:2.75rem}
-.field-home .home-line {color:var(--home-text);font:400 clamp(1.2rem,2.5vw,1.55rem)/1.42 var(--font-body);max-width:32ch;margin:0 auto;}
+.field-home .home-line {color:var(--home-text);font:400 clamp(1.17rem,2.3vw,1.42rem)/1.4 var(--font-body);max-width:48ch;margin:0 auto;text-wrap:balance;}
 .field-home :is(a,button):focus-visible {outline:2px solid var(--home-accent);outline-offset:3px}
 .sr-only {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 @media (max-aspect-ratio:1/1) {

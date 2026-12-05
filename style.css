@@ -436,19 +436,18 @@ body {
   background: var(--paper);
 }
 h1, h2, h3 { font-family: var(--font-display); font-weight: 500; }
-h1 { font-size: clamp(2.5rem, 5vw, 3.8rem); letter-spacing: -.035em; }
+h1 { font-size: clamp(2.1rem, 3.9vw, 3.05rem); letter-spacing: -.025em; }
 h2 { font-size: 1.55rem; letter-spacing: -.02em; }
 h3 { font-size: 1.15rem; }
-.page { padding-top: clamp(2.25rem, 6vw, 5rem); }
+.page { padding-top: clamp(1.65rem, 3.5vw, 3rem); }
 .page h1 { margin-bottom: 2.1rem; }
 .site-header { margin-bottom: 2.4rem; }
 .wordmark { font-size: 1.2rem; letter-spacing: .01em; }
 .gammadion {
-  width: 1.5em;
-  height: 1.5em;
-  padding: .22em;
-  background: #354f3d;
-  border-radius: 50%;
+  width: 1.25em;
+  height: 1.25em;
+  padding: 0;
+  background: none;
   object-fit: contain;
 }
 .site-header::after, .home-greeting::before {
@@ -471,14 +470,14 @@ figcaption { letter-spacing: .025em; }
 /* ---- Section-specific editorial layouts ---- */
 
 body { font-size: clamp(1.17rem, 1.08rem + .32vw, 1.34rem); line-height:1.63; }
-h1 { font-weight:400; letter-spacing:-.04em; }
+h1 { font-weight:400; letter-spacing:-.025em; }
 h2 { color:var(--ink); font-weight:400; letter-spacing:-.025em; }
 h3 { font-weight:500; letter-spacing:0; }
 .page { max-width: min(100%, calc(var(--page-measure) + 3rem)); }
 .site-header { margin-bottom:clamp(2rem,5vw,4rem); }
 .site-header::after { width:100%; height:1px; background:var(--border); }
 .wordmark { font-size:1.25rem; }
-.gammadion { background:var(--forest); }
+
 .skip { position:absolute;top:-5rem;left:1rem;z-index:5;background:var(--paper);padding:.5rem 1rem; }
 .skip:focus { top:1rem; }
 .section-kicker { text-align:center;font: .68rem/1.4 var(--font-mono);text-transform:uppercase;letter-spacing:.14em;color:var(--forest);margin-bottom:.65rem; }
@@ -512,7 +511,7 @@ h3 { font-weight:500; letter-spacing:0; }
 .section-blog .lead-entry { display:block;border-block:1px solid var(--border);padding:1.5rem 0; }
 .section-blog .lead-entry a { display:block;font-size:1.65rem; }
 .section-blog .lead-entry span { font: .73rem var(--font-mono);color:var(--forest); }
-.section-article h1 { font-size:clamp(2.3rem,4vw,3.4rem); }
+.section-article h1 { font-size:clamp(2.05rem,3.8vw,3rem); }
 .section-article .article { max-width:64ch;margin-inline:auto; }
 .section-article .article ul,.section-article .article ol { padding-inline-start:1.5rem; }
 .section-article .article li { margin-block:.35rem; }
@@ -527,11 +526,11 @@ h3 { font-weight:500; letter-spacing:0; }
 @media(max-width:390px){.section-quotes .quote-section {padding:1rem;}}
 
 /* ---- Shared wayfinding and a handful of quiet discoveries ---- */
-.site-header { margin-bottom:clamp(1.8rem,4vw,3rem); }
-.site-header::after { margin-top:.9rem; }
+.site-header { margin-bottom:clamp(1.45rem,3vw,2.25rem); }
+.site-header::after { margin-top:.55rem; }
 .room-nav {
   display:flex;flex-wrap:wrap;justify-content:center;align-items:center;
-  gap:.15rem clamp(.5rem,2vw,1.4rem);margin-top:1rem;
+  gap:.15rem clamp(.5rem,2vw,1.4rem);margin-top:.75rem;
   font:.76rem/1.4 var(--font-mono);letter-spacing:.015em;
 }
 .room-nav a {
@@ -547,7 +546,7 @@ footer nav a {min-height:2.75rem;text-decoration:none}
 footer nav a:hover {text-decoration:underline;text-underline-offset:4px}
 .back-to-top {display:block;text-align:center;font:.72rem/1.5 var(--font-mono);color:var(--ink-faint);margin:.2rem 0 1rem}
 .section-kicker {margin-bottom:.45rem;}
-.page h1 {margin-bottom:1.65rem;}
+.page h1 {margin-bottom:1.45rem;}
 .section-index {gap:.5rem 1.25rem;}
 .section-index a {padding:.35rem .25rem;}
 .room-crosslink {margin:2rem 0 0;padding-top:1rem;border-top:1px solid var(--border);font:.84rem/1.6 var(--font-mono);}
@@ -563,8 +562,8 @@ footer nav a:hover {text-decoration:underline;text-underline-offset:4px}
 .room-nav {font-size:.8rem;gap:.2rem clamp(.65rem,1.95vw,1.35rem);}
 .room-nav a {min-height:2.75rem}
 .page > main {min-width:0;}
-.section-about .profile {padding-block:1.25rem;gap:clamp(.8rem,3vw,1.4rem);}
-.section-about .profile p {font-size:clamp(1.2rem,3vw,1.5rem);}
+.section-about .profile {border-top:0;padding-block:.7rem 1.1rem;gap:clamp(.8rem,3vw,1.4rem);}
+.section-about .profile p {font-size:clamp(1.16rem,2.7vw,1.38rem);}
 .section-about .portrait {width:clamp(84px,17vw,116px)}
 .between-homes .section-description {text-align:center;font-size:1rem;}
 .between-homes figcaption {text-align:center}
@@ -572,7 +571,8 @@ footer nav a:hover {text-decoration:underline;text-underline-offset:4px}
 .field-record-photo img {width:100%;max-height:24rem;object-fit:contain;}
 .field-record-photo figcaption {font-size:.76rem;}
 .project-note {font:.72rem/1.5 var(--font-mono);color:var(--forest);text-transform:uppercase;letter-spacing:.07em;margin:.1rem 0 .85rem;}
-.section-projects h2 {margin-bottom:.35rem;}
+.section-projects .page {--page-measure:47rem;}
+.section-projects h2 {margin-bottom:.6rem;}
 @media(max-width:560px){
  .room-nav {gap:.1rem .2rem;}
  .room-nav a {flex:0 0 23%;font-size:.76rem;}
