@@ -512,9 +512,6 @@ h3 { font-weight:500; letter-spacing:0; }
 .section-blog .lead-entry { display:block;border-block:1px solid var(--border);padding:1.5rem 0; }
 .section-blog .lead-entry a { display:block;font-size:1.65rem; }
 .section-blog .lead-entry span { font: .73rem var(--font-mono);color:var(--forest); }
-.section-blog .archive-entries { counter-reset:entry; }
-.section-blog .archive-entries li { counter-increment:entry;gap:1rem; }
-.section-blog .archive-entries li::before { content:counter(entry,decimal-leading-zero);font:.73rem var(--font-mono);color:var(--ink-faint); }
 .section-article h1 { font-size:clamp(2.3rem,4vw,3.4rem); }
 .section-article .article { max-width:64ch;margin-inline:auto; }
 .section-article .article ul,.section-article .article ol { padding-inline-start:1.5rem; }
@@ -553,25 +550,6 @@ footer nav a:hover {text-decoration:underline;text-underline-offset:4px}
 .page h1 {margin-bottom:1.65rem;}
 .section-index {gap:.5rem 1.25rem;}
 .section-index a {padding:.35rem .25rem;}
-.little-detour {border-block:1px solid var(--border);padding:.7rem 0;color:var(--forest);}
-.little-detour summary {cursor:pointer;padding:.6rem 0;font:.85rem/1.6 var(--font-mono);}
-.little-detour summary span {color:var(--gold);margin-left:.3em}
-.little-detour figure {max-width:20rem;margin:1.2rem auto}
-.little-detour figure img {width:100%;height:auto;border:1px solid var(--border);}
-.little-detour summary:focus-visible, .adventure-button:focus-visible {outline:2px solid var(--ember);outline-offset:4px}
-.gallery-detour {max-width:25rem;margin:3rem auto 0;text-align:center}
-.colophon-note {margin:1.1rem 0 1.5rem;}
-.colophon-flower {display:flex;align-items:center;gap:1.1rem;margin:1rem 0 0}
-.colophon-flower img {width:4.3rem;height:4.3rem;object-fit:contain;background:var(--forest);padding:.5rem;border-radius:50%}
-.colophon-flower p {font-size:1.05rem;margin:0}
-.little-adventure,.journal-detour {padding:1.1rem 0;border-block:1px solid var(--border);margin:1.5rem 0 2.1rem;}
-.adventure-button {appearance:none;border:1px solid var(--forest);border-radius:2px;color:var(--forest);background:transparent;cursor:pointer;font:.8rem/1.6 var(--font-mono);padding:.7rem .85rem;min-height:44px;text-align:left}
-.adventure-button:hover {background:var(--forest);color:var(--paper)}
-.adventure-button span {margin-left:.4em}
-.adventure-note {font:.78rem/1.6 var(--font-mono);color:var(--ink-faint);margin:.7rem 0 0}
-.drawn-passage {background:#e8e7de;padding:.15rem 1rem;margin:1.2rem 0 0;}
-.drawn-passage blockquote {margin:1.1rem 0}
-.journal-choice {margin:1rem 0 0;font-size:1.22rem;}
 .room-crosslink {margin:2rem 0 0;padding-top:1rem;border-top:1px solid var(--border);font:.84rem/1.6 var(--font-mono);}
 [hidden] {display:none !important}
 @media(max-width:480px) {
@@ -579,7 +557,6 @@ footer nav a:hover {text-decoration:underline;text-underline-offset:4px}
  .room-nav a {flex:0 0 23%;padding:0 .15rem;font-size:.72rem;}
  .page {padding-inline:1.15rem;}
  .section-index {gap:.15rem .8rem;}
- .colophon-flower {gap:.7rem;}
 }
 
 /* Editorial refinements — quiet design, clear wayfinding. */
@@ -596,8 +573,6 @@ footer nav a:hover {text-decoration:underline;text-underline-offset:4px}
 .field-record-photo figcaption {font-size:.76rem;}
 .project-note {font:.72rem/1.5 var(--font-mono);color:var(--forest);text-transform:uppercase;letter-spacing:.07em;margin:.1rem 0 .85rem;}
 .section-projects h2 {margin-bottom:.35rem;}
-.daily-note {margin-bottom:1.4rem;}
-.daily-note figure img {max-height:20rem;object-fit:contain;}
 @media(max-width:560px){
  .room-nav {gap:.1rem .2rem;}
  .room-nav a {flex:0 0 23%;font-size:.76rem;}

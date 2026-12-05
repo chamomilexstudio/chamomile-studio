@@ -8,7 +8,7 @@ The main pages live at the repository root. Journal entries and curated links li
 
 The homepage uses a centered, slim crop of the original milk photograph and inward-facing wordmark and navigation. A single botanical-mark button switches between dark Field Notebook and light curtain-photo backgrounds. Both modes share geometry, typography and spacing; no content is added or removed by toggling. The default is dark. Plain HTML, CSS and a tiny local script are sufficient.
 
-Inner pages retain a warm paper tone and serif reading typography with restrained editorial variations. The navigation is accessible from the header and footer. Gallery and Library have section indexes, and Gallery, Library and Journal have optional small discoveries. Vocation and Projects remain practical and distinct. Preserve the existing public assets and historical URLs.
+Inner pages retain a warm paper tone and serif reading typography with restrained editorial variations. The navigation is accessible from the header and footer. Gallery and Library have section indexes, and Gallery, Library and Journal are straightforward indexes. Vocation and Projects remain practical and distinct. Preserve the existing public assets and historical URLs.
 
 ## Content and privacy
 
@@ -20,4 +20,6 @@ Chamomile remains an independent artist's website and personal archive. The publ
 
 ## Release checks
 
-Run `python3 scripts/check-site.py` before review. See [deployment checklist](DEPLOYMENT.md) for the existing manual hosting workflow. The collected photo notes use optimized local WebP assets with source credits in the gallery.
+Run `python3 scripts/check-site.py` before review. See [deployment checklist](DEPLOYMENT.md) for the existing manual hosting workflow. The personal gallery uses the existing original photographs. Third-party visual references are kept separately. The professional record and independent project pages are part of the static site.
+
+Homepage night background: [Ron Lach / Pexels](https://www.pexels.com/photo/10607995/), retained from the previous GitHub design. [License](https://www.pexels.com/license/).
