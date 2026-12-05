@@ -1,0 +1,80 @@
+/* Small archival media within the established Chamomile frame. */
+.archive-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
+  background: #262e28;
+}
+.archive-video:focus-visible {
+  outline: 2px solid var(--ember);
+  outline-offset: 4px;
+}
+.field-media {
+  margin: var(--space-medium) 0 var(--space-section);
+}
+.field-media figure { min-width: 0; margin: 0; }
+.field-media figure > a { display: block; }
+.field-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.field-media figcaption, .moving-print figcaption, .listening-film figcaption {
+  color: var(--ink-faint);
+  font: 400 .75rem/1.5 var(--font-mono);
+  margin-top: var(--unit);
+  text-align: left;
+}
+.field-media figcaption small, .listening-film figcaption small {
+  display: block;
+  margin-top: .25rem;
+  font: inherit;
+  font-size: .7rem;
+  color: var(--ink-faint);
+}
+.field-pair {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+  align-items: start;
+  gap: var(--space-large);
+  margin-top: var(--space-large);
+}
+.field-pair .field-rain { margin-top: var(--space-large); }
+.field-pair .field-rain figcaption span { display: block; }
+.section-gallery-curated .gallery-motion {
+  margin-bottom: clamp(3.5rem,8vw,6.75rem);
+}
+.section-gallery-curated .moving-print {
+  width: min(100%,18rem);
+  max-width: 100%;
+  margin: 0 0 0 clamp(0rem, 14vw, 12rem);
+}
+.section-gallery-curated .moving-print figcaption { text-align: left; }
+.section-listen .listening-film {
+  max-width: 25rem;
+  margin: 0 auto var(--space-large);
+}
+.section-listen .listening-film figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .4rem 1rem;
+}
+.section-listen .listening-film figcaption small { margin-top: 0; }
+@media (max-width: 620px) {
+  .section-gallery-curated .moving-print {
+    width: min(82%,18rem);
+    margin-inline: auto;
+  }
+}
+@media (max-width: 520px) {
+  .field-pair {
+    grid-template-columns: minmax(0,1fr);
+    gap: var(--space-large);
+  }
+  .field-pair .field-vehicle { width: 82%; margin-right: auto; }
+  .field-pair .field-rain { width: 82%; margin: 0 0 0 auto; }
+}
