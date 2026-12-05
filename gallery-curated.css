@@ -1,0 +1,15 @@
+/* Selected photographs: natural proportions, minimal photographic captions. */
+.section-gallery-curated .page {max-width:min(100%,1110px);}
+.section-gallery-curated .site-header {max-width:810px;margin-inline:auto;}
+.section-gallery-curated .gallery-intro {display:flex;justify-content:space-between;align-items:baseline;gap:1rem;max-width:960px;margin:0 auto 2.5rem;padding-bottom:.65rem;border-bottom:1px solid var(--border);font:.79rem/1.6 var(--font-mono);color:var(--ink-soft);}
+.gallery-intro p {margin:0;}.gallery-intro nav {white-space:nowrap}.gallery-intro nav a{color:var(--forest);}
+.section-gallery-curated .work-section {max-width:960px;margin:0 auto 5rem;}
+.section-gallery-curated .work-section h2 {font:400 1.04rem/1.5 var(--font-display);letter-spacing:.04em;margin:0 0 1.35rem;text-align:start;}
+.section-gallery-curated .work {margin:0;min-width:0;}.work a{display:block;}.work a:focus-visible{outline:2px solid var(--ember);outline-offset:5px;}
+.section-gallery-curated .work img{width:100%;height:auto;display:block;object-fit:contain;border:0;box-shadow:none;}
+.section-gallery-curated .work figcaption{font:.76rem/1.6 var(--font-mono);color:var(--ink-faint);text-align:start;margin:.65rem 0 0;}.frame-no{color:var(--gold);display:inline-block;min-width:2.25ch;margin-right:.6rem;}
+.work-wide,.work-pair,.work-mixed{margin-bottom:clamp(2.7rem,7vw,5.2rem);}.work-inset{max-width:760px;margin-inline:auto;}
+.work-pair{max-width:810px;margin-inline:auto;display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.2rem,5vw,4.4rem);align-items:start;}.work-pair .work:nth-child(2){margin-top:clamp(0px,6vw,4rem);}
+.work-mixed{display:grid;grid-template-columns:minmax(0,0.75fr) minmax(0,1.25fr);gap:clamp(1rem,5vw,4rem);align-items:center;}.work-pair-last{align-items:center;max-width:700px;}
+.archive-links{max-width:960px;margin:0 auto 1rem;border-top:1px solid var(--border);padding-top:1.5rem}.archive-links h2{font-size:1.25rem;margin:0 0 1rem;text-align:start;}.archive-links nav{display:flex;flex-wrap:wrap;gap:.65rem 1.25rem;font:.76rem/1.5 var(--font-mono);}
+@media(max-width:620px){.section-gallery-curated .gallery-intro{flex-wrap:wrap;margin-bottom:2rem}.work-pair,.work-mixed{grid-template-columns:1fr;gap:2.4rem}.work-pair .work:nth-child(2){margin-top:0}.work-pair .work,.work-mixed .work{max-width:100%;margin-inline:auto}.work-pair .work{width:min(100%,430px)}.section-gallery-curated .work-section{margin-bottom:3.5rem}.work-wide,.work-pair,.work-mixed{margin-bottom:2.6rem}}

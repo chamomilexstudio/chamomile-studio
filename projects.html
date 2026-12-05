@@ -11,6 +11,16 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=Shippori+Mincho:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <style>
+    .project-index{margin:1.5rem 0 2.5rem;display:grid;grid-template-columns:1fr 1fr;gap:1px;border:1px solid var(--border);background:var(--border)}
+    .project-index a{display:flex;flex-direction:column;justify-content:space-between;gap:.65rem;min-height:7rem;padding:1.25rem;background:#f6f4ec;color:#29322c;text-decoration:none}
+    .project-index a:hover strong{text-decoration:underline;text-underline-offset:.2em}.project-index a:focus-visible{outline:2px solid currentColor;outline-offset:-4px}
+    .project-index strong{font:400 1.35rem/1.3 'EB Garamond',Georgia,serif}.project-index small{color:inherit;opacity:.85;font:.72rem/1.5 'IBM Plex Mono',monospace;letter-spacing:.01em}
+    .project-index .card-preferred{background:#e9e6da;color:#28352a}.project-index .card-miron{background:#ebdfc8;color:#42372b}.project-index .card-koliada{background:#26382e;color:#eee9dc}
+    .project-index .card-photo{background:#d8ddd0;color:#28372d}.project-index .card-writing{background:#ded3bf;color:#40382e}.project-index .card-math{background:#e5e1d9;color:#2f3337}.project-index .card-studies{background:#eae6d8;color:#354236}
+    .project-index .card-tikhon{background:#283b31;color:#e9e1d0}.project-index .card-motorcycle{background:#222826;color:#e8e5d4}.project-index .card-peak{background:#dde2d5;color:#284741}.project-index .card-earl{background:#344d4c;color:#eee8d9}
+    @media(max-width:420px){.project-index{grid-template-columns:1fr}.project-index a{min-height:0;padding:1.1rem}}
+  </style>
 </head>
 <body class="section-projects">
   <a class="skip" href="#content">Skip to content</a>
@@ -37,27 +47,26 @@
 
     <main id="content">
       <h1>Projects</h1>
-      <h2>Independent work &amp; collaborations</h2>
-      <ul class="entries">
-        <li id="peter"><a href="projects/peter/">Peter Sokol — In Passing</a><span>Photography</span></li>
-        <li id="preferred-customs"><a href="https://preferredcustomsohio.com/">Preferred Customs</a><span>Custom diecast models</span></li>
-        <li id="miron"><a href="projects/miron/">Miron’s Handyman Services</a><span>Website in development</span></li>
-        <li id="koliada"><a href="projects/koliada/">Koliada — Коляда</a><span>Founding concept</span></li>
-        <li><a href="https://github.com/chamomilexstudio/mathematica">Mathematica</a><span>Mathematical atlas · prototype</span></li>
-      </ul>
-      <h2>Personal work</h2>
-      <ul class="entries">
-        <li><a href="gallery.html">Photography</a><span>Film &amp; digital</span></li>
-        <li id="between-homes"><a href="blog/intro.html">Between Homes</a><span>Writing &amp; photographs</span></li>
-        <li><a href="studies.html">Studies</a><span>Experiments</span></li>
-      </ul>
-      <h2 id="design-studies">Design studies &amp; earlier work</h2>
-      <ul class="entries">
-        <li><a href="projects/tikhon/">Tikhon’s Handyman Services</a><span>Archived redesign · Colorado</span></li>
-        <li><a href="projects/motorcycle/">The Long Road</a><span>Motorcycle workshop concept</span></li>
-        <li><a href="projects/peak-frequency/">Peak Frequency</a><span>Unofficial design study</span></li>
-        <li><a href="projects/earl/">Gunn and Earl’s Big Adventure</a><span>Storytelling concept</span></li>
-      </ul>
+      <nav class="project-index" aria-label="Selected independent projects">
+        <a id="peter" class="card-peter" href="projects/peter/"><strong>Peter Sokol — In Passing</strong><small>Photographic journal</small></a>
+        <a id="preferred-customs" class="card-preferred" href="https://preferredcustomsohio.com/"><strong>Preferred Customs</strong><small>Custom diecast models</small></a>
+        <a id="miron" class="card-miron" href="projects/miron/"><strong>Miron’s Handyman Services</strong><small>Website in development</small></a>
+        <a id="koliada" class="card-koliada" href="projects/koliada/"><strong>Koliada — Коляда</strong><small>Founding concept</small></a>
+      </nav>
+      <h2>Personal work &amp; studies</h2>
+      <nav class="project-index" aria-label="Personal work and studies">
+        <a class="card-photo" href="gallery.html"><strong>Photography</strong><small>Film &amp; digital</small></a>
+        <a id="between-homes" class="card-writing" href="blog/intro.html"><strong>Between Homes</strong><small>Writing &amp; photographs</small></a>
+        <a class="card-math" href="https://github.com/chamomilexstudio/mathematica"><strong>Mathematica</strong><small>Mathematical atlas · prototype</small></a>
+        <a class="card-studies" href="studies.html"><strong>Studies</strong><small>Experiments</small></a>
+      </nav>
+      <h2 id="design-studies">Earlier work &amp; concepts</h2>
+      <nav class="project-index" aria-label="Design studies">
+        <a class="card-tikhon" href="projects/tikhon/"><strong>Tikhon’s Handyman Services</strong><small>Archived redesign · Colorado</small></a>
+        <a class="card-motorcycle" href="projects/motorcycle/"><strong>The Long Road</strong><small>Motorcycle workshop concept</small></a>
+        <a class="card-peak" href="projects/peak-frequency/"><strong>Peak Frequency</strong><small>Unofficial design study</small></a>
+        <a class="card-earl" href="projects/earl/"><strong>Gunn and Earl’s Big Adventure</strong><small>Storytelling concept</small></a>
+      </nav>
     </main>
 
     <footer>

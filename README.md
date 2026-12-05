@@ -23,3 +23,5 @@ Chamomile remains an independent artist's website and personal archive. The publ
 Run `python3 scripts/check-site.py` before review. See [deployment checklist](DEPLOYMENT.md) for the existing manual hosting workflow. The personal gallery uses the existing original photographs. Third-party visual references are kept separately. The professional record and independent project pages are part of the static site.
 
 Homepage night background: [Ron Lach / Pexels](https://www.pexels.com/photo/10607995/), retained from the previous GitHub design. [License](https://www.pexels.com/license/).
+
+The Gallery is a ten-photograph selection. `gallery-archive.html` retains the earlier published collection and original section anchors. Newly supplied film scans remain on the Mac; only resized, metadata-stripped selections are committed.
