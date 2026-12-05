@@ -11,8 +11,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=Shippori+Mincho:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="gallery-curated.css?v=1">
   <link rel="stylesheet" href="geometry.css">
+  <link rel="stylesheet" href="gallery-curated.css?v=2">
 </head>
 <body class="section-gallery section-gallery-curated">
   <a class="skip" href="#content">Skip to content</a>
@@ -38,23 +38,68 @@
     </header>
 
     <main id="content">
-      <h1>Gallery</h1>
-      <div class="gallery-intro"><p>Selected photographs</p><nav aria-label="Photographic archive"><a href="gallery-archive.html">Archive</a> <span aria-hidden="true">·</span> <a href="https://www.flickr.com/people/chamomilestudio/">Flickr</a></nav></div>
-      <section class="work-section" id="washington" aria-labelledby="washington-title">
-        <h2 id="washington-title">Washington</h2>
-        <div class="work-wide"><figure id="photo-01" class="work"><a href="assets/images/selected/coast-sunset.jpg" aria-label="Open photograph 01: Sunset on the Washington coast"><img src="assets/images/selected/coast-sunset-small.jpg" srcset="assets/images/selected/coast-sunset-small.jpg 900w, assets/images/selected/coast-sunset.jpg 1800w" sizes="(max-width: 600px) 92vw, (max-width: 1100px) 75vw, 960px" width="1800" height="1194" alt="A breaking wave in front of a wooded headland and lighthouse at sunset" fetchpriority="high"></a><figcaption><span class="frame-no">01</span> Sunset on the Washington coast</figcaption></figure></div>
-        <div class="work-pair"><figure id="photo-02" class="work"><a href="assets/images/selected/sea-spray.jpg" aria-label="Open photograph 02: Sea spray"><img src="assets/images/selected/sea-spray-small.jpg" srcset="assets/images/selected/sea-spray-small.jpg 597w, assets/images/selected/sea-spray.jpg 1194w" sizes="(max-width: 600px) 92vw, (max-width: 1100px) 75vw, 960px" width="1194" height="1800" alt="Sea spray suspended in sunlight above a wave" loading="lazy" decoding="async"></a><figcaption><span class="frame-no">02</span> Sea spray</figcaption></figure><figure id="photo-03" class="work"><a href="assets/images/selected/lighthouse.jpg" aria-label="Open photograph 03: Lighthouse"><img src="assets/images/selected/lighthouse-small.jpg" srcset="assets/images/selected/lighthouse-small.jpg 597w, assets/images/selected/lighthouse.jpg 1194w" sizes="(max-width: 600px) 92vw, (max-width: 1100px) 75vw, 960px" width="1194" height="1800" alt="A distant lighthouse overlooking the ocean under a pale evening sky" loading="lazy" decoding="async"></a><figcaption><span class="frame-no">03</span> Lighthouse</figcaption></figure></div>
-        <div class="work-wide work-inset"><figure id="photo-04" class="work"><a href="assets/images/selected/shore.jpg" aria-label="Open photograph 04: On the shore"><img src="assets/images/selected/shore-small.jpg" srcset="assets/images/selected/shore-small.jpg 900w, assets/images/selected/shore.jpg 1800w" sizes="(max-width: 600px) 92vw, (max-width: 1100px) 75vw, 960px" width="1800" height="1194" alt="A solitary figure facing the waves and rocky sea stacks" loading="lazy" decoding="async"></a><figcaption><span class="frame-no">04</span> On the shore</figcaption></figure></div>
+      <div class="gallery-masthead">
+        <div>
+          <h1>Gallery</h1>
+          <p class="gallery-subtitle">Selected photographs</p>
+        </div>
+        <nav class="gallery-links" aria-label="Gallery navigation">
+          <a href="#contact-sheet">Index</a>
+          <a href="gallery-archive.html">Archive</a>
+          <a href="https://www.flickr.com/people/chamomilestudio/">Flickr</a>
+        </nav>
+      </div>
+      <section class="gallery-chapter chapter-coast" id="washington" aria-labelledby="washington-title">
+        <div class="chapter-title">
+          <h2 id="washington-title">Washington</h2>
+          <span class="chapter-folio">01—04</span>
+        </div>
+        <div class="plate-grid coast-grid">
+          <figure id="photo-01" class="work plate-lead"><a href="assets/images/selected/coast-sunset.jpg" aria-label="Open photograph 01: Sunset on the Washington coast"><img src="assets/images/selected/coast-sunset-small.jpg" srcset="assets/images/selected/coast-sunset-small.jpg 900w, assets/images/selected/coast-sunset.jpg 1800w" sizes="(max-width: 600px) 92vw, (max-width: 1050px) 92vw, 960px" width="1800" height="1194" alt="A breaking wave in front of a wooded headland and lighthouse at sunset" fetchpriority="high"></a><figcaption><span class="frame-no">01</span><span class="frame-title">Sunset on the Washington coast</span></figcaption></figure>
+          <figure id="photo-02" class="work plate-spray tilt-counter"><a href="assets/images/selected/sea-spray.jpg" aria-label="Open photograph 02: Sea spray"><img src="assets/images/selected/sea-spray-small.jpg" srcset="assets/images/selected/sea-spray-small.jpg 597w, assets/images/selected/sea-spray.jpg 1194w" sizes="(max-width: 620px) 72vw, (max-width: 1050px) 34vw, 310px" width="1194" height="1800" alt="Sea spray suspended in sunlight above a wave" loading="lazy" decoding="async"></a><figcaption><span class="frame-no">02</span><span class="frame-title">Sea spray</span></figcaption></figure>
+          <figure id="photo-03" class="work plate-lighthouse"><a href="assets/images/selected/lighthouse.jpg" aria-label="Open photograph 03: Lighthouse"><img src="assets/images/selected/lighthouse-small.jpg" srcset="assets/images/selected/lighthouse-small.jpg 597w, assets/images/selected/lighthouse.jpg 1194w" sizes="(max-width: 620px) 70vw, (max-width: 1050px) 34vw, 310px" width="1194" height="1800" alt="A distant lighthouse overlooking the ocean under a pale evening sky" loading="lazy" decoding="async"></a><figcaption><span class="frame-no">03</span><span class="frame-title">Lighthouse</span></figcaption></figure>
+          <figure id="photo-04" class="work plate-shore"><a href="assets/images/selected/shore.jpg" aria-label="Open photograph 04: On the shore"><img src="assets/images/selected/shore-small.jpg" srcset="assets/images/selected/shore-small.jpg 900w, assets/images/selected/shore.jpg 1800w" sizes="(max-width: 620px) 90vw, (max-width: 1050px) 72vw, 720px" width="1800" height="1194" alt="A solitary figure facing the waves and rocky sea stacks" loading="lazy" decoding="async"></a><figcaption><span class="frame-no">04</span><span class="frame-title">On the shore</span></figcaption></figure>
+        </div>
       </section>
-      <section class="work-section" id="colorado" aria-labelledby="colorado-title">
-        <h2 id="colorado-title">Colorado</h2>
-        <div class="work-wide"><figure id="photo-05" class="work"><a href="assets/images/selected/mountains-snow.jpg" aria-label="Open photograph 05: Snow in Colorado"><img src="assets/images/selected/mountains-snow-small.jpg" srcset="assets/images/selected/mountains-snow-small.jpg 900w, assets/images/selected/mountains-snow.jpg 1800w" sizes="(max-width: 600px) 92vw, (max-width: 1100px) 75vw, 960px" width="1800" height="1202" alt="Black-and-white view over a snow-covered mountain valley" loading="lazy" decoding="async"></a><figcaption><span class="frame-no">05</span> Snow in Colorado</figcaption></figure></div>
-        <div class="work-mixed"><figure id="photo-06" class="work"><a href="assets/images/selected/church.jpg" aria-label="Open photograph 06: Church"><img src="assets/images/selected/church-small.jpg" srcset="assets/images/selected/church-small.jpg 600w, assets/images/selected/church.jpg 1199w" sizes="(max-width: 600px) 92vw, (max-width: 1100px) 75vw, 960px" width="1199" height="1800" alt="Black-and-white photograph of a church behind tall narrow trees" loading="lazy" decoding="async"></a><figcaption><span class="frame-no">06</span> Church</figcaption></figure><figure id="photo-07" class="work"><a href="assets/images/selected/motorcycles.jpg" aria-label="Open photograph 07: Motorcycle gathering"><img src="assets/images/selected/motorcycles-small.jpg" srcset="assets/images/selected/motorcycles-small.jpg 900w, assets/images/selected/motorcycles.jpg 1800w" sizes="(max-width: 600px) 92vw, (max-width: 1100px) 75vw, 960px" width="1800" height="1196" alt="Three vintage motorcycles in front of a garden and a small gathering" loading="lazy" decoding="async"></a><figcaption><span class="frame-no">07</span> Motorcycle gathering</figcaption></figure></div>
+      <section class="gallery-chapter chapter-night" id="colorado" aria-labelledby="colorado-title">
+        <div class="chapter-title">
+          <h2 id="colorado-title">Colorado</h2>
+          <span class="chapter-folio">05—07</span>
+        </div>
+        <div class="plate-grid mountain-grid">
+          <figure id="photo-05" class="work plate-snow"><a href="assets/images/selected/mountains-snow.jpg" aria-label="Open photograph 05: Snow in Colorado"><img src="assets/images/selected/mountains-snow-small.jpg" srcset="assets/images/selected/mountains-snow-small.jpg 900w, assets/images/selected/mountains-snow.jpg 1800w" sizes="(max-width: 620px) 85vw, (max-width: 1050px) 69vw, 704px" width="1800" height="1202" alt="Black-and-white view over a snow-covered mountain valley" loading="lazy" decoding="async"></a><figcaption><span class="frame-no">05</span><span class="frame-title">Snow in Colorado</span></figcaption></figure>
+          <figure id="photo-06" class="work plate-church"><a href="assets/images/selected/church.jpg" aria-label="Open photograph 06: Church"><img src="assets/images/selected/church-small.jpg" srcset="assets/images/selected/church-small.jpg 600w, assets/images/selected/church.jpg 1199w" sizes="(max-width: 620px) 68vw, (max-width: 1050px) 30vw, 290px" width="1199" height="1800" alt="Black-and-white photograph of a church behind tall narrow trees" loading="lazy" decoding="async"></a><figcaption><span class="frame-no">06</span><span class="frame-title">Church</span></figcaption></figure>
+          <figure id="photo-07" class="work plate-motorcycles"><a href="assets/images/selected/motorcycles.jpg" aria-label="Open photograph 07: Motorcycle gathering"><img src="assets/images/selected/motorcycles-small.jpg" srcset="assets/images/selected/motorcycles-small.jpg 900w, assets/images/selected/motorcycles.jpg 1800w" sizes="(max-width: 620px) 85vw, (max-width: 1050px) 53vw, 500px" width="1800" height="1196" alt="Three vintage motorcycles in front of a garden and a small gathering" loading="lazy" decoding="async"></a><figcaption><span class="frame-no">07</span><span class="frame-title">Motorcycle gathering</span></figcaption></figure>
+        </div>
       </section>
-      <section class="work-section" id="earlier" aria-labelledby="earlier-title">
-        <h2 id="earlier-title">Earlier work</h2>
-        <div class="work-wide work-inset"><figure id="photo-08" class="work"><a href="assets/images/web/iowa-dome.webp" aria-label="Open photograph 08: Iowa State Capitol"><img src="assets/images/web/iowa-dome.webp" width="900" height="600" alt="Looking up at the circular dome of the Iowa State Capitol" loading="lazy" decoding="async"></a><figcaption><span class="frame-no">08</span> Iowa State Capitol</figcaption></figure></div>
-        <div class="work-pair work-pair-last"><figure id="photo-09" class="work"><a href="assets/images/web/Firefighters.webp" aria-label="Open photograph 09: Firefighters, 4th of July"><img src="assets/images/web/Firefighters.webp" width="720" height="900" alt="Firefighters and emergency vehicles at night beneath fireworks" loading="lazy" decoding="async"></a><figcaption><span class="frame-no">09</span> Firefighters, 4th of July</figcaption></figure><figure id="photo-10" class="work"><a href="assets/images/web/gas-station-cat.webp" aria-label="Open photograph 10: Gas station cat"><img src="assets/images/web/gas-station-cat.webp" width="900" height="900" alt="A cat outside a gas station at night" loading="lazy" decoding="async"></a><figcaption><span class="frame-no">10</span> Gas station cat</figcaption></figure></div>
+      <section class="gallery-chapter chapter-earlier" id="earlier" aria-labelledby="earlier-title">
+        <div class="chapter-title">
+          <h2 id="earlier-title">Earlier work</h2>
+          <span class="chapter-folio">08—10</span>
+        </div>
+        <div class="plate-grid earlier-grid">
+          <figure id="photo-08" class="work plate-dome"><a href="assets/images/web/iowa-dome.webp" aria-label="Open photograph 08: Iowa State Capitol"><img src="assets/images/web/iowa-dome.webp" width="900" height="600" alt="Looking up at the circular dome of the Iowa State Capitol" loading="lazy" decoding="async"></a><figcaption><span class="frame-no">08</span><span class="frame-title">Iowa State Capitol</span></figcaption></figure>
+          <figure id="photo-09" class="work plate-fire"><a href="assets/images/web/Firefighters.webp" aria-label="Open photograph 09: Firefighters, 4th of July"><img src="assets/images/web/Firefighters.webp" width="720" height="900" alt="Firefighters and emergency vehicles at night beneath fireworks" loading="lazy" decoding="async"></a><figcaption><span class="frame-no">09</span><span class="frame-title">Firefighters, 4th of July</span></figcaption></figure>
+          <figure id="photo-10" class="work plate-cat tilt-clockwise"><a href="assets/images/web/gas-station-cat.webp" aria-label="Open photograph 10: Gas station cat"><img src="assets/images/web/gas-station-cat.webp" width="900" height="900" alt="A cat outside a gas station at night" loading="lazy" decoding="async"></a><figcaption><span class="frame-no">10</span><span class="frame-title">Gas station cat</span></figcaption></figure>
+        </div>
+      </section>
+      <section class="contact-sheet-section" id="contact-sheet" aria-labelledby="sheet-title">
+        <div class="chapter-title">
+          <h2 id="sheet-title">Contact sheet</h2>
+          <span class="chapter-folio">01—10</span>
+        </div>
+        <div class="contact-sheet">
+          <a class="sheet-frame" href="#photo-01" aria-label="View photograph 01: Sunset on the Washington coast"><span class="sheet-image"><img src="assets/images/selected/coast-sunset-small.jpg" alt="" loading="lazy" decoding="async"></span><span class="sheet-no">01</span></a>
+          <a class="sheet-frame" href="#photo-02" aria-label="View photograph 02: Sea spray"><span class="sheet-image"><img src="assets/images/selected/sea-spray-small.jpg" alt="" loading="lazy" decoding="async"></span><span class="sheet-no">02</span></a>
+          <a class="sheet-frame" href="#photo-03" aria-label="View photograph 03: Lighthouse"><span class="sheet-image"><img src="assets/images/selected/lighthouse-small.jpg" alt="" loading="lazy" decoding="async"></span><span class="sheet-no">03</span></a>
+          <a class="sheet-frame" href="#photo-04" aria-label="View photograph 04: On the shore"><span class="sheet-image"><img src="assets/images/selected/shore-small.jpg" alt="" loading="lazy" decoding="async"></span><span class="sheet-no">04</span></a>
+          <a class="sheet-frame" href="#photo-05" aria-label="View photograph 05: Snow in Colorado"><span class="sheet-image"><img src="assets/images/selected/mountains-snow-small.jpg" alt="" loading="lazy" decoding="async"></span><span class="sheet-no">05</span></a>
+          <a class="sheet-frame" href="#photo-06" aria-label="View photograph 06: Church"><span class="sheet-image"><img src="assets/images/selected/church-small.jpg" alt="" loading="lazy" decoding="async"></span><span class="sheet-no">06</span></a>
+          <a class="sheet-frame" href="#photo-07" aria-label="View photograph 07: Motorcycle gathering"><span class="sheet-image"><img src="assets/images/selected/motorcycles-small.jpg" alt="" loading="lazy" decoding="async"></span><span class="sheet-no">07</span></a>
+          <a class="sheet-frame" href="#photo-08" aria-label="View photograph 08: Iowa State Capitol"><span class="sheet-image"><img src="assets/images/web/iowa-dome.webp" alt="" loading="lazy" decoding="async"></span><span class="sheet-no">08</span></a>
+          <a class="sheet-frame" href="#photo-09" aria-label="View photograph 09: Firefighters, 4th of July"><span class="sheet-image"><img src="assets/images/web/Firefighters.webp" alt="" loading="lazy" decoding="async"></span><span class="sheet-no">09</span></a>
+          <a class="sheet-frame" href="#photo-10" aria-label="View photograph 10: Gas station cat"><span class="sheet-image"><img src="assets/images/web/gas-station-cat.webp" alt="" loading="lazy" decoding="async"></span><span class="sheet-no">10</span></a>
+        </div>
       </section>
       <section class="archive-links" aria-label="Earlier photographic collections">
         <h2><a href="gallery-archive.html">Photographic archive</a></h2>
