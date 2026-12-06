@@ -103,8 +103,8 @@
 /* Ron Lach summer photograph; only the darker scene changes. */
 .field-home:not(.sunny-side) {
   background-color: #302c29;
-  background-image: linear-gradient(145deg, rgba(32,29,26,.66), rgba(23,27,29,.72)), url('assets/images/editorial/pexels-ron-lach-10608212.jpg');
-  background-position: center, 48% 55%;
+  background-image: linear-gradient(145deg, rgba(32,29,26,.66), rgba(23,27,29,.72)), url('assets/images/editorial/pexels-ron-lach-10608208.jpg');
+  background-position: center, center 64%;
   background-size: cover;
   background-repeat: no-repeat;
 }
