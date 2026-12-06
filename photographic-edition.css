@@ -135,3 +135,15 @@
   .essay-book .essay-cover:not(#edition-rv-exterior) :is(.essay-cover-title,.essay-cover-index) { writing-mode: horizontal-tb; }
   .essay-book .essay-cover:not(#edition-rv-exterior) .essay-cover-marks { display: none; }
 }
+
+/* Shared editorial inks and breathing room between photographic chapters. */
+.essay-book .photo-edition { --book-vermilion:#9d2538; }
+.photo-edition .edition-plates { row-gap:clamp(2rem,4vw,3rem); }
+.photo-edition figcaption > span:first-child { flex:0 0 auto; }
+.photo-edition figcaption > span:last-child { min-width:0; overflow-wrap:anywhere; }
+.photo-edition .edition-nav a { min-height:44px; display:inline-flex; align-items:center; }
+@media(max-width:620px) {
+  .photo-edition .edition-plates { row-gap:2rem; }
+  .photo-edition .edition-archive .edition-plates { row-gap:2rem; }
+  .essay-book .edition-chapter { margin-bottom:3rem; }
+}
