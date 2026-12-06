@@ -226,3 +226,16 @@ Linked pages: `index.html`, `about.html`, `gallery.html`, `quotes.html`, `blog.h
 - img: `assets/images/photographic-edition/rocky-slope.webp` — Rocky mountain slope
 
 Linked pages: `index.html`, `about.html`, `gallery.html`, `quotes.html`, `blog.html`, `vocation.html`, `projects.html`, `listen.html`
+
+## Archival reconciliation notes
+
+- Roadhouse jazz, near Angle Lake light rail station: the written memory is present in `photographic-essays.html#edition-washington-seattle`; historical source commit `9f0d631437376633cd2f2a078887318736753ab0`. The corresponding photograph has not been identified. Recover the original before publishing it; do not use a substitute.
+- `IMG_6040(1).webp`: intentionally excluded at the owner’s request. Do not restore automatically.
+- A complete comparison with the owner’s local original photographs, videos and older website exports remains outstanding.
+
+## Editorial preservation rules
+
+- Retain original captions, personal memories, identifiers and media references unless a correction is supported by the owner or original records.
+- Caption convention: subject or memory · place · date (only when known). Preserve longer narrative captions. For films, retain duration and music attribution where known.
+- Distinguish decorative images from meaningful photographs. An empty alt attribute is appropriate for decorative or redundant images, not meaningful images without another accessible label.
+- Before publishing, compare media references and linked writing against the previous version; investigate unexpected removals, check file existence and verify desktop/mobile layouts. Do not infer that an unreferenced file is disposable.
