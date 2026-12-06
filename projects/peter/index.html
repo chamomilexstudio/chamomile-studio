@@ -26,6 +26,14 @@ nav a{display:inline-flex;align-items:center;min-height:44px;padding-block:4px}
 
 /* Autumn chapter: preserve original framing and aspect ratios. */
 .autumn-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(24px,4vw,60px);align-items:center}.autumn-grid>.print{grid-column:span 6}.autumn-grid>.print:nth-child(4n+1){grid-column:2/12}.autumn-grid>.print:last-child{grid-column:2/12}.autumn-grid .print img{height:auto;width:100%}.autumn-grid .print:nth-child(4n+3){margin-top:clamp(0px,3vw,40px)}@media(max-width:600px){.autumn-grid{display:block}.autumn-grid>.print{margin:0 0 36px}.autumn-grid>.print:last-child{margin-bottom:0}}
+
+/* Optional listening: no external media is loaded until the visitor follows the link. */
+.ambient-listening{margin:0 0 18px;color:var(--muted);max-width:36rem;font-size:13px;line-height:1.5}
+.ambient-listening summary{width:fit-content;cursor:pointer;font-family:var(--mono);font-size:11px;letter-spacing:.035em;padding:8px 0;min-height:32px}
+.ambient-listening[open] summary{margin-bottom:4px}
+.ambient-listening p{margin:0 0 8px}
+.ambient-listening a{display:inline-block;text-decoration:underline;text-underline-offset:3px;padding:6px 0}
+@media(max-width:620px){.ambient-listening summary{min-height:44px;display:list-item;padding:13px 0}.ambient-listening a{min-height:44px;padding:12px 0}}
 </style></head>
 <body id="top">
 <a class="skip" href="#work">Skip to photographs</a>
@@ -33,6 +41,12 @@ nav a{display:inline-flex;align-items:center;min-height:44px;padding-block:4px}
 <main>
 <section id="work" class="opening wrap" aria-labelledby="journal-title">
 <div class="masthead"><div><p class="eyebrow">Photographic journal</p><h1 id="journal-title">In passing.</h1><p class="desc">Selected photographs &amp; observations.</p></div><div class="masthead-side"><svg class="network" viewBox="0 0 180 130" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width=".75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 117 41 94 68 81 92 53 126 35 169 12M41 94 20 75 7 63M41 94 36 119M68 81 55 55 33 40 26 12M55 55 78 27 85 7M92 53 120 73 147 78 174 61M120 73 115 103 144 123M126 35 142 51 174 61M92 53 92 20 111 3M68 81 82 109 104 127M33 40 9 36M78 27 92 20M142 51 147 78M82 109 115 103M55 55 92 53M20 75 55 55M126 35 111 3M169 12 142 51"/></g><g fill="currentColor"><circle cx="68" cy="81" r="2"/><circle cx="92" cy="53" r="2"/><circle cx="55" cy="55" r="1.8"/><circle cx="120" cy="73" r="1.5"/><circle cx="126" cy="35" r="1.6"/><circle cx="41" cy="94" r="1.5"/><circle cx="147" cy="78" r="1.3"/></g></svg><p class="micro">Archive / 01—22</p></div></div>
+<details class="ambient-listening">
+<summary>Optional listening / Medicine Buddha</summary>
+<p>Vive · <i>Ca Sarvetaratra (And Everything Else)</i> · 2014</p>
+<p>Listen in a separate tab while browsing. Apple Music may offer a short preview; full playback may require a subscription and sign-in. Availability varies by region.</p>
+<a href="https://music.apple.com/us/song/911647263" target="_blank" rel="noopener noreferrer">Listen on Apple Music ↗ <span class="micro">(opens in a new tab)</span></a>
+</details>
 <figure class="print hero-print" id="frame-01"><a href="photos/01.webp" aria-label="Open photograph 01: Golden mist over a field"><img src="photos/01.webp" alt="Golden mist over a field" width="1600" height="1067" fetchpriority=high></a><figcaption><span>01</span><span>Golden mist over a field</span></figcaption></figure>
 </section>
 <section class="chapter wrap" id="small-worlds" aria-labelledby="small-title">
