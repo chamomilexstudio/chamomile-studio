@@ -269,21 +269,28 @@ body > .page.layout-shell {
 }
 .section-listen .track-list h2 { margin: 0 0 .25rem; line-height: 1.5rem; }
 
-/* Entrance: the eight rows, photo and rotated wordmark share one height. */
+/* Radix / entrance: one origin at the centre of the photograph.
+   Eight equal navigation rows radiate in pairs from the horizontal axis;
+   the rotated wordmark uses the same composition height and midpoint. */
 .field-home {
   --home-row: 3rem;
   --home-composition-height: calc(var(--home-row) * 8);
   --home-strip: 5.5rem;
   --home-rail: 6.5rem;
-  --home-column-gap: 1.5rem;
+  --home-column-gap: calc(var(--home-row) / 2);
+  --home-rhythm: calc(var(--home-row) / 2);
 }
 .field-home .home {
   grid-template-columns: minmax(0, 26rem);
+  /* Equal outer tracks centre the photograph itself, not the combined
+     photograph-and-greeting block. The greeting occupies the lower track. */
+  grid-template-rows: 1fr var(--home-composition-height) 1fr;
   place-content: center;
-  gap: var(--space-large);
+  gap: var(--home-rhythm);
   padding: var(--space-large) var(--layout-gutter);
 }
 .field-home .home-composition {
+  grid-row: 2;
   grid-template-columns: minmax(0, var(--home-rail)) var(--home-strip) minmax(0, var(--home-rail));
   column-gap: var(--home-column-gap);
   justify-content: center;
@@ -297,6 +304,7 @@ body > .page.layout-shell {
   grid-template-columns: minmax(0, 1fr) var(--home-row) minmax(0, 1fr);
   inline-size: var(--home-composition-height);
   gap: var(--unit);
+  align-items: center;
   font-size: 1.875rem;
   line-height: 2.25rem;
 }
@@ -417,18 +425,31 @@ body > .page.layout-shell {
 .field-home .daisy-switch .gammadion { margin:auto; flex:none; }
 .field-home .home-nav-list li { min-width:0; }
 .field-home .home-nav a { white-space:nowrap; }
-.field-home .home-greeting { width:100%; }
-/* Keep the rule and greeting optically attached to the entrance. */
-.field-home .home { row-gap:clamp(1.25rem, 3.5vh, 1.75rem); }
-.field-home .home-greeting::before { margin-bottom:.875rem; }
+/* The greeting follows the same vertical axis, with modular spacing. */
+.field-home .home-greeting {
+  grid-row: 3;
+  align-self: start;
+  width: 100%;
+}
+.field-home .home-greeting::before {
+  width: var(--home-row);
+  margin-bottom: calc(var(--home-rhythm) / 2);
+}
 @media (max-width:23rem) {
   .field-home { --home-strip:3.5rem; --home-rail:5.5rem; --home-column-gap:.75rem; }
-  .field-home .home { padding-inline:1rem; gap:1.5rem; }
+  .field-home .home { padding-inline:1rem; }
   .field-home .home-wordmark { font-size:1.3rem; line-height:1.5rem; }
   .field-home .home-nav a { font-size:.75rem; letter-spacing:0; }
 }
 @media (max-height:34rem) and (orientation:landscape) {
-  .field-home .home { padding-block:1rem; gap:1rem; }
+  /* Short windows retain a natural, scrollable reading order. */
+  .field-home .home {
+    grid-template-rows: auto auto;
+    padding-block: 1rem;
+    gap: var(--home-rhythm);
+  }
+  .field-home .home-composition { grid-row: 1; }
+  .field-home .home-greeting { grid-row: 2; }
   .field-home { --home-row:2.75rem; }
 }
 .layout-shell > main > .section-description:first-of-type { margin-inline:auto; }
