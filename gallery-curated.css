@@ -6,19 +6,20 @@
 .section-gallery-curated .layout-shell > main {
   width: min(100%, 60rem);
 }
+/* The same centered heading axis as the other rooms; editorial plates remain free. */
 .section-gallery-curated .gallery-masthead {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  gap: 1.5rem;
-  margin-bottom: 3rem;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-medium);
+  margin-bottom: var(--space-large);
+  text-align: center;
 }
 .section-gallery-curated .gallery-masthead h1 {
-  font-size: clamp(3rem, 6.1vw, 4.5rem);
-  line-height: 1.08;
-  letter-spacing: -.035em;
-  margin: 0 0 .5rem;
-  text-align: left;
+  font-size: 3rem;
+  line-height: 3.5rem;
+  letter-spacing: -.025em;
+  margin: 0 0 var(--unit);
+  text-align: center;
 }
 .gallery-subtitle, .gallery-links, .chapter-folio {
   font: 400 .8125rem/1.5rem var(--font-mono);
@@ -27,7 +28,8 @@
 .gallery-subtitle { margin: 0; }
 .gallery-links {
   display: flex;
-  gap: 1.25rem;
+  gap: 0 var(--space-medium);
+  justify-content: center;
   align-items: center;
   flex-wrap: wrap;
 }
@@ -43,7 +45,7 @@
   text-underline-offset: 4px;
 }
 .gallery-chapter {
-  margin-bottom: clamp(3.5rem, 8vw, 6.75rem);
+  margin-bottom: var(--space-section);
 }
 .chapter-title {
   display: flex;
@@ -217,13 +219,7 @@
   min-height: 44px;
 }
 @media (max-width: 620px) {
-  .section-gallery-curated .gallery-masthead {
-    align-items: start;
-    flex-direction: column;
-    gap: .5rem;
-    margin-bottom: 1.75rem;
-  }
-  .section-gallery-curated .gallery-masthead h1 { font-size: 2.75rem; }
+  .section-gallery-curated .gallery-masthead { gap: var(--unit); }
   .gallery-links { gap: 1.5rem; }
   .gallery-chapter { margin-bottom: 3.5rem; }
   .chapter-title { padding-top: 1.25rem; margin-bottom: 1.5rem; }
@@ -256,10 +252,9 @@
 
 
 /* Related journal and film references, outside the photographic plates. */
-.section-gallery-curated .gallery-masthead > div { flex: 1 0 14rem; }
-.section-gallery-curated .gallery-links { justify-content: flex-end; gap: 0 .95rem; }
+.section-gallery-curated .gallery-links { justify-content: center; gap: 0 var(--space-medium); }
 .section-gallery-curated .gallery-marginalia {
-  margin: clamp(-3rem, -4vw, -1.5rem) 0 clamp(2.5rem, 5vw, 4rem);
+  margin: 0 0 var(--space-section);
   padding-block: .5rem;
   border-bottom: 1px solid var(--border);
   color: var(--ink-faint);
@@ -267,8 +262,10 @@
 }
 .gallery-marginalia a { display: inline-block; padding-block: .625rem; }
 @media (max-width: 620px) {
-  .section-gallery-curated .gallery-masthead > div { flex: 0 1 auto; }
-  .section-gallery-curated .gallery-links { justify-content: flex-start; gap: 0 .85rem; }
+  .section-gallery-curated .gallery-links { gap: 0 var(--space-medium); }
   .section-gallery-curated .chapter-title h2 { font-size: 1.6rem; min-width: 0; }
-  .section-gallery-curated .gallery-marginalia { margin-top: -1.75rem; }
+}
+
+@media (max-width: 44rem) {
+  .section-gallery-curated .gallery-masthead h1 { font-size: 2.25rem; line-height: 2.75rem; }
 }
