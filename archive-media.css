@@ -192,3 +192,26 @@
     margin-inline: auto;
   }
 }
+
+/* A quiet, opt-in listening note. Third-party player is loaded only on request. */
+.gallery-soundtrack {
+  max-width: 42rem;
+  margin: 0 auto var(--space-large);
+  display: grid;
+  justify-items: center;
+  gap: .25rem;
+  text-align: center;
+  color: var(--ink-faint);
+  font: 400 .78rem/1.5 var(--font-mono);
+}
+.gallery-soundtrack strong { color: var(--ink); font-weight: 500; }
+.gallery-soundtrack .soundtrack-label { color: #a83f48; letter-spacing: .1em; text-transform: uppercase; }
+.gallery-soundtrack .soundtrack-actions { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+.gallery-soundtrack button, .gallery-soundtrack a {
+  color: var(--forest); font: inherit; background: none; border: none;
+  text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+  display: inline-flex; align-items: center; min-height: 44px;
+}
+.gallery-soundtrack button:focus-visible { outline: 2px solid var(--ember); outline-offset: 3px; }
+#gallery-music-player { width: min(100%, 32rem); }
+#gallery-music-player iframe { width: 100%; height: 42px; border: 0; display: block; }
