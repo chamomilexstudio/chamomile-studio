@@ -114,3 +114,7 @@
 
 /* A single optional music link; the entrance remains silent by default. */
 .field-home .home-listen{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin:.25rem auto 0;padding:0 .65rem;color:var(--home-text);font:.78rem/1.5 var(--font-mono);text-decoration:none;letter-spacing:.035em}.field-home .home-listen:hover{text-decoration:underline;text-underline-offset:4px;color:var(--home-accent)}
+
+/* Keyboard navigation must remain visible in either entrance theme. */
+.field-home .skip { color:var(--home-bg); background:var(--home-text); }
+.field-home .skip:focus { z-index:10; }
