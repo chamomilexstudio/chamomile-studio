@@ -404,6 +404,25 @@ body > .page.layout-shell {
   .layout-shell .section-index { gap:.25rem .75rem; }
   .layout-shell .section-index a { text-align:center; }
 }
-@media (max-width:23rem) {
+@media (max-width:20rem) {
   .layout-shell .room-nav, .layout-shell > footer > nav { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
+
+/* Optical alignment: preserve the central photograph and vertical wordmark.
+   Keep the entrance geometry identical in both color modes. */
+.field-home .home-wordmark { block-size:max-content; max-width:none; }
+.field-home .home-nav-list li { min-width:0; }
+.field-home .home-nav a { white-space:nowrap; }
+.field-home .home-greeting { width:100%; }
+@media (max-width:23rem) {
+  .field-home { --home-strip:3.5rem; --home-rail:5.5rem; }
+  .field-home .home { padding-inline:1rem; gap:1.5rem; }
+  .field-home .home-wordmark { font-size:1.3rem; line-height:1.5rem; }
+  .field-home .home-nav a { font-size:.75rem; letter-spacing:0; }
+}
+@media (max-height:34rem) and (orientation:landscape) {
+  .field-home .home { padding-block:1rem; gap:1rem; }
+  .field-home { --home-row:2.75rem; }
+}
+.layout-shell > main > .section-description:first-of-type { margin-inline:auto; }
+.layout-shell .section-index { row-gap:0; }
