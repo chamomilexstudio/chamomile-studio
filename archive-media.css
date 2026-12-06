@@ -153,3 +153,65 @@
   gap: var(--space-medium);
 }
 .hike-print figcaption span:last-child { flex-shrink: 0; }
+
+/* Opening sequence: the trail, the sea, then the still images. */
+.section-gallery-curated .gallery-opening {
+  max-width: 48rem;
+  margin-inline: auto;
+  margin-bottom: calc(var(--unit) * 8);
+}
+.gallery-opening .chapter-title { margin-bottom: var(--space-medium); }
+.gallery-opening .chapter-folio { color: #a83f48; }
+.gallery-opening .film-heading { text-align: center; }
+.gallery-opening .opening-kicker {
+  display: block;
+  color: #a83f48;
+  font: 500 .7rem/1.5 var(--font-mono,monospace);
+  letter-spacing: .12em;
+  margin-bottom: var(--unit);
+}
+.section-gallery-curated .gallery-opening .film-heading h3 {
+  font-size: clamp(2rem,4vw,3rem);
+  line-height: 1.15;
+}
+.section-gallery-curated .gallery-opening .hike-print {
+  width: 100%;
+  max-width: 48rem;
+}
+.section-gallery-curated .gallery-opening .beach-pair .moving-print:last-child {
+  margin-top: 0;
+}
+.gallery-opening .film-notes {
+  margin-inline: auto;
+  margin-top: var(--space-section);
+}
+.section-gallery-curated .gallery-opening .film-notes .moving-print:first-child { margin-top: 0; }
+@media(max-width: 620px) {
+  .section-gallery-curated .gallery-opening .film-pair .moving-print {
+    width: min(100%, 19rem);
+    margin-inline: auto;
+  }
+}
+
+/* A quiet, opt-in listening note. Third-party player is loaded only on request. */
+.gallery-soundtrack {
+  max-width: 42rem;
+  margin: 0 auto var(--space-large);
+  display: grid;
+  justify-items: center;
+  gap: .25rem;
+  text-align: center;
+  color: var(--ink-faint);
+  font: 400 .78rem/1.5 var(--font-mono);
+}
+.gallery-soundtrack strong { color: var(--ink); font-weight: 500; }
+.gallery-soundtrack .soundtrack-label { color: #a83f48; letter-spacing: .1em; text-transform: uppercase; }
+.gallery-soundtrack .soundtrack-actions { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+.gallery-soundtrack button, .gallery-soundtrack a {
+  color: var(--forest); font: inherit; background: none; border: none;
+  text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+  display: inline-flex; align-items: center; min-height: 44px;
+}
+.gallery-soundtrack button:focus-visible { outline: 2px solid var(--ember); outline-offset: 3px; }
+#gallery-music-player { width: min(100%, 32rem); }
+#gallery-music-player iframe { width: 100%; height: 42px; border: 0; display: block; }
