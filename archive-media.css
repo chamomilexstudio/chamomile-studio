@@ -140,3 +140,16 @@
   .film-notes { margin-right: auto; }
   .film-heading { margin-bottom: var(--space-medium); }
 }
+
+/* A landscape prologue to the two vertical Third Beach films. */
+.section-gallery-curated .film-series .hike-print {
+  width: min(100%, 42rem);
+  max-width: 100%;
+  margin: 0 auto var(--space-large);
+}
+.hike-print figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-medium);
+}
+.hike-print figcaption span:last-child { flex-shrink: 0; }
