@@ -153,3 +153,42 @@
   gap: var(--space-medium);
 }
 .hike-print figcaption span:last-child { flex-shrink: 0; }
+
+/* Opening sequence: the trail, the sea, then the still images. */
+.section-gallery-curated .gallery-opening {
+  max-width: 48rem;
+  margin-inline: auto;
+  margin-bottom: calc(var(--unit) * 8);
+}
+.gallery-opening .chapter-title { margin-bottom: var(--space-medium); }
+.gallery-opening .chapter-folio { color: #a83f48; }
+.gallery-opening .film-heading { text-align: center; }
+.gallery-opening .opening-kicker {
+  display: block;
+  color: #a83f48;
+  font: 500 .7rem/1.5 var(--font-mono,monospace);
+  letter-spacing: .12em;
+  margin-bottom: var(--unit);
+}
+.section-gallery-curated .gallery-opening .film-heading h3 {
+  font-size: clamp(2rem,4vw,3rem);
+  line-height: 1.15;
+}
+.section-gallery-curated .gallery-opening .hike-print {
+  width: 100%;
+  max-width: 48rem;
+}
+.section-gallery-curated .gallery-opening .beach-pair .moving-print:last-child {
+  margin-top: 0;
+}
+.gallery-opening .film-notes {
+  margin-inline: auto;
+  margin-top: var(--space-section);
+}
+.section-gallery-curated .gallery-opening .film-notes .moving-print:first-child { margin-top: 0; }
+@media(max-width: 620px) {
+  .section-gallery-curated .gallery-opening .film-pair .moving-print {
+    width: min(100%, 19rem);
+    margin-inline: auto;
+  }
+}
