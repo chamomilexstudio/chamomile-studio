@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A local-first exercise library and movement session notebook.">
+  <meta name="author" content="Serafeim">
+  <link rel="icon" href="gammadion.svg" type="image/svg+xml">
+  <title>chamomile.studio | Physical Culture</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=Shippori+Mincho:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="geometry.css">
+  <style>
+    #session { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin: 1rem 0; }
+    #session select, #session button, #clear { font: inherit; font-size: 1rem; color: inherit; background: transparent; border: 1px solid currentColor; border-radius: 2px; min-height: 44px; padding: .35rem .65rem; max-width: 100%; }
+    #session button, #clear { cursor: pointer; }
+    #session :focus-visible, #clear:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+    article dt { font-weight: 600; }
+    article dd { margin-bottom: .65rem; }
+  </style>
+</head>
+<body class="section-article">
+  <a class="skip" href="#content">Skip to content</a>
+
+  <div class="page layout-shell article">
+
+    <header class="site-header" id="top">
+      <a class="wordmark" href="index.html">
+        <span>chamomile</span>
+        <img class="gammadion" src="gammadion.svg" alt="" width="16" height="16">
+        <span>studio</span>
+      </a>
+    <nav class="room-nav" aria-label="Main navigation">
+        <a href="about.html">about</a>
+        <a href="gallery.html">gallery</a>
+        <a href="quotes.html">library</a>
+        <a href="blog.html">journal</a>
+        <a href="vocation.html">vocation</a>
+        <a href="projects.html">projects</a>
+        <a href="listen.html">listen</a>
+        <a href="mailto:hello@chamomile.studio">contact</a>
+      </nav>
+    </header>
+
+    <main id="content">
+      <a class="back-link" href="studies.html#physical">← back to Studies</a>
+      <article><h1>Physical Culture</h1>
+<p class="section-description">Movement, strength, ease and recovery. A local-first notebook, not a prescribed fitness program.</p>
+<h2>Exercise library</h2><dl><dt>Chair sit-to-stand</dt><dd>Use a stable chair; stand and sit slowly with control. Use support where needed.</dd><dt>Wall push-up</dt><dd>Hands on a stable wall; lower and press gently, keeping a comfortable range.</dd><dt>Walking</dt><dd>Choose a comfortable route and a pace at which conversation feels easy.</dd><dt>Supported balance</dt><dd>Stand near a secure support and practice controlled weight shifts.</dd></dl>
+<h2>Choose a session</h2><form id="session"><label for="kind">Session</label><select id="kind"><option>Easy walk</option><option>Movement practice</option><option>Rest / recovery</option></select> <button type="submit">Record session</button></form>
+<p>Movement practice: choose one or two library movements, start with a few comfortable repetitions, and rest as needed. Stop before strain or pain, leave recovery time between strength sessions, and increase only one element gradually once the current work feels comfortable. Rest is a valid choice.</p>
+<h2>Session log</h2><p>Only the date and session type are stored on this browser. No accounts, medical details or uploads. Clearing browser storage removes records. Avoid saving on shared devices.</p><p id="status" role="status"></p><ul id="log"></ul><button id="clear" type="button">Clear local entries</button><noscript><p>JavaScript is required to record sessions. The library remains available.</p></noscript>
+<script src="physical-culture.js" defer></script></article>
+
+    </main>
+
+    <footer>
+      <nav aria-label="Footer">
+        <a href="about.html">about</a>
+        <a href="gallery.html">gallery</a>
+        <a href="quotes.html">library</a>
+        <a href="blog.html">journal</a>
+        <a href="vocation.html">vocation</a>
+        <a href="projects.html">projects</a>
+        <a href="listen.html">listen</a>
+        <a href="mailto:hello@chamomile.studio">contact</a>
+      </nav>
+      <div class="footer-utilities">
+        <a href="index.html">home</a>
+        <a class="back-to-top" href="#top">↑ top</a>
+      </div>
+    </footer>
+
+  </div>
+
+</body>
+</html>
