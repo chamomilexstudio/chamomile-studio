@@ -2,7 +2,7 @@
 .field-home {
   --home-bg:#252e27;
   --home-text:#eee6d1;
-  --home-accent:#ff9292;
+  --home-accent:#f5f1e8;
   --home-rule:var(--home-accent);
   --home-wordmark:var(--home-accent);
   --home-navigation:#f5f1e8;
@@ -14,7 +14,7 @@
 .field-home.sunny-side {
   --home-bg:#f5f1e8;
   --home-text:#30332f;
-  --home-accent:#9d2538;
+  --home-accent:#30332f;
   --home-rule:var(--home-accent);
   --home-wordmark:var(--home-accent);
   --home-navigation:#294f45;
@@ -54,7 +54,7 @@
   border-radius:50%;color:var(--home-accent);
 }
 .field-home .daisy-switch .gammadion {
-  display:block;width:29px;height:29px;padding:0;
+  display:block;width:24px;height:24px;padding:0;
   background:none;border-radius:0;object-fit:contain;
   transition:opacity .2s;
 }
