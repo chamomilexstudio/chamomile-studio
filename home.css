@@ -100,10 +100,10 @@
   .field-home,.field-home * {transition:none!important}
 }
 
-/* Original night photograph; only the background changes. */
+/* Ron Lach summer photograph; only the darker scene changes. */
 .field-home:not(.sunny-side) {
-  background-color: #252e27;
-  background-image: linear-gradient(145deg, rgba(24,43,33,.82), rgba(19,34,26,.87)), url('assets/images/editorial/pexels-ron-lach-10607995.webp');
+  background-color: #302c29;
+  background-image: linear-gradient(145deg, rgba(32,29,26,.66), rgba(23,27,29,.72)), url('assets/images/editorial/pexels-ron-lach-10608212.jpg');
   background-position: center, 48% 55%;
   background-size: cover;
   background-repeat: no-repeat;

@@ -5,7 +5,7 @@
   button.addEventListener('click', () => {
     const sunny = document.body.classList.toggle('sunny-side');
     button.setAttribute('aria-pressed', String(sunny));
-    button.title = sunny ? 'Switch to night mode' : 'Switch to day mode';
-    if (status) status.textContent = sunny ? 'Day mode.' : 'Night mode.';
+    button.title = sunny ? 'Switch to dark scene' : 'Switch to light scene';
+    if (status) status.textContent = sunny ? 'Light scene.' : 'Dark scene.';
   });
 })();
