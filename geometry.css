@@ -410,7 +410,9 @@ body > .page.layout-shell {
 
 /* Optical alignment: preserve the central photograph and vertical wordmark.
    Keep the entrance geometry identical in both color modes. */
-.field-home .home-wordmark { block-size:max-content; max-width:none; }
+.field-home .home-wordmark { block-size:max-content; max-width:none; width:auto; }
+.field-home .daisy-switch { writing-mode:horizontal-tb; align-self:center; justify-self:center; }
+.field-home .daisy-switch .gammadion { margin:auto; flex:none; }
 .field-home .home-nav-list li { min-width:0; }
 .field-home .home-nav a { white-space:nowrap; }
 .field-home .home-greeting { width:100%; }
