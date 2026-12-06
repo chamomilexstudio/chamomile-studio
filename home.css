@@ -2,25 +2,27 @@
 .field-home {
   --home-bg:#252e27;
   --home-text:#eee6d1;
-  --home-accent:#efc17f;
-  --home-rule:#869080;
+  --home-accent:#dc7779;
+  --home-rule:#dc7779;
   --home-hover:#ffffff12;
   position:relative; isolation:isolate;
   background:var(--home-bg); color:var(--home-text);
   transition:background-color .45s ease,color .45s ease;
 }
 .field-home.sunny-side {
-  --home-bg:#f3efe6;
-  --home-text:#3a302a;
-  --home-accent:#733b2d;
-  --home-rule:#9a846c;
+  --home-bg:#f5f1e8;
+  --home-text:#30332f;
+  --home-accent:#a83f48;
+  --home-rule:#a83f48;
+  --home-wordmark:#a83f48;
+  --home-navigation:#355f57;
   --home-hover:#ffffff70;
 }
 .secret-background {
   position:fixed;inset:0;z-index:-1;pointer-events:none;
-  background-color:#f3efe6;
+  background-color:#f5f1e8;
   /* Fill the full viewport without stretching; preserve the lower-right edge. */
-  background-image:linear-gradient(to bottom,#f3efe6c2 0%,#f3efe6b8 53%,#f3efe68f 100%),url('assets/images/web/curtain-light.jpg');
+  background-image:linear-gradient(to bottom,#f5f1e8c2 0%,#f5f1e8b8 53%,#f5f1e88f 100%),url('assets/images/web/curtain-light.jpg');
   background-size:100% 100%,cover;
   background-position:center,right bottom;
   background-repeat:no-repeat;
@@ -42,7 +44,7 @@
   writing-mode:vertical-rl;transform:rotate(180deg);
   display:flex;align-items:center;justify-content:center;
   margin:0;gap:.55em;font:400 clamp(1.35rem,2.6vw,1.87rem)/1.15 var(--font-display);
-  letter-spacing:.025em;color:var(--home-text);white-space:nowrap;
+  letter-spacing:.025em;color:var(--home-wordmark,var(--home-text));white-space:nowrap;
 }
 .daisy-switch {
   display:grid;place-items:center;appearance:none;writing-mode:horizontal-tb;
@@ -68,7 +70,7 @@
 .field-home .home-nav a {
   display:flex;align-items:center;justify-content:flex-start;writing-mode:horizontal-tb;
   min-inline-size:5.5rem;min-block-size:44px;
-  padding:.2rem .3rem;color:var(--home-text);text-decoration:none;
+  padding:.2rem .3rem;color:var(--home-navigation,var(--home-text));text-decoration:none;
   font:400 clamp(.82rem,.74rem + .23vw,.98rem)/1.32 var(--font-mono);
   letter-spacing:.035em;border-radius:2px;
 }
@@ -83,7 +85,7 @@
     /* Full-height portrait crop; keep the subject and lower part in view. */
     background-size:100% 100%,cover;
     background-position:center,65% bottom;
-    background-image:linear-gradient(to bottom,#f3efe6bd 0%,#f3efe6b0 55%,#f3efe68f 100%),url('assets/images/web/curtain-light.jpg');
+    background-image:linear-gradient(to bottom,#f5f1e8bd 0%,#f5f1e8b0 55%,#f5f1e88f 100%),url('assets/images/web/curtain-light.jpg');
   }
 }
 @media(max-width:390px){
