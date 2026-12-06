@@ -392,3 +392,18 @@ body > .page.layout-shell {
   .layout-shell .library-index li { grid-template-columns: minmax(0, 1fr); gap: var(--unit); }
   .layout-shell .library-index .resource-type { max-width: none; text-align: left; }
 }
+
+/* Editorial and accessibility refinements: preserve the established geometry. */
+.layout-shell :is(a,button,summary):focus-visible { outline:2px solid var(--ember); outline-offset:3px; }
+.layout-shell main :is(img,video) { max-inline-size:100%; }
+.layout-shell main figcaption { overflow-wrap:anywhere; }
+.layout-shell main .section-description { max-width:66ch; }
+@media (max-width:35rem) {
+  .layout-shell .entries li { flex-wrap:wrap; }
+  .layout-shell .entry-date { flex-shrink:1; }
+  .layout-shell .section-index { gap:.25rem .75rem; }
+  .layout-shell .section-index a { text-align:center; }
+}
+@media (max-width:23rem) {
+  .layout-shell .room-nav, .layout-shell > footer > nav { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
