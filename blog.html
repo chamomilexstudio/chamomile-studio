@@ -12,6 +12,18 @@
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=Shippori+Mincho:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="geometry.css">
+  <style>
+    .journal-discovery { margin-block: 3rem 0; text-align: center; }
+    .journal-discovery summary {
+      display: inline-grid; place-items: center; width: 44px; height: 44px;
+      color: var(--ink-faint); font-size: 1.2rem; cursor: pointer; list-style: none;
+    }
+    .journal-discovery summary::-webkit-details-marker { display: none; }
+    .journal-discovery summary:hover, .journal-discovery[open] summary { color: var(--ember); }
+    .journal-discovery figure { margin: 0 auto; width: min(100%, 12rem); }
+    .journal-discovery img { width: 100%; height: auto; }
+    .journal-discovery img[hidden] { display: none; }
+  </style>
 </head>
 <body class="section-blog">
   <a class="skip" href="#content">Skip to content</a>
@@ -70,6 +82,31 @@
 
       <h2 id="earlier-years">Earlier years</h2>
       <ul class="entries library-index"><li><a href="blog/movement.html">Movement — parkour and freerunning</a><span class="resource-type entry-date">Age 12–13</span></li></ul>
+
+      <details class="journal-discovery" id="little-discovery">
+        <summary aria-label="A little discovery">✳</summary>
+        <figure>
+          <img data-discovery-src="assets/images/editorial/journal-dance.webp" width="432" height="768" alt="A person in a white sweatshirt dancing" decoding="async" hidden>
+          <noscript><a href="assets/images/editorial/journal-dance.webp">Open a little discovery</a></noscript>
+        </figure>
+      </details>
+      <script>
+        (() => {
+          const discovery = document.getElementById('little-discovery');
+          const image = discovery.querySelector('img');
+          const sync = () => {
+            if (discovery.open) {
+              image.src = image.dataset.discoverySrc;
+              image.hidden = false;
+            } else {
+              image.hidden = true;
+              image.removeAttribute('src');
+            }
+          };
+          discovery.addEventListener('toggle', sync);
+          sync();
+        })();
+      </script>
 
     </main>
 
