@@ -351,3 +351,42 @@ body > .page.layout-shell {
   .field-home .home-nav a { font-size: .8125rem; line-height: 1.25rem; }
   .field-home .home-line { font-size: 1.1875rem; line-height: 1.75rem; }
 }
+
+
+/* Editorial rooms — a common frame, distinct reading surfaces. */
+.layout-shell .study-catalogue {
+  margin-block: var(--space-medium) var(--space-large);
+  border-top: var(--rule);
+}
+.layout-shell .study-catalogue > div {
+  display: grid;
+  grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
+  gap: var(--space-medium);
+  padding-block: var(--space-medium);
+  border-bottom: var(--rule);
+  scroll-margin-top: var(--space-medium);
+}
+.layout-shell .study-catalogue dt {
+  font: 400 1.25rem/1.6 var(--font-display);
+  color: var(--ink);
+}
+.layout-shell .study-catalogue dd { margin: 0; color: var(--ink-soft); }
+.layout-shell .study-catalogue > div:target dt { color: var(--ember); }
+.section-about .layout-shell .entries li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 12rem);
+  gap: var(--unit) var(--space-medium);
+}
+.section-about .layout-shell .entries li > span {
+  font: 400 .75rem/1.5 var(--font-mono);
+  color: var(--ink-faint);
+}
+.layout-shell .library-index { overflow-wrap: anywhere; }
+.layout-shell .library-index .resource-type { max-width: 15rem; text-align: right; }
+.layout-shell .section-index a { min-height: 44px; display: inline-flex; align-items: center; }
+@media (max-width: 35rem) {
+  .layout-shell .study-catalogue > div,
+  .section-about .layout-shell .entries li,
+  .layout-shell .library-index li { grid-template-columns: minmax(0, 1fr); gap: var(--unit); }
+  .layout-shell .library-index .resource-type { max-width: none; text-align: left; }
+}
