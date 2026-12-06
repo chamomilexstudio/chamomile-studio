@@ -1,11 +1,11 @@
 /* Chamomile — photographic edition, scoped to the new editorial sections. */
 .photo-edition { --edition-rule: 1px solid var(--border,#c9cbbd); }
-.photo-edition .edition-intro { max-width: 44rem; margin: 0 auto 3rem; }
-.photo-edition .edition-nav { display:flex; flex-wrap:wrap; justify-content:center; gap:.5rem 1.25rem; padding:1rem 0; border-block:var(--edition-rule); margin-bottom:3rem; font:.8rem/1.5 var(--font-mono,monospace); }
+.photo-edition .edition-intro { max-width: 44rem; margin: 0 auto var(--space-section); }
+.photo-edition .edition-nav { display:flex; flex-wrap:wrap; justify-content:center; gap:.5rem 1.25rem; padding:1rem 0; border-block:var(--edition-rule); margin-bottom:var(--space-section); font:.8rem/1.5 var(--font-mono,monospace); }
 .photo-edition .edition-nav a { padding:.5rem 0; }
-.photo-edition .edition-chapter { margin:0 0 clamp(3rem,8vw,6rem); scroll-margin-top:1rem; }
-.photo-edition .edition-chapter h2 { margin:0 0 1.6rem; padding-top:1rem; border-top:var(--edition-rule); font:400 clamp(1.6rem,3vw,2.4rem)/1.25 var(--font-display,Georgia); }
-.photo-edition .edition-plates { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); align-items:start; gap:clamp(2.5rem,6vw,4.5rem) 1rem; }
+.photo-edition .edition-chapter { margin:0 0 var(--space-section); scroll-margin-top:1rem; }
+.photo-edition .edition-chapter h2 { margin:0 0 var(--space-large); padding-top:var(--space-medium); border-top:var(--edition-rule); font:400 clamp(1.6rem,3vw,2.4rem)/1.25 var(--font-display,Georgia); }
+.photo-edition .edition-plates { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); align-items:start; gap:var(--space-section) var(--space-medium); }
 .photo-edition figure { margin:0; grid-column:span 6; min-width:0; }
 .photo-edition figure.wide { grid-column:2/12; }
 .photo-edition figure.lead { grid-column:1/-1; }
@@ -13,7 +13,7 @@
 .photo-edition figure.portrait:nth-child(even) { grid-column:8/12; margin-top:2rem; }
 .photo-edition figure img { display:block; width:100%; height:auto; }
 .photo-edition figure a { display:block; }
-.photo-edition figcaption { margin:.65rem 0 0; display:flex; gap:1rem; justify-content:space-between; text-align:left; font:.75rem/1.5 var(--font-mono,monospace); color:var(--ink-faint,#555e51); }
+.photo-edition figcaption { margin:var(--unit) 0 0; display:flex; gap:1rem; justify-content:space-between; text-align:left; font:.75rem/1.5 var(--font-mono,monospace); color:var(--ink-faint,#555e51); }
 .photo-edition .edition-poem { max-width:34rem; margin:3rem auto; padding:1.5rem; border-block:var(--edition-rule); text-align:center; }
 .photo-edition .edition-poem p { margin:.6rem 0; }
 .photo-edition .edition-archive { margin:3rem 0; }
