@@ -13,8 +13,8 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="geometry.css">
   <link rel="stylesheet" href="gallery-curated.css?v=2">
-  <link rel="stylesheet" href="archive-media.css?v=3">
-  <script src="archive-media.js" defer></script>
+  <link rel="stylesheet" href="archive-media.css?v=4">
+  <script src="archive-media.js?v=2" defer></script>
   <link rel="stylesheet" href="photographic-edition.css">
 </head>
 <body class="section-gallery section-gallery-curated">
@@ -68,6 +68,15 @@
             <p>Near Forks, Washington · 23rd birthday</p>
             <p><a href="https://flic.kr/p/2rQUdQo">The hike to Third Beach</a> — a video of the walk to the coast before taking the driftwood photographs and films.</p>
           </div>
+          <aside class="gallery-soundtrack" aria-label="Optional gallery soundtrack">
+            <span class="soundtrack-label">Listening note</span>
+            <span><strong>Hey Moon</strong> · John Maus</span>
+            <div class="soundtrack-actions">
+              <button type="button" id="gallery-music-toggle" aria-controls="gallery-music-player" aria-expanded="false" hidden>Load player</button>
+              <a href="https://johnmaus.bandcamp.com/track/hey-moon" target="_blank" rel="noopener noreferrer">Listen in a new tab ↗</a>
+            </div>
+            <div id="gallery-music-player" hidden></div>
+          </aside>
           <figure class="moving-print hike-print" id="third-beach-hike">
             <video class="archive-video" controls playsinline preload="none" width="1280" height="720" poster="assets/media/third-beach-hike.jpg" aria-label="The hike to Third Beach">
               <source src="assets/media/third-beach-hike.mp4" type="video/mp4">
