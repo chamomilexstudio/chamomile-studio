@@ -43,3 +43,95 @@
   .photo-edition .edition-plates { grid-template-columns:minmax(0,1fr); gap:var(--space-large); }
   .photo-edition .edition-plates > figure.photo-portrait.photo-pair { grid-column:1/-1; max-width:26rem; }
 }
+
+/* Photographic book — original plates, quiet marginal lettering.
+   Deliberately scoped to the essays; gallery and homepage are unchanged. */
+.essay-book .photo-edition {
+  --book-jade: #396d62;
+  --book-vermilion: #a83f48;
+  --book-blue: #45627a;
+}
+.essay-book .edition-intro { max-width: 38rem; color: var(--book-jade); }
+.essay-book .edition-nav { margin-bottom: var(--space-section); }
+.essay-book .edition-chapter { margin-bottom: calc(var(--unit) * 9); }
+.essay-book .essay-chapter-heading {
+  max-width: 48rem;
+  margin: 0 auto var(--space-medium);
+  padding-block: var(--space-medium) 0;
+  border-top: var(--edition-rule);
+}
+.essay-book .essay-chapter-heading h2 {
+  margin: .25rem 0;
+  border: 0;
+  padding: 0;
+  color: var(--ink);
+}
+.essay-book .essay-chapter-number {
+  color: var(--book-jade);
+  font: 500 .8rem/1.5 var(--font-mono,monospace);
+  letter-spacing: .16em;
+}
+.essay-book .essay-translation {
+  margin: 0;
+  color: var(--book-blue);
+  font: 400 1rem/1.5 var(--font-display,Georgia);
+}
+.essay-book .edition-chapter > p { max-width: 48rem; margin-inline: auto; }
+.essay-book .edition-plates > .essay-cover {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) 4.25rem;
+  column-gap: var(--space-medium);
+  align-items: stretch;
+  max-width: 48rem;
+  margin-block: var(--space-medium) var(--space-large);
+}
+.essay-book #edition-rv-exterior { max-width: 36rem; }
+.essay-book .essay-cover > a { min-width: 0; }
+.essay-book .essay-cover-margin {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-medium);
+  min-width: 0;
+  padding-block: var(--unit);
+}
+.essay-book .essay-cover-title {
+  writing-mode: vertical-rl;
+  color: var(--book-vermilion);
+  font: 400 clamp(1.3rem,2.7vw,2.25rem)/1.15 var(--font-display,Georgia);
+}
+.essay-book .essay-cover-marks {
+  flex: 1;
+  min-height: 1rem;
+  width: 3px;
+  background: repeating-linear-gradient(to bottom,var(--book-vermilion) 0 6px,transparent 6px 14px);
+  max-height: 4rem;
+}
+.essay-book .essay-cover-index {
+  writing-mode: vertical-rl;
+  color: var(--book-blue);
+  font: 400 .62rem/1.4 var(--font-mono,monospace);
+  letter-spacing: .08em;
+}
+.essay-book .essay-cover figcaption { grid-column: 1/-1; }
+@media(max-width: 620px) {
+  .essay-book .edition-plates > .essay-cover { grid-template-columns: minmax(0,1fr) 2.75rem; column-gap: var(--unit); }
+  .essay-book .essay-cover-margin { gap: var(--unit); }
+  .essay-book .essay-cover-title { font-size: 1.15rem; }
+  .essay-book .essay-cover-index { font-size: .55rem; }
+  .essay-book .essay-cover-marks { max-height: 2rem; }
+}
+@media(max-width: 400px) {
+  .essay-book .edition-plates > .essay-cover { grid-template-columns: minmax(0,1fr); }
+  .essay-book .essay-cover-margin { flex-direction: row; justify-content: space-between; padding-block: var(--unit) 0; }
+  .essay-book .essay-cover-title, .essay-book .essay-cover-index { writing-mode: horizontal-tb; }
+  .essay-book .essay-cover-marks { display: none; }
+}
+
+/* Landscape opening rails need more vertical room than the portrait cover. */
+@media(max-width: 560px) {
+  .essay-book .edition-plates > .essay-cover:not(#edition-rv-exterior) { grid-template-columns: minmax(0,1fr); }
+  .essay-book .essay-cover:not(#edition-rv-exterior) .essay-cover-margin { flex-direction: row; justify-content: space-between; padding-block: var(--unit) 0; }
+  .essay-book .essay-cover:not(#edition-rv-exterior) :is(.essay-cover-title,.essay-cover-index) { writing-mode: horizontal-tb; }
+  .essay-book .essay-cover:not(#edition-rv-exterior) .essay-cover-marks { display: none; }
+}
