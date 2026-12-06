@@ -269,3 +269,15 @@
 @media (max-width: 44rem) {
   .section-gallery-curated .gallery-masthead h1 { font-size: 2.25rem; line-height: 2.75rem; }
 }
+
+/* Publication rhythm: retain the authored sequence and natural image ratios. */
+.section-gallery-curated .gallery-masthead { margin-bottom:clamp(2rem,5vw,4rem); }
+.section-gallery-curated .gallery-chapter { margin-bottom:clamp(3rem,6vw,5rem); }
+.section-gallery-curated .archive-links .section-description { max-width:60ch; }
+.section-gallery-curated .plate-grid .work figcaption { gap:.75rem; }
+.plate-grid .frame-title { min-width:0; overflow-wrap:anywhere; }
+@media(max-width:620px) {
+  .section-gallery-curated .chapter-title { flex-wrap:wrap; gap:.5rem 1rem; }
+  .section-gallery-curated .gallery-links { gap:0 .85rem; }
+  .section-gallery-curated .plate-grid .work figcaption { font-size:.75rem; }
+}
