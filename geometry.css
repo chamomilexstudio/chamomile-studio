@@ -454,3 +454,12 @@ body > .page.layout-shell {
 }
 .layout-shell > main > .section-description:first-of-type { margin-inline:auto; }
 .layout-shell .section-index { row-gap:0; }
+
+/* Memoria: quiet photographic and devotional plates */
+.layout-shell main .memory-plate { width:min(100%,25rem); margin:1.5rem auto 2rem; }
+.layout-shell main .devotional-plate { width:min(100%,17rem); margin:1.5rem auto; }
+.layout-shell main .memory-plate img,.layout-shell main .devotional-plate img { display:block; width:100%; height:auto; }
+.layout-shell main .memory-plate figcaption,.layout-shell main .devotional-plate figcaption { margin-top:.65rem; font-size:.85rem; color:var(--ink-faint); text-align:center; }
+.layout-shell main .devotional-diptych { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.5rem; align-items:start; max-width:36rem; margin:1.5rem auto; }
+.layout-shell main .devotional-diptych .devotional-plate { width:100%; margin:0; }
+@media(max-width:420px){.layout-shell main .devotional-diptych{grid-template-columns:1fr;max-width:17rem}}
