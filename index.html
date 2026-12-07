@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Homepage. Edit the greetings and links here. home.css controls the themes and wallpaper, geometry.css sets the layout, and home.js runs the theme switch and dance. -->
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -11,12 +12,17 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=Shippori+Mincho:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="home.css?v=summer-3">
-  <script src="home.js?v=scenes-1" defer></script>
-  <link rel="stylesheet" href="geometry.css?v=radix-1">
+  <link rel="stylesheet" href="home.css?v=party-scene-9">
+  <script src="home.js?v=party-scene-5" defer></script>
+  <link rel="stylesheet" href="geometry.css?v=spacing-1">
 </head>
 <body class="home-page field-home">
   <div class="secret-background" aria-hidden="true"></div>
+  <!-- The party photo loads on demand from data-src. Change the cover crop in home.css. -->
+  <div class="party-wallpaper" aria-hidden="true">
+    <!-- Wallpaper photo by Ron Lach, Pexels 10608198. Edit the steady tint in home.css. -->
+    <img class="party-wallpaper-photo" data-src="assets/images/editorial/pexels-ron-lach-10608198.webp?v=2" alt="">
+  </div>
 
   <a class="skip" href="#home-navigation">Skip to navigation</a>
   <main class="home">
@@ -29,8 +35,14 @@
         <span>studio</span>
       </p>
 
-      <img class="home-photo" src="assets/images/web/milk-strip.jpg" width="2922" height="1592" alt="A person drinking milk through a red straw">
+      <!-- The still photo is the default. home.js swaps in the dancer and plays the trimmed audio when the dash is pressed. -->
+      <div class="home-photo" id="home-photo">
+        <img class="home-milk" src="assets/images/web/milk-strip.jpg" width="2922" height="1592" alt="A person drinking milk through a red straw">
+        <div class="home-dancer" data-frames="assets/images/editorial/home-dance-frames.webp" role="img" aria-label="A person in a white sweatshirt dancing" hidden></div>
+        <audio class="home-dance-audio" src="assets/media/home-dance-13s-30s.m4a" preload="none" hidden></audio>
+      </div>
 
+      <!-- Edit the vertical link list here. During playback home.js makes it unavailable until the dance ends. -->
       <nav class="home-nav" id="home-navigation" aria-label="Main" tabindex="-1">
         <ul class="home-nav-list">
           <li><a href="about.html">about</a></li>
@@ -45,8 +57,13 @@
       </nav>
     </div>
 
+    <!-- The dash becomes the stop control during the dance. Edit the two greeting spans below. -->
     <div class="home-greeting">
-      <h1 class="home-line">Dear Friend, welcome to my corner of the internet.</h1>
+      <button class="home-discovery" type="button" aria-label="A little surprise" aria-controls="home-photo home-navigation" hidden></button>
+      <h1 class="home-line">
+        <span class="home-welcome">Dear Friend, welcome to my corner of the internet.</span>
+        <span class="home-party-message" hidden>Dear Friend, it's time to party!</span>
+      </h1>
     </div>
 
     <p class="theme-status sr-only" aria-live="polite"></p>

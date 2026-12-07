@@ -8,4 +8,120 @@
     button.title = sunny ? 'Switch to dark scene' : 'Switch to light scene';
     if (status) status.textContent = sunny ? 'Light scene.' : 'Dark scene.';
   });
+
+  const discovery = document.querySelector('.home-discovery');
+  const navigation = document.querySelector('#home-navigation');
+  const skip = document.querySelector('.skip');
+  const milk = document.querySelector('.home-milk');
+  const dancer = document.querySelector('.home-dancer');
+  const audio = document.querySelector('.home-dance-audio');
+  const wallpaper = document.querySelector('.party-wallpaper');
+  const wallpaperPhoto = wallpaper?.querySelector('.party-wallpaper-photo');
+  const welcome = document.querySelector('.home-welcome');
+  const partyMessage = document.querySelector('.home-party-message');
+  if (!discovery || !navigation || !milk || !dancer || !audio || !wallpaperPhoto || !welcome || !partyMessage) return;
+
+  const columns = 16;
+  const rows = 11;
+  const frameCount = 172;
+  const framesPerSecond = 20;
+  let spriteReady;
+  let wallpaperReady;
+  let attempt = 0;
+  let active = false;
+  let nextFrame;
+  let lastFrame = -1;
+
+  const showFrame = () => {
+    if (!active || dancer.hidden) return;
+    const frame = Math.floor(audio.currentTime * framesPerSecond) % frameCount;
+    if (frame !== lastFrame) {
+      const column = frame % columns;
+      const row = Math.floor(frame / columns);
+      dancer.style.backgroundPosition = `${100 * column / (columns - 1)}% ${100 * row / (rows - 1)}%`;
+      lastFrame = frame;
+    }
+    nextFrame = requestAnimationFrame(showFrame);
+  };
+
+  const stop = message => {
+    if (!active) return;
+    active = false;
+    attempt++;
+    cancelAnimationFrame(nextFrame);
+    audio.pause();
+    dancer.hidden = true;
+    milk.hidden = false;
+    document.body.classList.remove('is-party');
+    navigation.inert = false;
+    welcome.hidden = false;
+    partyMessage.hidden = true;
+    discovery.setAttribute('aria-label', 'A little surprise');
+    if (status) status.textContent = message;
+  };
+
+  const loadFrames = () => {
+    if (!spriteReady) {
+      const sprite = new Image();
+      sprite.src = dancer.dataset.frames;
+      spriteReady = sprite.decode().then(() => {
+        dancer.style.backgroundImage = `url("${sprite.src}")`;
+      }).catch(error => {
+        spriteReady = undefined;
+        throw error;
+      });
+    }
+    return spriteReady;
+  };
+
+  const loadWallpaper = () => {
+    if (!wallpaperReady) {
+      wallpaperPhoto.src = wallpaperPhoto.dataset.src;
+      wallpaperReady = wallpaperPhoto.decode().then(() => {
+        wallpaper.classList.add('is-ready');
+      }).catch(() => {
+        wallpaperReady = undefined;
+      });
+    }
+    return wallpaperReady;
+  };
+
+  discovery.addEventListener('click', async () => {
+    if (active) {
+      stop('Original photograph restored.');
+      return;
+    }
+
+    const thisAttempt = ++attempt;
+    active = true;
+    if (status) status.textContent = 'Loading the surprise.';
+    audio.currentTime = 0;
+    try {
+      const playback = audio.play();
+      await Promise.all([playback, loadFrames(), loadWallpaper()]);
+      if (!active || thisAttempt !== attempt) return;
+      lastFrame = -1;
+      milk.hidden = true;
+      dancer.hidden = false;
+      if (navigation.contains(document.activeElement) || document.activeElement === skip) {
+        discovery.focus({ preventScroll: true });
+      }
+      navigation.inert = true;
+      document.body.classList.add('is-party');
+      discovery.setAttribute('aria-label', 'Stop dance and show navigation');
+      welcome.hidden = true;
+      partyMessage.hidden = false;
+      showFrame();
+      if (status) status.textContent = 'Surprise revealed.';
+    } catch {
+      if (thisAttempt === attempt) stop('The surprise could not play.');
+    }
+  });
+
+  audio.addEventListener('ended', () => stop('Original photograph restored.'));
+  audio.addEventListener('error', () => stop('The surprise could not play.'));
+  window.addEventListener('pagehide', () => stop(''));
+
+  discovery.hidden = false;
+  discovery.closest('.home-greeting').classList.add('has-discovery');
 })();

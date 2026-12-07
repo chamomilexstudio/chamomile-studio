@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Journal index. Edit section lists here and individual posts in blog/. Local links with # point to matching id attributes further down this page. -->
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -11,7 +12,113 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=Shippori+Mincho:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="geometry.css">
+  <link rel="stylesheet" href="geometry.css?v=spacing-1">
+  <style>
+    .journal-scene {
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      align-items: center;
+      background: #1d1923;
+      color: #fbefe2;
+      margin-block: 1.7rem 2.5rem;
+    }
+    .journal-scene::before {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      content: "";
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 78% 8%, #60415b 0%, transparent 58%),
+        radial-gradient(ellipse at 100% 97%, #35415e 0%, transparent 54%);
+      transition: opacity 1.3s ease;
+    }
+    .journal-scene.is-dimmed::before { opacity: .18; }
+    .journal-scene-photo { display: grid; margin: 0; min-width: 0; }
+    .journal-scene-photo img { grid-area: 1 / 1; display: block; width: 100%; height: auto; }
+    .journal-scene-photo .journal-scene-second { opacity: 0; transition: opacity .85s ease; }
+    .journal-scene-photo .journal-scene-second[aria-hidden="false"] { opacity: 1; }
+    .journal-scene-copy { min-width: 0; padding: clamp(1.25rem, 4vw, 2rem); }
+    .journal-scene .journal-scene-place {
+      color: #dfc1d2;
+      font: 400 .875rem/1.55 var(--font-mono);
+      letter-spacing: .07em;
+      margin: 0 0 .75rem;
+    }
+    /* The feature headline needs its own line spacing inside the two-column card. */
+    .journal-scene .journal-scene-copy h2 {
+      color: inherit;
+      font: 400 clamp(1.875rem, 4.5vw, 2.125rem)/1.17 var(--font-display);
+      letter-spacing: -.025em;
+      text-wrap: balance;
+      margin: 0 0 .85rem;
+      border: 0;
+      padding: 0;
+    }
+    .journal-scene-links { display: flex; flex-wrap: wrap; gap: .25rem 1.35rem; margin: 0; }
+    .journal-scene a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      color: #fbefe2;
+      text-decoration: underline;
+      text-underline-offset: .25em;
+      text-decoration-color: #bb91a9;
+    }
+    .journal-scene a:hover { text-decoration-color: currentColor; }
+    .journal-scene :is(a, button):focus-visible { outline: 2px solid #fbefe2; outline-offset: 3px; }
+    .journal-scene-controls[hidden] { display: none; }
+    .journal-scene-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .55rem;
+      margin-block-start: .7rem;
+    }
+    .journal-scene-controls button {
+      min-block-size: 44px;
+      border: 1px solid #d0aec2;
+      border-radius: 2px;
+      padding: .45rem .75rem;
+      background: transparent;
+      color: #fbefe2;
+      font: 400 .875rem/1.35 var(--font-mono);
+      cursor: pointer;
+    }
+    .journal-scene-status:not([data-error]) {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    .journal-scene-status[data-error] { flex-basis: 100%; font-size: 1rem; }
+    .journal-scene-controls button:hover, .journal-scene-light[aria-pressed="true"] {
+      background: #fbefe2;
+      color: #1d1923;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .journal-scene::before, .journal-scene-photo .journal-scene-second { transition: none; }
+    }
+    @media (max-width: 38rem) {
+      .journal-scene { grid-template-columns: 1fr; }
+      .journal-scene-photo img { max-height: 27rem; object-fit: contain; }
+    }
+    .journal-discovery { margin-block: 3rem 0; text-align: center; }
+    .journal-discovery summary {
+      display: inline-grid; place-items: center; width: 44px; height: 44px;
+      color: var(--ink-faint); font-size: 1.2rem; cursor: pointer; list-style: none;
+    }
+    .journal-discovery summary::-webkit-details-marker { display: none; }
+    .journal-discovery summary:hover, .journal-discovery[open] summary { color: var(--ember); }
+    .journal-discovery figure { margin: 0 auto; width: min(100%, 12rem); }
+    .journal-discovery img { width: 100%; height: auto; }
+    .journal-discovery img[hidden] { display: none; }
+  </style>
+  <link rel="stylesheet" href="section-photographs.css?v=5">
 </head>
 <body class="section-blog">
   <a class="skip" href="#content">Skip to content</a>
@@ -37,8 +144,28 @@
     </header>
 
     <main id="content">
-    <h1>Journal</h1>
+    <h1 class="section-heading section-heading--journal">Journal</h1>
       <p class="section-description">Notes from journeys, things I have made, and subjects I keep returning to. Earlier entries are preserved below.</p>
+      <!-- Roadhouse feature. The script near the bottom controls the second photo and the stage lights. -->
+      <section class="journal-scene" id="roadhouse" aria-labelledby="roadhouse-title">
+        <figure class="journal-scene-photo">
+          <img src="assets/images/photographic-edition/roadhouse-01.webp" width="1536" height="2048" alt="Three musicians with bass and accordion under magenta and blue stage lights" fetchpriority="high">
+          <img class="journal-scene-second" src="assets/images/photographic-edition/roadhouse-02.webp" width="1536" height="2048" alt="The three musicians on stage, with the accordionist and bassist performing" loading="lazy" decoding="async" aria-hidden="true">
+        </figure>
+        <div class="journal-scene-copy">
+          <p class="journal-scene-place">Washington · Angle Lake</p>
+          <h2 id="roadhouse-title">Tuesday night jazz at The Roadhouse</h2>
+          <p class="journal-scene-links">
+            <a href="photographic-essays.html#edition-roadhouse-01">See the two photographs</a>
+            <a href="#explore">Explore the Journal</a>
+          </p>
+          <div class="journal-scene-controls" hidden>
+            <button class="journal-scene-switch" type="button">Show the second photograph</button>
+            <button class="journal-scene-light" type="button" aria-pressed="false">Dim the stage lights</button>
+            <span class="journal-scene-status" role="status"></span>
+          </div>
+        </div>
+      </section>
       <nav class="section-index" aria-label="Journal sections"><a href="#explore">Explore</a><a href="#photo-essays">Photographic essays</a><a href="#essays">Essays</a><a href="#colorado-years">Colorado years</a><a href="#other-journeys">Other journeys</a><a href="#earlier-years">Earlier years</a></nav>
       <h2 id="explore">A few paths to explore</h2>
       <ul class="entries library-index">
@@ -78,6 +205,68 @@
       <h2 id="earlier-years">Earlier years</h2>
       <ul class="entries library-index"><li><a href="colorado-west.html#angels-landing">Angels Landing, 2021</a><span class="resource-type">A trip with Daniel and Ilya</span></li><li><a href="colorado-west.html#arches-2021">Arches National Park, 2021</a><span class="resource-type">Road trip</span></li></ul>
       <ul class="entries library-index"><li><a href="blog/movement.html">Movement — parkour and freerunning</a><span class="resource-type entry-date">Age 12–13</span></li></ul>
+
+      <!-- Optional Journal discovery. Keep this detail element and its ID for links that open the section. -->
+      <details class="journal-discovery" id="little-discovery">
+        <summary aria-label="A little surprise">✳</summary>
+        <figure>
+          <img data-discovery-src="assets/images/editorial/journal-dance.webp" width="432" height="768" alt="A person in a white sweatshirt dancing" decoding="async" hidden>
+          <noscript><a href="assets/images/editorial/journal-dance.webp">✳</a></noscript>
+        </figure>
+      </details>
+      <script>
+        (() => {
+          const stage = document.getElementById('roadhouse');
+          const lights = stage.querySelector('.journal-scene-light');
+          lights.addEventListener('click', () => {
+            const dimmed = stage.classList.toggle('is-dimmed');
+            lights.setAttribute('aria-pressed', String(dimmed));
+          });
+          const controls = stage.querySelector('.journal-scene-controls');
+          const switchPhoto = controls.querySelector('.journal-scene-switch');
+          const status = controls.querySelector('[role="status"]');
+          const [first, second] = stage.querySelectorAll('.journal-scene-photo img');
+          switchPhoto.addEventListener('click', async () => {
+            if (switchPhoto.getAttribute('aria-disabled') === 'true') return;
+            if (second.getAttribute('aria-hidden') === 'false') {
+              second.setAttribute('aria-hidden', 'true');
+              first.removeAttribute('aria-hidden');
+              switchPhoto.textContent = 'Show the second photograph';
+              status.textContent = 'First photograph shown.';
+              return;
+            }
+            status.removeAttribute('data-error');
+            switchPhoto.setAttribute('aria-disabled', 'true');
+            try {
+              await second.decode();
+              second.setAttribute('aria-hidden', 'false');
+              first.setAttribute('aria-hidden', 'true');
+              switchPhoto.textContent = 'Show the first photograph';
+              status.textContent = 'Second photograph shown.';
+            } catch {
+              status.setAttribute('data-error', '');
+              status.textContent = 'Second photograph unavailable here. Use the link to see both photographs.';
+            } finally {
+              switchPhoto.removeAttribute('aria-disabled');
+            }
+          });
+          controls.hidden = false;
+
+          const discovery = document.getElementById('little-discovery');
+          const image = discovery.querySelector('img');
+          const sync = () => {
+            if (discovery.open) {
+              image.src = image.dataset.discoverySrc;
+              image.hidden = false;
+            } else {
+              image.hidden = true;
+              image.removeAttribute('src');
+            }
+          };
+          discovery.addEventListener('toggle', sync);
+          sync();
+        })();
+      </script>
 
     </main>
 

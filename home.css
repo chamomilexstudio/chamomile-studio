@@ -31,6 +31,55 @@
   opacity:0;transition:opacity .5s ease;
 }
 .sunny-side .secret-background {opacity:1}
+.party-wallpaper {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: #342620;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .45s ease;
+}
+.is-party .party-wallpaper.is-ready { opacity: 1; }
+.party-wallpaper::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+.party-wallpaper-photo {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 41%;
+}
+.party-wallpaper::after {
+  background:
+    radial-gradient(ellipse at 48% 50%, #261a1770, #261a1730 68%, #261a1780),
+    linear-gradient(to top, #261a17a0, transparent 36%);
+}
+.sunny-side .party-wallpaper::after {
+  background:
+    radial-gradient(ellipse at 48% 50%, #f5f1e8a8, #f5f1e86b 68%, #f5f1e8b8),
+    linear-gradient(to top, #f5f1e8c0, transparent 36%);
+}
+@media (max-aspect-ratio: 4/5) {
+  .party-wallpaper-photo { object-position: 58% 57%; }
+  .party-wallpaper::after { background: #261a178f; }
+  .sunny-side .party-wallpaper::after { background: #f5f1e8a6; }
+}
+
+.field-home.is-party .daisy-switch .gammadion {
+  animation: home-party-spin 2.7s linear infinite;
+}
+@keyframes home-party-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .field-home.is-party .daisy-switch .gammadion { animation: none; }
+}
+.field-home .home-line [hidden] { display: none; }
 .field-home .home {
   display:grid;grid-template-columns:minmax(0,31rem);place-content:center;
   gap:clamp(1.2rem,2.5vw,1.8rem);min-height:100vh;min-height:100svh;
@@ -64,8 +113,40 @@
   width:clamp(3.6rem,7.7vw,5.75rem);height:clamp(18.5rem,55svh,29rem);
   object-fit:cover;object-position:52% center;border:0;
   outline:none;
+  position: relative;
+}
+.field-home .home-photo [hidden] { display: none; }
+.field-home .home-milk {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 52% center;
+}
+.field-home .home-dancer {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+  height: 100%;
+  width: auto;
+  max-width: none;
+  aspect-ratio: 9 / 16;
+  background-repeat: no-repeat;
+  background-size: 1600% 1100%;
+  opacity: .86;
+  z-index: 0;
+  pointer-events: none;
+}
+.field-home.is-party :is(.home-wordmark, .home-greeting) {
+  position: relative;
+  z-index: 1;
+  text-shadow: 0 1px 2px var(--home-bg), 0 0 .45rem var(--home-bg);
 }
 .field-home .home-nav {writing-mode:horizontal-tb;display:block;justify-self:center;white-space:nowrap;}
+.field-home .home-nav { transition: opacity .35s ease, visibility .35s; }
+.field-home.is-party .home-nav { opacity: 0; visibility: hidden; }
+.field-home.is-party .skip { visibility: hidden; }
 .field-home .home-nav-list {display:flex;flex-direction:column;align-items:flex-start;list-style:none;margin:0;padding:0;}
 .field-home .home-nav-list li {margin:0;padding:0;list-style:none;}
 .field-home .home-nav a {
@@ -83,10 +164,10 @@
 .sr-only {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 @media (max-aspect-ratio:1/1) {
   .secret-background {
-    /* Portrait screens use the portrait photograph (Ron Lach, Pexels 10608198). */
+    /* Full-height portrait crop; keep the subject and lower part in view. */
     background-size:100% 100%,cover;
     background-position:center,65% bottom;
-    background-image:linear-gradient(to bottom,#f5f1e8bd 0%,#f5f1e8b0 55%,#f5f1e88f 100%),url('assets/images/web/curtain-jump.jpg');
+    background-image:linear-gradient(to bottom,#f5f1e8bd 0%,#f5f1e8b0 55%,#f5f1e88f 100%),url('assets/images/web/curtain-light.jpg');
   }
 }
 @media(max-width:390px){
@@ -112,8 +193,46 @@
   .field-home:not(.sunny-side) { background-position: center, 49% center; }
 }
 
-/* A single optional music link; the entrance remains silent by default. */
-.field-home .home-listen{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin:.25rem auto 0;padding:0 .65rem;color:var(--home-text);font:.78rem/1.5 var(--font-mono);text-decoration:none;letter-spacing:.035em}.field-home .home-listen:hover{text-decoration:underline;text-underline-offset:4px;color:var(--home-accent)}
+.field-home .home-greeting.has-discovery::before { content: none; }
+.field-home .home-discovery[hidden] { display: none; }
+.field-home .home-discovery {
+  position: relative;
+  display: block;
+  width: var(--home-row);
+  height: 2px;
+  border: 0;
+  padding: 0;
+  margin: 0 auto calc(var(--home-rhythm) / 2);
+  background: var(--home-rule);
+  color: var(--home-accent);
+  cursor: pointer;
+}
+.field-home .home-discovery::after {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: -32px;
+  block-size: 44px;
+  content: "";
+}
+.field-home.is-party .home-discovery { background: transparent; }
+.field-home.is-party .home-discovery::after {
+  inset-block-start: 50%;
+  transform: translateY(-50%);
+}
+.field-home.is-party .home-discovery::before {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: .75rem;
+  height: .75rem;
+  transform: translate(-50%, -50%);
+  background: var(--home-rule);
+  content: "";
+}
+.field-home .home-discovery:focus-visible { outline: none; }
+.field-home .home-discovery:focus-visible::after {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
 
 /* Keyboard navigation must remain visible in either entrance theme. */
 .field-home .skip { color:var(--home-bg); background:var(--home-text); }
