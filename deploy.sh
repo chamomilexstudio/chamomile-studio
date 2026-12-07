@@ -4,7 +4,7 @@
 # 1. Backs up the live site on the server.
 # 2. Copies the committed files (not notes, scripts or uncommitted work).
 set -e
-SERVER="you@your-server"   # <- edit once: your SSH login
+SERVER="root@chamomile.studio"   # <- edit once: your SSH login
 
 cd "$(dirname "$0")"
 ssh "$SERVER" 'mkdir -p ~/backups && tar czf ~/backups/chamomile-$(date +%F-%H%M).tgz -C /var/www chamomile.studio'
