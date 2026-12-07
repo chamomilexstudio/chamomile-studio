@@ -96,6 +96,10 @@
   display:flex;align-items:center;justify-content:center;
   margin:0;gap:.55em;font:400 clamp(1.35rem,2.6vw,1.87rem)/1.15 var(--font-display);
   font-weight:600;letter-spacing:.025em;color:var(--home-wordmark,var(--home-text));white-space:nowrap;
+  /* Safari: the display font is Japanese (Shippori Mincho). Without this, Safari uses its
+     vertical glyph spacing for Latin letters and they overlap. Lay letters out sideways instead. */
+  -webkit-text-orientation:sideways;text-orientation:sideways;
+  font-feature-settings:"vert" 0,"vpal" 0,"vkrn" 0;
 }
 .daisy-switch {
   display:grid;place-items:center;appearance:none;writing-mode:horizontal-tb;
