@@ -1,0 +1,34 @@
+/* Page colors, spacing, and type */
+:root {
+  --paper: #f1ecdf;
+  --ink: #26332b;
+  --forest: #1e3028;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.6 Georgia, serif;
+}
+header { background: var(--forest); color: var(--paper); }
+.wrap { width: min(90%, 52rem); margin-inline: auto; }
+header .wrap, footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 2rem;
+}
+h1 { margin: 0; font-size: clamp(2.8rem, 8vw, 5rem); font-weight: normal; line-height: 1.1; }
+h1 small { display: block; margin-top: .4rem; font-size: 1rem; letter-spacing: .12em; }
+main { padding-block: 2rem; }
+main p { max-width: 44ch; margin: 0 0 1.5rem; font-size: 1.2rem; }
+main img { display: block; max-width: 100%; height: auto; }
+summary { cursor: pointer; padding-block: .75rem; }
+.album { display: grid; grid-template-columns: 3fr 2fr; gap: 1rem; align-items: start; }
+footer { flex-wrap: wrap; border-top: 1px solid #c9c3b0; }
+a { color: inherit; text-underline-offset: .2em; }
+@media (max-width: 36rem) {
+  .album { grid-template-columns: 1fr; }
+}
