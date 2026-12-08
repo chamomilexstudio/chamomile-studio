@@ -44,6 +44,10 @@
   visibility: hidden;
   pointer-events: none;
 }
+.field-home.is-party,
+.field-home.is-party .home-discovery {
+  cursor: url("assets/images/dance-cursor.svg") 11 3, pointer;
+}
 .is-party .party-wallpaper-photo { visibility: visible; }
 @media (max-aspect-ratio: 4/5) {
   .party-wallpaper-photo { object-position: 58% 57%; }
