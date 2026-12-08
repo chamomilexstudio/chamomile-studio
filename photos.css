@@ -829,3 +829,45 @@
   }
   .section-gallery-curated .disclosure-count { font-size: .68rem; }
 }
+
+/* Personal notebooks: compact native disclosures on the related pages. */
+.notebook-disclosure {
+  margin: 1.5rem 0;
+  border-block-start: 1px solid var(--border, #c9cbbd);
+  padding: .5rem 0;
+}
+.notebook-disclosure > summary {
+  cursor: pointer;
+  padding: .75rem 0;
+  min-height: 44px;
+  font: 400 clamp(1.1rem, 2vw, 1.4rem)/1.4 var(--font-display, Georgia);
+}
+.notebook-disclosure > summary:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+.notebook-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  align-items: start;
+  margin: 1rem auto;
+  max-width: 48rem;
+}
+.notebook-grid figure { margin: 0; min-width: 0; }
+.notebook-grid :is(img,video) {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 530px;
+  object-fit: contain;
+}
+.notebook-grid figcaption {
+  display: block;
+  font: .75rem/1.5 var(--font-mono, monospace);
+  margin: .5rem 0 0;
+  text-align: start;
+}
+@media(max-width:620px) {
+  .notebook-grid { grid-template-columns: minmax(0,1fr); }
+}

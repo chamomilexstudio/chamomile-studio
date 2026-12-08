@@ -4,6 +4,12 @@
   if (!button) return;
   button.addEventListener('click', () => {
     const sunny = document.body.classList.toggle('sunny-side');
+    const mark = button.querySelector('.gammadion');
+    if (mark && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      mark.getAnimations().forEach(animation => animation.cancel());
+      mark.animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(360deg)' }],
+        { duration: 420, easing: 'ease-out' });
+    }
     button.setAttribute('aria-pressed', String(sunny));
     button.title = sunny ? 'Switch to dark scene' : 'Switch to light scene';
     if (status) status.textContent = sunny ? 'Light scene.' : 'Dark scene.';

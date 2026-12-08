@@ -36,7 +36,7 @@ document.addEventListener('play', event => {
 })();
 
 /* Reveal targets inside closed native disclosures, including deep links from other pages. */
-if (document.body.classList.contains('section-gallery-curated')) {
+if (document.querySelector('details')) {
   const revealFragment = hash => {
     if (!hash || hash === '#') return;
     let id;
