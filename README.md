@@ -21,6 +21,6 @@ Plain HTML and CSS. No build step: open `index.html` in a browser to preview.
 
 ## Rules
 
-- Friends' and family businesses appear only as unnamed concepts until they agree.
+- Friends' and family businesses appear only as concepts under placeholder names until they agree.
 - Nothing from `Personal/` or the private repositories belongs here.
 - Photo credits live on the About page.
