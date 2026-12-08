@@ -7,48 +7,81 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
     steps:
       - uses: actions/checkout@v4
       - run: python3 scripts/check-site.py
       - run: node --check home.js
       - run: python3 -m pip install playwright
-      - run: python3 -m playwright install --with-deps chromium webkit
-      - run: |
+      - run: python3 -m playwright install --with-deps ${{ matrix.browser }}
+      - name: Browser checks and screenshots
+        env:
+          ENGINE: ${{ matrix.browser }}
+        run: |
+          mkdir -p review-screenshots
           python3 -m http.server 8765 >/tmp/chamomile-http.log 2>&1 &
           python3 - <<'PY'
+          import os
           from playwright.sync_api import sync_playwright
           with sync_playwright() as p:
-              for engine in [p.chromium, p.webkit]:
-                  browser=engine.launch()
-                  for width,height in [(1440,900),(390,844),(320,568)]:
-                      page=browser.new_page(viewport={"width":width,"height":height})
+              engine=getattr(p,os.environ["ENGINE"])
+              browser=engine.launch()
+              failures=[]
+              for width,height in [(1440,900),(390,844),(320,568)]:
+                  page=browser.new_page(viewport={"width":width,"height":height},has_touch=width<500)
+                  name=f"review-screenshots/{engine.name}-{width}x{height}"
+                  try:
                       page.goto("http://127.0.0.1:8765/")
                       page.evaluate("document.fonts.ready")
+                      page.screenshot(path=name+"-dark.png")
                       assert page.locator(".home-nav a").count()==8
                       photo=page.locator(".home-photo").bounding_box()
-                      assert abs(photo["x"]+photo["width"]/2-width/2)<2
-                      assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                      assert abs(photo["x"]+photo["width"]/2-width/2)<2, "photo off-center"
+                      assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), "homepage overflow"
                       page.locator(".daisy-switch").click()
-                      assert page.locator(".home-photo").bounding_box()==photo
+                      page.wait_for_timeout(650)
+                      page.screenshot(path=name+"-light.png")
+                      assert page.locator(".home-photo").bounding_box()==photo, "theme changed geometry"
                       page.locator(".home-discovery").click(force=True)
                       page.wait_for_selector("body.is-party",timeout=30000)
+                      page.wait_for_timeout(450)
+                      page.screenshot(path=name+"-dance.png")
                       assert page.locator(".home-dancer").is_visible()
-                      assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-                      page.wait_for_timeout(400)
-                      assert page.locator(".home-dance-audio").evaluate("(a)=>!a.paused && !a.muted && a.currentTime>0")
-                      page.mouse.click(5,5)
-                      assert not page.locator("body.is-party").count()
+                      assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), "dance overflow"
+                      assert page.locator(".home-dance-audio").evaluate("(a)=>!a.paused && !a.muted && a.currentTime>0"), "audio did not advance"
+                      if width<500:
+                          page.touchscreen.tap(5,5)
+                      else:
+                          page.mouse.click(5,5)
+                      assert not page.locator("body.is-party").count(), "tap/click dismissal failed"
                       assert page.locator(".home-dance-audio").evaluate("(a)=>a.paused")
                       page.emulate_media(reduced_motion="reduce")
                       page.locator(".home-discovery").click(force=True)
                       page.wait_for_selector("body.is-party")
                       position=page.locator(".home-dancer").evaluate("(e)=>e.style.backgroundPosition")
                       page.wait_for_timeout(400)
+                      page.screenshot(path=name+"-reduced-motion.png")
                       assert page.locator(".home-dancer").evaluate("(e)=>e.style.backgroundPosition")==position
                       page.keyboard.press("Escape")
                       assert not page.locator("body.is-party").count()
                       print(engine.name,width,height,"PASS")
+                  except Exception as exc:
+                      page.screenshot(path=name+"-failure.png")
+                      failures.append(f"{engine.name} {width}x{height}: {exc}")
+                  finally:
                       page.close()
-                  browser.close()
+              browser.close()
+              if failures:
+                  raise AssertionError("\n".join(failures))
           PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: review-screenshots-${{ matrix.browser }}
+          path: review-screenshots/
+          if-no-files-found: ignore
+          retention-days: 7
