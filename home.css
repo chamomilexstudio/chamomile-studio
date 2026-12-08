@@ -122,7 +122,15 @@
   opacity: .86;
   z-index: 0;
   pointer-events: none;
+  /* Fade the clip's square edges into the wallpaper. */
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent), linear-gradient(to bottom, #000 80%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent), linear-gradient(to bottom, #000 80%, transparent);
+  mask-composite: intersect;
 }
+/* During the dance the wordmark steps aside so it doesn't cross the dancer. */
+.field-home .home-wordmark { transition: translate .35s ease; }
+.field-home.is-party .home-wordmark { translate: -2rem 0; }
 .field-home.is-party :is(.home-wordmark, .home-greeting) {
   position: relative;
   z-index: 1;
@@ -169,7 +177,7 @@
 /* Ron Lach summer photograph; only the darker scene changes. */
 .field-home:not(.sunny-side, .is-party) {
   background-color: #302c29;
-  background-image: linear-gradient(145deg, rgba(32,29,26,.66), rgba(23,27,29,.72)), url('assets/images/editorial/pexels-ron-lach-10608208.jpg');
+  background-image: linear-gradient(145deg, rgba(32,29,26,.66), rgba(23,27,29,.72)), url('assets/images/editorial/pexels-ron-lach-10608208-full.webp');
   background-position: center, center 64%;
   background-size: cover;
   background-repeat: no-repeat;
@@ -224,6 +232,15 @@
   white-space: pre;
   pointer-events: none;
   z-index: 1;
+  transform-origin: 50% 100%;
+  animation: home-ghost-sway 1.3s ease-in-out infinite alternate;
+}
+@keyframes home-ghost-sway {
+  from { transform: translateY(0) rotate(-3deg); }
+  to   { transform: translateY(-5px) rotate(3deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .field-home.is-party .home-party-ghost { animation: none; }
 }
 @media (max-height: 620px) {
   .field-home.is-party .home-party-ghost { display: none; }
