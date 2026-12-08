@@ -1,0 +1,772 @@
+/*
+ * photos.css: everything for photographs, films and section-heading photos.
+ * Loaded after style.css and geometry.css on the pages that show photos.
+ * It was four files; each part below keeps its old name in its heading.
+ */
+
+/* ==== Gallery photo grid and selection layout (was gallery-curated.css) ==== */
+/*
+ * Chamomile photographic journal.
+ * The outside frame remains precise. Inside it, photographs are laid out as
+ * an editorial sequence of prints at their natural proportions.
+ */
+.section-gallery-curated .layout-shell > main {
+  width: min(100%, 60rem);
+}
+/* The same centered heading axis as the other rooms; editorial plates remain free. */
+.section-gallery-curated .gallery-masthead {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-medium);
+  margin-bottom: var(--space-large);
+  text-align: center;
+}
+.section-gallery-curated .gallery-masthead h1 {
+  font-size: 3rem;
+  line-height: 3.5rem;
+  letter-spacing: -.025em;
+  margin: 0 0 var(--unit);
+  text-align: center;
+}
+.gallery-subtitle, .gallery-links, .chapter-folio {
+  font: 400 .8125rem/1.5rem var(--font-mono);
+  color: var(--ink-faint);
+}
+.gallery-subtitle { margin: 0; }
+.gallery-links {
+  display: flex;
+  gap: 0 var(--space-medium);
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.gallery-links a {
+  color: var(--forest);
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+}
+.gallery-links a:hover, .gallery-links a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.gallery-chapter {
+  margin-bottom: var(--space-section);
+}
+.chapter-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  border-top: 1px solid var(--border);
+  padding-top: 1.5rem;
+  margin-bottom: clamp(1.5rem, 3.5vw, 2.5rem);
+}
+.section-gallery-curated .chapter-title h2 {
+  font: 400 clamp(1.75rem, 3.1vw, 2.4rem)/1.15 var(--font-display);
+  letter-spacing: -.025em;
+  color: var(--ink);
+  margin: 0;
+  text-align: left;
+}
+.chapter-folio { white-space: nowrap; }
+.plate-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(2.75rem, 6vw, 5.5rem) clamp(.75rem, 1.5vw, 1.25rem);
+  align-items: start;
+}
+.section-gallery-curated .plate-grid .work {
+  min-width: 0;
+  margin: 0;
+  scroll-margin-top: 2rem;
+}
+.plate-grid .work > a {
+  display: block;
+  width: 100%;
+  outline-offset: .4rem;
+}
+.plate-grid .work img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border: 0;
+}
+.plate-grid .work > a:focus-visible,
+.plate-grid .work:target > a {
+  outline: 1px solid var(--gold);
+}
+.section-gallery-curated .plate-grid .work figcaption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .75rem;
+  font: 400 .75rem/1.5 var(--font-mono);
+  color: var(--ink-faint);
+  margin-top: .85rem;
+  text-align: left;
+}
+.plate-grid .frame-no {
+  flex: 0 0 auto;
+  color: var(--gold);
+  min-width: 2ch;
+  margin: 0;
+}
+.plate-grid .frame-title { text-align: right; }
+
+/* I. The coast: wide views alternating with two offset vertical prints. */
+.plate-lead { grid-column: 1 / -1; }
+.plate-spray { grid-column: 2 / 6; }
+.plate-lighthouse {
+  grid-column: 8 / 12;
+  align-self: start;
+}
+.section-gallery-curated .plate-grid .plate-lighthouse {
+  margin-top: clamp(2rem, 7vw, 6.25rem);
+}
+.plate-shore { grid-column: 4 / 13; }
+.tilt-counter > a {
+  transform: rotate(-1.35deg);
+  transform-origin: center;
+}
+.tilt-clockwise > a {
+  transform: rotate(1.25deg);
+  transform-origin: center;
+}
+
+/* II. A darker paper for Colorado, contrasting the silver-toned views. */
+.chapter-night {
+  color: #eae7dc;
+  background: #29372f;
+  padding: clamp(1.5rem, 5vw, 3.5rem);
+}
+.chapter-night .chapter-title {
+  border-color: #728072;
+  padding-top: 0;
+  border-top: 0;
+}
+.section-gallery-curated .chapter-night .chapter-title h2 { color: #f2eee3; }
+.section-gallery-curated .chapter-night .chapter-folio,
+.section-gallery-curated .chapter-night .plate-grid .work figcaption { color: #c4cbbd; }
+.chapter-night .frame-no { color: #ddbd91; }
+.chapter-night .plate-grid .work:target > a,
+.chapter-night .plate-grid .work > a:focus-visible { outline-color: #ddbd91; }
+.plate-snow { grid-column: 2 / 12; }
+.plate-church { grid-column: 1 / 5; }
+.plate-motorcycles { grid-column: 6 / 13; align-self: center; }
+
+/* III. A few earlier works, paced by scale rather than matching tiles. */
+.plate-dome { grid-column: 1 / 9; }
+.plate-fire { grid-column: 3 / 7; }
+.plate-cat { grid-column: 9 / 13; }
+.section-gallery-curated .plate-grid .plate-cat { margin-top: clamp(2.25rem, 6.5vw, 5rem); }
+
+/* A contact sheet provides a quiet, practical index without autoplay. */
+.contact-sheet-section {
+  margin-bottom: clamp(3.5rem, 7vw, 5rem);
+}
+.contact-sheet {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1.5rem clamp(.65rem, 2vw, 1.5rem);
+}
+.sheet-frame {
+  display: flex;
+  flex-direction: column;
+  gap: .65rem;
+  min-width: 0;
+  text-decoration: none;
+  color: var(--ink-faint);
+}
+.sheet-image {
+  --thumb-padding: .5rem;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 5 / 4;
+  background: #e6e3d9;
+  overflow: hidden;
+}
+.sheet-image img {
+  position: absolute;
+  inset: var(--thumb-padding);
+  width: calc(100% - 2 * var(--thumb-padding));
+  height: calc(100% - 2 * var(--thumb-padding));
+  display: block;
+  object-fit: contain;
+}
+.sheet-no {
+  font: 400 .75rem/1.5 var(--font-mono);
+  text-align: center;
+}
+.sheet-frame:hover { color: var(--ember); }
+.sheet-frame:hover .sheet-no { text-decoration: underline; text-underline-offset: .25rem; }
+.sheet-frame:focus-visible { outline-offset: .4rem; }
+.section-gallery-curated .archive-links {
+  max-width: 100%;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  margin: 0;
+}
+.section-gallery-curated .archive-links h2 {
+  font: 400 1.5rem/2rem var(--font-display);
+  margin: 0 0 1rem;
+  text-align: left;
+}
+.archive-links nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  font: .8125rem/1.5 var(--font-mono);
+}
+.archive-links nav a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+@media (max-width: 620px) {
+  .section-gallery-curated .gallery-masthead { gap: var(--unit); }
+  .gallery-links { gap: 1.5rem; }
+  .gallery-chapter { margin-bottom: 3.5rem; }
+  .chapter-title { padding-top: 1.25rem; margin-bottom: 1.5rem; }
+  .section-gallery-curated .chapter-title h2 { font-size: 1.85rem; }
+  .plate-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 2.75rem;
+  }
+  .plate-grid .work { width: 100%; }
+  .plate-grid .plate-spray,
+  .plate-grid .plate-church { width: 76%; align-self: flex-start; }
+  .plate-grid .plate-lighthouse { width: 72%; align-self: flex-end; }
+  .section-gallery-curated .plate-grid .plate-lighthouse,
+  .section-gallery-curated .plate-grid .plate-cat { margin-top: 0; }
+  .plate-grid .plate-shore { width: 94%; align-self: flex-end; }
+  .plate-grid .plate-fire { width: 76%; align-self: flex-start; }
+  .plate-grid .plate-cat { width: 72%; align-self: flex-end; }
+  .tilt-counter > a, .tilt-clockwise > a { transform: none; }
+  .chapter-night { padding: 1.25rem; }
+  .chapter-night .plate-grid { gap: 2rem; }
+  .section-gallery-curated .plate-grid .work figcaption { font-size: .71rem; gap: .5rem; }
+  .contact-sheet { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem .75rem; }
+  .sheet-image { --thumb-padding: .3rem; }
+}
+@media (max-width: 350px) {
+  .chapter-night { padding-inline: 1rem; }
+  .contact-sheet { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+
+/* Related journal and film references, outside the photographic plates. */
+.section-gallery-curated .gallery-links { justify-content: center; gap: 0 var(--space-medium); }
+.section-gallery-curated .gallery-marginalia {
+  margin: 0 0 var(--space-section);
+  padding-block: .5rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--ink-faint);
+  font: 400 .8125rem/1.5rem var(--font-mono);
+}
+.gallery-marginalia a { display: inline-block; padding-block: .625rem; }
+@media (max-width: 620px) {
+  .section-gallery-curated .gallery-links { gap: 0 var(--space-medium); }
+  .section-gallery-curated .chapter-title h2 { font-size: 1.6rem; min-width: 0; }
+}
+
+@media (max-width: 44rem) {
+  .section-gallery-curated .gallery-masthead h1 { font-size: 2.25rem; line-height: 2.75rem; }
+}
+
+/* Publication rhythm: retain the authored sequence and natural image ratios. */
+.section-gallery-curated .gallery-masthead { margin-bottom:clamp(2rem,5vw,4rem); }
+.section-gallery-curated .gallery-chapter { margin-bottom:clamp(3rem,6vw,5rem); }
+.section-gallery-curated .archive-links .section-description { max-width:60ch; }
+.section-gallery-curated .plate-grid .work figcaption { gap:.75rem; }
+.plate-grid .frame-title { min-width:0; overflow-wrap:anywhere; }
+@media(max-width:620px) {
+  .section-gallery-curated .chapter-title { flex-wrap:wrap; gap:.5rem 1rem; }
+  .section-gallery-curated .gallery-links { gap:0 .85rem; }
+  .section-gallery-curated .plate-grid .work figcaption { font-size:.75rem; }
+}
+
+/* ==== Films, video posters and the gallery music player (was archive-media.css) ==== */
+/* Small archival media within the established Chamomile frame. */
+.archive-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
+  background: #262e28;
+}
+.archive-video:focus-visible {
+  outline: 2px solid var(--ember);
+  outline-offset: 4px;
+}
+.field-media {
+  margin: var(--space-medium) 0 var(--space-section);
+}
+.field-media figure { min-width: 0; margin: 0; }
+.field-media figure > a { display: block; }
+.field-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.field-media figcaption, .moving-print figcaption, .listening-film figcaption {
+  color: var(--ink-faint);
+  font: 400 .75rem/1.5 var(--font-mono);
+  margin-top: var(--unit);
+  text-align: left;
+}
+.field-media figcaption small, .listening-film figcaption small {
+  display: block;
+  margin-top: .25rem;
+  font: inherit;
+  font-size: .7rem;
+  color: var(--ink-faint);
+}
+.field-pair {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+  align-items: start;
+  gap: var(--space-large);
+  margin-top: var(--space-large);
+}
+.field-pair .field-rain { margin-top: var(--space-large); }
+.field-pair .field-rain figcaption span { display: block; }
+.section-gallery-curated .gallery-motion {
+  margin-bottom: clamp(3.5rem,8vw,6.75rem);
+}
+.section-gallery-curated .moving-print {
+  width: min(100%,18rem);
+  max-width: 100%;
+  margin: 0 0 0 clamp(0rem, 14vw, 12rem);
+}
+.section-gallery-curated .moving-print figcaption { text-align: left; }
+.section-listen .listening-film {
+  max-width: 25rem;
+  margin: 0 auto var(--space-large);
+}
+.section-listen .listening-film figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .4rem 1rem;
+}
+.section-listen .listening-film figcaption small { margin-top: 0; }
+@media (max-width: 620px) {
+  .section-gallery-curated .moving-print {
+    width: min(82%,18rem);
+    margin-inline: auto;
+  }
+}
+@media (max-width: 520px) {
+  .field-pair {
+    grid-template-columns: minmax(0,1fr);
+    gap: var(--space-large);
+  }
+  .field-pair .field-vehicle { width: 82%; margin-right: auto; }
+  .field-pair .field-rain { width: 82%; margin: 0 0 0 auto; }
+}
+
+/* An editorial pair of original vertical films, and a separate early archive. */
+.film-heading {
+  max-width: 42rem;
+  margin: 0 auto var(--space-large);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: var(--space-medium);
+}
+.section-gallery-curated .film-heading h3 {
+  font: 400 clamp(1.5rem,2.5vw,2rem)/1.25 var(--font-display);
+  margin: 0 0 var(--unit);
+}
+.film-heading p, .movement-intro {
+  font: 400 .8125rem/1.5 var(--font-mono);
+  color: var(--ink-faint);
+  margin: 0;
+}
+.film-pair {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  align-items: start;
+  gap: clamp(1.25rem,4.5vw,3.5rem);
+  max-width: 42rem;
+  margin-inline: auto;
+}
+.section-gallery-curated .film-pair .moving-print {
+  margin: 0;
+  width: 100%;
+  min-width: 0;
+}
+.section-gallery-curated .beach-pair .moving-print:last-child { margin-top: 2rem; }
+.film-pair .moving-print figcaption, .movement-film figcaption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .75rem;
+  font: 400 .75rem/1.5 var(--font-mono);
+  color: var(--ink-faint);
+  margin-top: var(--unit);
+  text-align: left;
+}
+.film-pair figcaption > span:last-child, .movement-film figcaption > span:last-child { flex-shrink: 0; }
+.film-notes { max-width: 35rem; margin-top: clamp(3rem,7vw,5rem); margin-right: 0; }
+.section-gallery-curated .film-notes .moving-print:first-child { margin-top: var(--space-large); }
+.movement-page .layout-shell { --content-width: 48rem; }
+.movement-intro { text-align: center; margin-bottom: var(--space-large); }
+.movement-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: var(--space-large);
+  align-items: start;
+}
+.movement-page .movement-grid .movement-film { width: 100%; min-width: 0; margin: 0; }
+.movement-page .movement-grid .movement-film:last-child { max-width: 18rem; margin-inline: auto; }
+@media(max-width: 620px) {
+  .film-pair, .movement-grid { grid-template-columns: minmax(0,1fr); gap: var(--space-large); }
+  .section-gallery-curated .film-pair .moving-print { width: min(86%,19rem); margin: 0 auto 0 0; }
+  .section-gallery-curated .film-pair .moving-print:last-child { margin: 0 0 0 auto; }
+  .section-gallery-curated .film-notes .moving-print:first-child { margin-top: 0; }
+  .film-notes { margin-right: auto; }
+  .film-heading { margin-bottom: var(--space-medium); }
+}
+
+/* A landscape prologue to the two vertical Third Beach films. */
+.section-gallery-curated .film-series .hike-print {
+  width: min(100%, 42rem);
+  max-width: 100%;
+  margin: 0 auto var(--space-large);
+}
+.hike-print figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-medium);
+}
+.hike-print figcaption span:last-child { flex-shrink: 0; }
+
+/* Opening sequence: the trail, the sea, then the still images. */
+.section-gallery-curated .gallery-opening {
+  max-width: 48rem;
+  margin-inline: auto;
+  margin-bottom: calc(var(--unit) * 8);
+}
+.gallery-opening .chapter-title { margin-bottom: var(--space-medium); }
+.gallery-opening .chapter-folio { color: #9d2538; }
+.gallery-opening .film-heading { text-align: center; }
+.gallery-opening .opening-kicker {
+  display: block;
+  color: #9d2538;
+  font: 500 .7rem/1.5 var(--font-mono,monospace);
+  letter-spacing: .12em;
+  margin-bottom: var(--unit);
+}
+.section-gallery-curated .gallery-opening .film-heading h3 {
+  font-size: clamp(2rem,4vw,3rem);
+  line-height: 1.15;
+}
+.section-gallery-curated .gallery-opening .hike-print {
+  width: 100%;
+  max-width: 48rem;
+}
+.section-gallery-curated .gallery-opening .beach-pair .moving-print:last-child {
+  margin-top: 0;
+}
+.gallery-opening .film-notes {
+  margin-inline: auto;
+  margin-top: var(--space-section);
+}
+.section-gallery-curated .gallery-opening .film-notes .moving-print:first-child { margin-top: 0; }
+@media(max-width: 620px) {
+  .section-gallery-curated .gallery-opening .film-pair .moving-print {
+    width: min(100%, 19rem);
+    margin-inline: auto;
+  }
+}
+
+/* A quiet, opt-in listening note. Third-party player is loaded only on request. */
+.gallery-soundtrack {
+  max-width: 42rem;
+  margin: 0 auto var(--space-large);
+  display: grid;
+  justify-items: center;
+  gap: .25rem;
+  text-align: center;
+  color: var(--ink-faint);
+  font: 400 .78rem/1.5 var(--font-mono);
+}
+.gallery-soundtrack strong { color: var(--ink); font-weight: 500; }
+.gallery-soundtrack .soundtrack-label { color: #9d2538; letter-spacing: .1em; text-transform: uppercase; }
+.gallery-soundtrack .soundtrack-actions { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+.gallery-soundtrack button, .gallery-soundtrack a {
+  color: var(--forest); font: inherit; background: none; border: none;
+  text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+  display: inline-flex; align-items: center; min-height: 44px;
+}
+.gallery-soundtrack button:focus-visible { outline: 2px solid var(--ember); outline-offset: 3px; }
+#gallery-music-player { width: min(100%, 32rem); }
+#gallery-music-player iframe { width: 100%; height: 42px; border: 0; display: block; }
+
+/* Keep film captions readable without altering playback or media sizing. */
+.film-pair .moving-print figcaption, .movement-film figcaption, .hike-print figcaption { flex-wrap:wrap; }
+@media(max-width:620px) {
+  .section-gallery-curated .gallery-opening { margin-bottom:3rem; }
+  .section-gallery-curated .gallery-opening .film-notes { margin-top:2rem; }
+}
+
+/* ==== Photographic essays: chapters, plates and captions (was photographic-edition.css) ==== */
+/* Chamomile — photographic edition, scoped to the new editorial sections. */
+.photo-edition { --edition-rule: 1px solid var(--border,#c9cbbd); }
+.photo-edition .edition-intro { max-width: 48rem; margin: 0 auto var(--space-large); text-align:center; }
+.photo-edition .edition-nav { display:flex; flex-wrap:wrap; justify-content:center; gap:.5rem 1.25rem; padding:1rem 0; border-block:var(--edition-rule); margin-bottom:0; font:.8rem/1.5 var(--font-mono,monospace); }
+.photo-edition .edition-nav a { padding:.5rem 0; }
+.photo-edition .edition-chapter { margin:0 0 var(--space-section); scroll-margin-top:1rem; }
+.photo-edition .edition-chapter h2 { margin:0 0 var(--space-large); padding-top:var(--space-medium); border-top:var(--edition-rule); font:400 clamp(1.6rem,3vw,2.4rem)/1.25 var(--font-display,Georgia); }
+/* Photographic plates are distinct from the About-page avatar. */
+.photo-edition .edition-plates {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:var(--space-large) var(--space-medium);
+  align-items:start;
+  max-width:48rem;
+  margin-inline:auto;
+}
+.photo-edition .edition-plates > figure {
+  grid-column:1/-1;
+  width:100%;
+  min-width:0;
+  height:auto;
+  margin:0;
+  justify-self:center;
+}
+.photo-edition .edition-plates > figure.photo-portrait { max-width:26rem; }
+.photo-edition .edition-plates > figure.photo-portrait.photo-pair {
+  grid-column:span 1;
+  max-width:none;
+}
+.photo-edition .edition-plates > figure.wide { max-width:48rem; }
+.photo-edition .edition-plates > figure.lead { max-width:48rem; }
+.photo-edition figure img { display:block; width:100%; height:auto; }
+.photo-edition figure a { display:block; }
+.photo-edition figcaption { margin:var(--unit) 0 0; display:flex; gap:1rem; justify-content:space-between; text-align:left; font:.75rem/1.5 var(--font-mono,monospace); color:var(--ink-faint,#555e51); }
+.photo-edition .edition-poem { max-width:34rem; margin:3rem auto; padding:1.5rem; border-block:var(--edition-rule); text-align:center; }
+.photo-edition .edition-poem p { margin:.6rem 0; }
+.photo-edition .edition-archive { margin:3rem 0; }
+.photo-edition .edition-archive summary { cursor:pointer; padding:1rem 0; border-block:var(--edition-rule); }
+.photo-edition .edition-archive[open] summary { margin-bottom:2rem; }
+.photo-edition .edition-archive .edition-plates { gap:2rem 1rem; }
+.photo-edition .edition-archive figure { grid-column:span 1; margin:0!important; }
+@media(max-width:620px) {
+  .photo-edition .edition-plates { grid-template-columns:minmax(0,1fr); gap:var(--space-large); }
+  .photo-edition .edition-plates > figure.photo-portrait.photo-pair { grid-column:1/-1; max-width:26rem; }
+}
+
+/* Photographic book — original plates, quiet marginal lettering.
+   Deliberately scoped to the essays; gallery and homepage are unchanged. */
+.essay-book .photo-edition {
+  --book-jade: #396d62;
+  --book-vermilion: #a83f48;
+  --book-blue: #45627a;
+}
+.essay-book .edition-intro { max-width: 38rem; color: var(--book-jade); }
+.essay-book .edition-nav { margin-bottom: var(--space-section); }
+.essay-book .edition-chapter { margin-bottom: calc(var(--unit) * 9); }
+.essay-book .essay-chapter-heading {
+  max-width: 48rem;
+  margin: 0 auto var(--space-medium);
+  padding-block: var(--space-medium) 0;
+  border-top: var(--edition-rule);
+}
+.essay-book .essay-chapter-heading h2 {
+  margin: .25rem 0;
+  border: 0;
+  padding: 0;
+  color: var(--ink);
+}
+.essay-book .essay-chapter-number {
+  color: var(--book-jade);
+  font: 500 .8rem/1.5 var(--font-mono,monospace);
+  letter-spacing: .16em;
+}
+.essay-book .essay-translation {
+  margin: 0;
+  color: var(--book-blue);
+  font: 400 1rem/1.5 var(--font-display,Georgia);
+}
+.essay-book .edition-chapter > p { max-width: 48rem; margin-inline: auto; }
+.essay-book .edition-plates > .essay-cover {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) 4.25rem;
+  column-gap: var(--space-medium);
+  align-items: stretch;
+  max-width: 48rem;
+  margin-block: var(--space-medium) var(--space-large);
+}
+.essay-book #edition-rv-exterior { max-width: 36rem; }
+.essay-book .essay-cover > a { min-width: 0; }
+.essay-book .essay-cover-margin {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-medium);
+  min-width: 0;
+  padding-block: var(--unit);
+}
+.essay-book .essay-cover-title {
+  writing-mode: vertical-rl;
+  color: var(--book-vermilion);
+  font: 400 clamp(1.3rem,2.7vw,2.25rem)/1.15 var(--font-display,Georgia);
+}
+.essay-book .essay-cover-marks {
+  flex: 1;
+  min-height: 1rem;
+  width: 3px;
+  background: repeating-linear-gradient(to bottom,var(--book-vermilion) 0 6px,transparent 6px 14px);
+  max-height: 4rem;
+}
+.essay-book .essay-cover-index {
+  writing-mode: vertical-rl;
+  color: var(--book-blue);
+  font: 400 .62rem/1.4 var(--font-mono,monospace);
+  letter-spacing: .08em;
+}
+.essay-book .essay-cover figcaption { grid-column: 1/-1; }
+@media(max-width: 620px) {
+  .essay-book .edition-plates > .essay-cover { grid-template-columns: minmax(0,1fr) 2.75rem; column-gap: var(--unit); }
+  .essay-book .essay-cover-margin { gap: var(--unit); }
+  .essay-book .essay-cover-title { font-size: 1.15rem; }
+  .essay-book .essay-cover-index { font-size: .55rem; }
+  .essay-book .essay-cover-marks { max-height: 2rem; }
+}
+@media(max-width: 400px) {
+  .essay-book .edition-plates > .essay-cover { grid-template-columns: minmax(0,1fr); }
+  .essay-book .essay-cover-margin { flex-direction: row; justify-content: space-between; padding-block: var(--unit) 0; }
+  .essay-book .essay-cover-title, .essay-book .essay-cover-index { writing-mode: horizontal-tb; }
+  .essay-book .essay-cover-marks { display: none; }
+}
+
+/* Landscape opening rails need more vertical room than the portrait cover. */
+@media(max-width: 560px) {
+  .essay-book .edition-plates > .essay-cover:not(#edition-rv-exterior) { grid-template-columns: minmax(0,1fr); }
+  .essay-book .essay-cover:not(#edition-rv-exterior) .essay-cover-margin { flex-direction: row; justify-content: space-between; padding-block: var(--unit) 0; }
+  .essay-book .essay-cover:not(#edition-rv-exterior) :is(.essay-cover-title,.essay-cover-index) { writing-mode: horizontal-tb; }
+  .essay-book .essay-cover:not(#edition-rv-exterior) .essay-cover-marks { display: none; }
+}
+
+/* Shared editorial inks and breathing room between photographic chapters. */
+.essay-book .photo-edition { --book-vermilion:#9d2538; }
+.photo-edition .edition-plates { row-gap:clamp(2rem,4vw,3rem); }
+.photo-edition figcaption > span:first-child { flex:0 0 auto; }
+.photo-edition figcaption > span:last-child { min-width:0; overflow-wrap:anywhere; }
+.photo-edition .edition-nav a { min-height:44px; display:inline-flex; align-items:center; }
+@media(max-width:620px) {
+  .photo-edition .edition-plates { row-gap:2rem; }
+  .photo-edition .edition-archive .edition-plates { row-gap:2rem; }
+  .essay-book .edition-chapter { margin-bottom:3rem; }
+}
+
+/* ==== Photographs at the top of section pages (About, Journal, Library, Gallery...) (was section-photographs.css) ==== */
+/* Keep the section title on the site's centerline and the photo off to one side. */
+.layout-shell .section-heading {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: min(100%, 44rem);
+  min-block-size: clamp(7rem, 17vw, 10rem);
+  margin-inline: auto;
+  padding: var(--space-medium) .5rem;
+}
+
+.section-heading::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 auto;
+  z-index: -1;
+  inline-size: var(--photo-width, min(65%, 26rem));
+  pointer-events: none;
+  background: var(--section-photo) var(--photo-focus, center) / cover no-repeat;
+  opacity: var(--photo-opacity, .68);
+  mask-image: linear-gradient(90deg, transparent, #000 62%, #000 91%, transparent),
+    linear-gradient(180deg, transparent, #000 24%, #000 65%, transparent);
+  mask-composite: intersect;
+}
+
+.section-heading::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 33% 50% at center, var(--paper) 18%, transparent 100%);
+}
+
+.gallery-masthead-title { width: 100%; }
+.section-gallery-curated .gallery-masthead h1.section-heading { margin-inline: auto; }
+.section-gallery-curated .gallery-masthead:has(.section-heading) { margin-block-end: var(--space-large); }
+
+.section-heading--about {
+  --section-photo: url('assets/images/editorial/pexels-ron-lach-10608212.webp');
+  --photo-focus: center 13%;
+  --photo-opacity: .76;
+}
+
+.section-heading--about::before { inline-size: min(68%, 22rem); }
+
+.section-heading--journal {
+  --section-photo: url('assets/images/editorial/pexels-cottonbro-7117521.webp');
+  --photo-focus: center 60%;
+}
+
+.section-heading--gallery {
+  --section-photo: url('assets/images/editorial/pexels-ron-lach-10608200.webp');
+  --photo-width: min(58%, 15rem);
+  --photo-focus: center 39%;
+  --photo-opacity: .76;
+}
+
+.section-heading--listening {
+  --section-photo: url('assets/images/editorial/pexels-ron-lach-10608225.webp');
+  --photo-focus: center 23%;
+}
+
+.section-heading--projects {
+  --section-photo: url('assets/images/editorial/pexels-ron-lach-10608200.webp');
+  --photo-focus: center 57%;
+}
+
+.section-heading--library {
+  --section-photo: url('assets/images/editorial/pexels-ron-lach-10608206.webp');
+  --photo-focus: 60% 51%;
+}
+
+.section-heading--vocation {
+  /* Cottonbro studio, Pexels 7047427. Frame the faces in the portrait crop. */
+  --section-photo: url('assets/images/editorial/pexels-cottonbro-7047427.webp');
+  --photo-focus: center 15%;
+  --photo-opacity: .8;
+}
+
+.section-heading--studies {
+  --section-photo: url('assets/images/editorial/pexels-ron-lach-10608208.webp');
+  --photo-focus: center 75%;
+}
+
+.section-heading--innocentia {
+  --section-photo: url('assets/images/editorial/pexels-cottonbro-7086374.webp');
+  --photo-focus: 70% 41%;
+}
+
+.section-heading--physical-culture {
+  --section-photo: url('assets/images/editorial/pexels-cottonbro-7117521.webp');
+  --photo-focus: center 61%;
+}
+
+@media (max-width: 32rem) {
+  .section-heading::before { inline-size: var(--photo-width, 77%); }
+  .section-heading--vocation { --photo-width: 60%; }
+  .section-heading::after {
+    background: radial-gradient(ellipse 53% 48% at center, var(--paper) 22%, transparent 100%);
+  }
+}
