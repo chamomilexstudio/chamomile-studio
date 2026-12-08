@@ -17,10 +17,8 @@
     .project-index a{display:flex;flex-direction:column;justify-content:space-between;gap:.75rem;min-height:6.65rem;padding:1.1rem 1.2rem;background:#f6f4ec;color:#29322c;text-decoration:none}
     .project-index a:hover strong{text-decoration:underline;text-underline-offset:.2em}.project-index a:focus-visible{outline:2px solid currentColor;outline-offset:-4px}
     .project-index strong{font:400 1.35rem/1.3 'EB Garamond',Georgia,serif}.project-index small{color:inherit;opacity:.85;font:.76rem/1.5 'IBM Plex Mono',monospace;letter-spacing:.01em}
-    .project-index .card-preferred{background:#e9e6da;color:#28352a}.project-index .card-miron{background:#ebdfc8;color:#42372b}.project-index .card-koliada{background:#26382e;color:#eee9dc}
+    .project-index .card-preferred{background:#e9e6da;color:#28352a}
     .project-index .card-photo{background:#d8ddd0;color:#28372d}.project-index .card-math{background:#e5e1d9;color:#2f3337}.project-index .card-studies{background:#eae6d8;color:#354236;grid-column:1/-1}
-    .project-index .card-tikhon{background:#283b31;color:#e9e1d0}.project-index .card-motorcycle{background:#222826;color:#e8e5d4}.project-index .card-peak{background:#dde2d5;color:#284741}.project-index .card-earl{background:#344d4c;color:#eee8d9}
-    .project-index .card-ronin{background:#292b28;color:#f2f0eb;grid-column:1/-1;border-left:4px solid #a3332c}
     @media(max-width:420px){.project-index{grid-template-columns:1fr}.project-index a{min-height:0;padding:1.1rem}}
   </style>
   <link rel="stylesheet" href="geometry.css?v=spacing-1">
@@ -52,39 +50,31 @@
     <main id="content">
       <h1 class="section-heading section-heading--projects">Projects</h1>
       <p class="section-description">Independent work, ongoing experiments and earlier concepts. Project descriptions indicate their present status.</p>
-      <nav class="section-index" aria-label="Project sections"><a href="#selected">Selected projects</a><a href="#personal">Personal work</a><a href="#cultivation">Cultivation</a><a href="#design-studies">Earlier concepts</a></nav>
+      <nav class="section-index" aria-label="Project sections"><a href="#selected">Selected projects</a><a href="#personal">Personal work</a><a href="#koliada-initiative">Koliada</a><a href="#design-studies">Earlier concepts</a></nav>
       <h2 id="selected">Selected independent projects</h2>
       <nav class="project-index" aria-label="Selected independent projects">
         <a id="peter" class="card-peter" href="https://petersokol.me/"><strong>Peter Sokol — In Passing</strong><small>Independent photographic journal · external site</small></a>
         <a id="preferred-customs" class="card-preferred" href="https://preferredcustomsohio.com/"><strong>Preferred Customs</strong><small>Custom diecast models · external site</small></a>
-        <a id="miron" class="card-miron" href="projects/miron/"><strong>Miron’s Handyman Services</strong><small>Website in development</small></a>
-        <a id="koliada" class="card-koliada" href="projects/koliada/"><strong>Koliada — Коляда</strong><small>Separate initiative · founding concept</small></a>
-      </nav>
+              </nav>
       <h2 id="personal">Personal work &amp; studies</h2>
       <nav class="project-index" aria-label="Personal work and studies">
         <a class="card-photo" href="gallery.html"><strong>Photography</strong><small>Film &amp; digital</small></a>
         <a class="card-math" href="https://github.com/chamomilexstudio/mathematica"><strong>Mathematica</strong><small>Mathematical atlas · prototype</small></a>
         <a class="card-studies" href="studies.html"><strong>Studies</strong><small>Ongoing inquiries &amp; experiments</small></a>
       </nav>
-      <h2 id="cultivation">Studies in cultivation</h2>
+      <!-- Koliada. Placeholder wording: rewrite in my own words. -->
+      <h2 id="koliada-initiative">Koliada — Коляда</h2>
+      <p id="koliada">An early-stage personal initiative. It begins with helping people in my family and community present their work and find customers, one small project at a time. Its longer purpose is an autobiography and a study of rebuilding Ukraine, starting with my mother’s memories, and in time supporting education there. It is not an organization or a service yet.</p>
+      <!-- Concepts for friends' and family businesses. Names stay private until each owner agrees. The full drafts are in private/studio-templates/from-site. -->
+      <h2 id="design-studies">Concepts in progress</h2>
+      <p class="section-description">Website ideas I hope to offer to people I know. Names and details stay private until they have agreed.</p>
       <ul class="entries library-index">
-        <li><a href="studies.html#formation">Formation &amp; education</a><span class="resource-type">Learning and mentorship</span></li>
-        <li><a href="studies.html#memoria">Memoria &amp; Ordinary Lives</a><span class="resource-type">Genealogy and remembrance</span></li>
-        <li><a href="studies.html#flora-field-notes">Flora Loci &amp; Herbarium</a><span class="resource-type">Botany, herbal traditions and field notes</span></li>
-        <li><a href="studies.html#home">Domivka, Polissia &amp; Clay</a><span class="resource-type">Home, hospitality and craft</span></li>
-        <li><a href="studies.html#play">Natural Play</a><span class="resource-type">Outdoor learning</span></li>
-        <li><a href="physical-culture.html">Physical Culture</a><span class="resource-type">Movement and nourishment</span></li>
-        <li><a href="studies.html#service">Mercy &amp; philanthropy</a><span class="resource-type">Altruism and practical service</span></li>
+        <li><span>A handyman service</span><span class="resource-type">Website concept · Ohio</span></li>
+        <li><span>A mountain handyman service</span><span class="resource-type">Archived redesign · Colorado</span></li>
+        <li><span>A motorcycle workshop</span><span class="resource-type">Website concept</span></li>
+        <li><span>A sound-session program</span><span class="resource-type">Design study · New Mexico</span></li>
+        <li><span>A sailor’s photographs and films</span><span class="resource-type">Archive concept</span></li>
       </ul>
-      <p class="section-description">Proposed studies, not established services. <a href="studies.html#cultivation">Read the working index.</a></p>
-      <h2 id="design-studies">Earlier work &amp; concepts</h2>
-      <nav class="project-index" aria-label="Design studies">
-        <a id="ronin" class="card-ronin" href="projects/ronin/"><strong>Ronin Training Center</strong><small>Unofficial website design study · Columbus, Ohio</small></a>
-        <a class="card-tikhon" href="projects/tikhon/"><strong>Tikhon’s Handyman Services</strong><small>Archived redesign · Colorado</small></a>
-        <a class="card-motorcycle" href="projects/motorcycle/"><strong>The Long Road</strong><small>Motorcycle workshop concept</small></a>
-        <a class="card-peak" href="projects/peak-frequency/"><strong>Peak Frequency</strong><small>Unofficial design study</small></a>
-        <a class="card-earl" href="projects/earl/"><strong>Gunn and Earl’s Big Adventure</strong><small>Storytelling concept</small></a>
-      </nav>
     </main>
 
     <footer>
