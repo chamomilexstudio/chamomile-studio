@@ -6,12 +6,18 @@ permissions:
   contents: read
 jobs:
   check:
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 12
     strategy:
       fail-fast: false
       matrix:
-        browser: [chromium, webkit]
+        include:
+          - browser: chromium
+            os: ubuntu-latest
+          - browser: webkit
+            os: macos-latest
+          - browser: webkit
+            os: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - run: python3 scripts/check-site.py
@@ -34,6 +40,8 @@ jobs:
               for width,height in [(1440,900),(390,844),(320,568)]:
                   page=browser.new_page(viewport={"width":width,"height":height},has_touch=width<500)
                   name=f"review-screenshots/{engine.name}-{width}x{height}"
+                  page.on("console",lambda msg: print("browser console:",msg.type,msg.text,flush=True))
+                  page.on("pageerror",lambda exc: print("page error:",exc,flush=True))
                   try:
                       page.goto("http://127.0.0.1:8765/")
                       page.evaluate("document.fonts.ready")
@@ -70,6 +78,7 @@ jobs:
                       assert not page.locator("body.is-party").count()
                       print(engine.name,width,height,"PASS")
                   except Exception as exc:
+                      print("failure state:",page.locator(".theme-status").text_content(),page.locator(".home-dance-audio").evaluate("(a)=>({error:a.error?.message,code:a.error?.code,ready:a.readyState,paused:a.paused,muted:a.muted,time:a.currentTime,codec:a.canPlayType('audio/mp4; codecs=mp4a.40.2')})"),flush=True)
                       page.screenshot(path=name+"-failure.png")
                       failures.append(f"{engine.name} {width}x{height}: {exc}")
                   finally:
@@ -81,7 +90,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: review-screenshots-${{ matrix.browser }}
+          name: review-screenshots-${{ matrix.browser }}-${{ matrix.os }}
           path: review-screenshots/
           if-no-files-found: ignore
           retention-days: 7
