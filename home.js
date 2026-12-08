@@ -15,8 +15,7 @@
   const milk = document.querySelector('.home-milk');
   const dancer = document.querySelector('.home-dancer');
   const audio = document.querySelector('.home-dance-audio');
-  const wallpaper = document.querySelector('.party-wallpaper');
-  const wallpaperPhoto = wallpaper?.querySelector('.party-wallpaper-photo');
+  const wallpaperPhoto = document.querySelector('.party-wallpaper-photo');
   const welcome = document.querySelector('.home-welcome');
   const partyMessage = document.querySelector('.home-party-message');
   if (!discovery || !navigation || !milk || !dancer || !audio || !wallpaperPhoto || !welcome || !partyMessage) return;
@@ -53,6 +52,7 @@
     dancer.hidden = true;
     milk.hidden = false;
     document.body.classList.remove('is-party');
+    button.disabled = false;
     navigation.inert = false;
     welcome.hidden = false;
     partyMessage.hidden = true;
@@ -77,10 +77,9 @@
   const loadWallpaper = () => {
     if (!wallpaperReady) {
       wallpaperPhoto.src = wallpaperPhoto.dataset.src;
-      wallpaperReady = wallpaperPhoto.decode().then(() => {
-        wallpaper.classList.add('is-ready');
-      }).catch(() => {
+      wallpaperReady = wallpaperPhoto.decode().catch(error => {
         wallpaperReady = undefined;
+        throw error;
       });
     }
     return wallpaperReady;
@@ -108,6 +107,7 @@
       }
       navigation.inert = true;
       document.body.classList.add('is-party');
+      button.disabled = true;
       discovery.setAttribute('aria-label', 'Stop dance and show navigation');
       welcome.hidden = true;
       partyMessage.hidden = false;
