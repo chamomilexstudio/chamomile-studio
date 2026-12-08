@@ -210,3 +210,21 @@
 /* Keyboard navigation must remain visible in either entrance theme. */
 .field-home .skip { color:var(--home-bg); background:var(--home-text); }
 .field-home .skip:focus { z-index:10; }
+
+/* A small decorative visitor, visible only during the dance. It occupies no layout space. */
+.field-home .home-party-ghost { display: none; }
+.field-home.is-party .home-party-ghost {
+  display: block;
+  position: fixed;
+  inset-inline-end: 1rem;
+  inset-block-end: .75rem;
+  margin: 0;
+  color: var(--home-accent);
+  font: 400 clamp(.4rem, 1vw, .66rem)/1.08 monospace;
+  white-space: pre;
+  pointer-events: none;
+  z-index: 1;
+}
+@media (max-height: 620px) {
+  .field-home.is-party .home-party-ghost { display: none; }
+}
