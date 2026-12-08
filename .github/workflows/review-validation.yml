@@ -1,0 +1,99 @@
+name: Review branch validation
+on:
+  push:
+    branches: [refine/quiet-dance]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - browser: chromium
+            os: ubuntu-latest
+          - browser: webkit
+            os: macos-latest
+          - browser: webkit
+            os: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/check-site.py
+      - run: node --check home.js
+      - run: python3 -m venv .venv && .venv/bin/python -m pip install playwright
+      - run:  .venv/bin/python -m playwright install --with-deps ${{ matrix.browser }}
+      - name: Browser checks and screenshots
+        env:
+          ENGINE: ${{ matrix.browser }}
+        run: |
+          mkdir -p review-screenshots
+          python3 -m http.server 8765 >/tmp/chamomile-http.log 2>&1 &
+          .venv/bin/python - <<'PY'
+          import os
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as p:
+              engine=getattr(p,os.environ["ENGINE"])
+              browser=engine.launch()
+              failures=[]
+              for width,height in [(1440,900),(390,844),(320,568)]:
+                  page=browser.new_page(viewport={"width":width,"height":height},has_touch=width<500)
+                  name=f"review-screenshots/{engine.name}-{width}x{height}"
+                  page.on("console",lambda msg: print("browser console:",msg.type,msg.text,flush=True))
+                  page.on("pageerror",lambda exc: print("page error:",exc,flush=True))
+                  try:
+                      page.goto("http://127.0.0.1:8765/")
+                      page.evaluate("document.fonts.ready")
+                      page.screenshot(path=name+"-dark.png")
+                      assert page.locator(".home-nav a").count()==8
+                      photo=page.locator(".home-photo").bounding_box()
+                      assert abs(photo["x"]+photo["width"]/2-width/2)<2, "photo off-center"
+                      assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), "homepage overflow"
+                      page.locator(".daisy-switch").click()
+                      page.wait_for_timeout(650)
+                      page.screenshot(path=name+"-light.png")
+                      assert page.locator(".home-photo").bounding_box()==photo, "theme changed geometry"
+                      page.locator(".home-discovery").tap(force=True) if width<500 else page.locator(".home-discovery").click(force=True)
+                      page.wait_for_selector("body.is-party",timeout=30000)
+                      page.wait_for_timeout(450)
+                      page.screenshot(path=name+"-dance.png")
+                      assert page.locator(".home-dancer").is_visible()
+                      assert page.locator(".home-nav").evaluate("(e)=>getComputedStyle(e).visibility")== "hidden"
+                      assert page.locator(".party-wallpaper-photo").evaluate("(e)=>getComputedStyle(e).filter") == "brightness(0.46)"
+                      assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), "dance overflow"
+                      assert page.locator(".home-dance-audio").evaluate("(a)=>!a.paused && !a.muted && a.currentTime>0"), "audio did not advance"
+                      if width<500:
+                          page.touchscreen.tap(5,5)
+                      else:
+                          page.mouse.click(5,5)
+                      page.wait_for_selector("body.is-party",state="detached",timeout=2000)
+                      assert page.locator(".home-nav").evaluate("(e)=>getComputedStyle(e).visibility")== "visible"
+                      assert page.locator(".home-dance-audio").evaluate("(a)=>a.paused")
+                      page.emulate_media(reduced_motion="reduce")
+                      page.locator(".home-discovery").tap(force=True) if width<500 else page.locator(".home-discovery").click(force=True)
+                      page.wait_for_selector("body.is-party")
+                      position=page.locator(".home-dancer").evaluate("(e)=>e.style.backgroundPosition")
+                      page.wait_for_timeout(400)
+                      page.screenshot(path=name+"-reduced-motion.png")
+                      assert page.locator(".home-dancer").evaluate("(e)=>e.style.backgroundPosition")==position
+                      page.keyboard.press("Escape")
+                      assert not page.locator("body.is-party").count()
+                      print(engine.name,width,height,"PASS")
+                  except Exception as exc:
+                      print("failure state:",page.locator(".theme-status").text_content(),page.locator(".home-dance-audio").evaluate("(a)=>({error:a.error?.message,code:a.error?.code,ready:a.readyState,paused:a.paused,muted:a.muted,time:a.currentTime,codec:a.canPlayType('audio/mp4; codecs=mp4a.40.2')})"),flush=True)
+                      page.screenshot(path=name+"-failure.png")
+                      failures.append(f"{engine.name} {width}x{height}: {exc}")
+                  finally:
+                      page.close()
+              browser.close()
+              if failures:
+                  raise AssertionError("\n".join(failures))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: review-screenshots-${{ matrix.browser }}-${{ matrix.os }}
+          path: review-screenshots/
+          if-no-files-found: ignore
+          retention-days: 7
