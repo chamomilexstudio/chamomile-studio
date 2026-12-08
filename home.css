@@ -129,8 +129,8 @@
 }
 /* Sticker cut-out: an ivory outline and a soft shadow around the dancer during the party. */
 .field-home.is-party .home-photo {
-  filter: drop-shadow(2px 0 0 #f5f1e8) drop-shadow(-2px 0 0 #f5f1e8)
-          drop-shadow(0 2px 0 #f5f1e8) drop-shadow(0 -2px 0 #f5f1e8)
+  filter: drop-shadow(1px 0 0 #f5f1e8) drop-shadow(-1px 0 0 #f5f1e8)
+          drop-shadow(0 1px 0 #f5f1e8) drop-shadow(0 -1px 0 #f5f1e8)
           drop-shadow(0 6px 10px rgba(0, 0, 0, .45));
 }
 /* During the dance the wordmark steps aside so it doesn't cross the dancer. */
@@ -140,8 +140,7 @@
   z-index: 1;
   text-shadow: 0 1px 2px var(--home-bg), 0 0 .45rem var(--home-bg);
 }
-.field-home .home-nav {writing-mode:horizontal-tb;display:block;justify-self:center;white-space:nowrap;}
-.field-home .home-nav { transition: opacity .35s ease, visibility .35s; }
+.field-home .home-nav {writing-mode:horizontal-tb;display:block;justify-self:center;white-space:nowrap;transition:opacity .35s ease,visibility .35s;}
 .field-home.is-party .home-nav { opacity: 0; visibility: hidden; }
 .field-home.is-party .skip { visibility: hidden; }
 .field-home .home-nav-list {display:flex;flex-direction:column;align-items:flex-start;list-style:none;margin:0;padding:0;}
@@ -211,6 +210,7 @@
   block-size: 44px;
   content: "";
 }
+.field-home:not(.is-party) .home-discovery:hover { background: currentColor; opacity: .72; }
 .field-home.is-party .home-discovery { background: transparent; }
 .field-home.is-party .daisy-switch { pointer-events: none; }
 .field-home .home-discovery:focus-visible { outline: none; }
@@ -261,10 +261,10 @@
   position: absolute;
   inset-block-start: 50%;
   inset-inline-start: 50%;
-  inline-size: 34rem;
-  block-size: 34rem;
+  inline-size: min(34rem, 100vw);
+  block-size: min(34rem, 100vw);
   transform: translate(-50%, -50%);
-  background: radial-gradient(closest-side, rgba(214, 182, 108, .30), rgba(214, 182, 108, .10) 55%, transparent);
+  background: radial-gradient(closest-side, rgba(214, 182, 108, .24), rgba(214, 182, 108, .08) 55%, transparent);
   opacity: .8;
   transition: opacity .3s ease-out;
   pointer-events: none;
@@ -274,7 +274,7 @@
 
 /* The wallpaper brightens on each beat, like party lights, then settles. */
 .field-home.is-party .party-wallpaper-photo { transition: filter .3s ease-out; }
-.field-home.is-party.is-beat .party-wallpaper-photo { filter: brightness(.56); transition-duration: .05s; }
+.field-home.is-party.is-beat .party-wallpaper-photo { filter: brightness(.50); transition-duration: .08s; }
 
 @media (prefers-reduced-motion: reduce) {
   .field-home .home-wordmark,

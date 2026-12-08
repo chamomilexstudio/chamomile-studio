@@ -57,7 +57,7 @@
 
   const showFrame = () => {
     if (!active || dancer.hidden) return;
-    const frame = Math.floor(audio.currentTime * framesPerSecond) % frameCount;
+    const frame = calm.matches ? 0 : Math.floor(audio.currentTime * framesPerSecond) % frameCount;
     if (frame !== lastFrame) {
       const sheet = Math.floor(frame / framesPerSheet);
       if (sheet !== shownSheet) {
@@ -86,6 +86,8 @@
     attempt++;
     cancelAnimationFrame(nextFrame);
     audio.pause();
+    audio.muted = false;
+    clearTimeout(beatTimer);
     dancer.hidden = true;
     milk.hidden = false;
     document.body.classList.remove('is-party', 'is-beat');
@@ -143,11 +145,17 @@
     const thisAttempt = ++attempt;
     active = true;
     if (status) status.textContent = 'Loading the surprise.';
-    audio.currentTime = 0;
+    // Reserve playback within the click gesture, but keep it silent until the
+    // decoded artwork is ready. Restart from the beginning for a synchronized reveal.
+    audio.muted = true;
+    discovery.focus({ preventScroll: true });
+    discovery.setAttribute('aria-label', 'Cancel surprise');
     try {
+      if (audio.currentTime !== 0) audio.currentTime = 0;
       const playback = audio.play();
       await Promise.all([playback, loadFrames(), loadWallpaper()]);
       if (!active || thisAttempt !== attempt) return;
+      audio.currentTime = 0;
       lastFrame = -1;
       milk.hidden = true;
       dancer.hidden = false;
@@ -161,15 +169,29 @@
       welcome.hidden = true;
       partyMessage.hidden = false;
       showFrame();
-      if (status) status.textContent = 'Surprise revealed.';
-    } catch {
-      if (thisAttempt === attempt) stop('The surprise could not play.');
+      audio.muted = false;
+      if (status) status.textContent = calm.matches
+        ? 'Still image and music. Click anywhere or press Escape to return.'
+        : 'Surprise revealed. Click anywhere or press Escape to return.';
+    } catch (error) {
+      if (thisAttempt === attempt) {
+        console.warn('Dance could not start:', error.name, error.message);
+        stop('The surprise could not play.');
+      }
     }
   });
 
   audio.addEventListener('ended', () => stop('Original photograph restored.'));
-  audio.addEventListener('error', () => stop('The surprise could not play.'));
+  audio.addEventListener('error', () => {
+    if (active) console.warn('Dance audio error:', audio.error?.code, audio.error?.message);
+    stop('The surprise could not play.');
+  });
   window.addEventListener('pagehide', () => stop(''));
+
+  // Start decoding on intentional exploration; no autoplay or eager page-load download.
+  const prepare = () => { Promise.all([loadFrames(), loadWallpaper()]).catch(() => {}); };
+  discovery.addEventListener('pointerenter', prepare);
+  discovery.addEventListener('focus', prepare);
 
   discovery.hidden = false;
   discovery.closest('.home-greeting').classList.add('has-discovery');
