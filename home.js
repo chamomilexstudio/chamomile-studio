@@ -85,12 +85,19 @@
     return wallpaperReady;
   };
 
-  discovery.addEventListener('click', async () => {
-    if (active) {
-      stop('Original photograph restored.');
-      return;
-    }
+  // Capture the exit click before it can follow a link or switch the theme.
+  document.addEventListener('click', event => {
+    if (!active) return;
+    event.preventDefault();
+    event.stopPropagation();
+    stop('Original photograph restored.');
+  }, true);
 
+  document.addEventListener('keydown', event => {
+    if (active && event.key === 'Escape') stop('Original photograph restored.');
+  });
+
+  discovery.addEventListener('click', async () => {
     const thisAttempt = ++attempt;
     active = true;
     if (status) status.textContent = 'Loading the surprise.';
