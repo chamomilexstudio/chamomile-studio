@@ -123,11 +123,15 @@
   filter: brightness(.92); /* settles her into the dimmed wallpaper without looking see-through */
   z-index: 0;
   pointer-events: none;
-  /* Soften only the outermost edges: a thin fade at the sides and a short hem at the bottom. */
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent), linear-gradient(to bottom, #000 93%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent), linear-gradient(to bottom, #000 93%, transparent);
-  mask-composite: intersect;
+  /* A thin fade at the sides only, so arms leaving the video frame don't end in a hard line. */
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+}
+/* Sticker cut-out: an ivory outline and a soft shadow around the dancer during the party. */
+.field-home.is-party .home-photo {
+  filter: drop-shadow(2px 0 0 #f5f1e8) drop-shadow(-2px 0 0 #f5f1e8)
+          drop-shadow(0 2px 0 #f5f1e8) drop-shadow(0 -2px 0 #f5f1e8)
+          drop-shadow(0 6px 10px rgba(0, 0, 0, .45));
 }
 /* During the dance the wordmark steps aside so it doesn't cross the dancer. */
 .field-home .home-wordmark { transition: translate .35s ease; }
