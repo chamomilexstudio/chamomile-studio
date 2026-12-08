@@ -1,7 +1,7 @@
 #!/bin/sh
 # Publish the last commit to chamomile.studio.
 # Usage: ./deploy.sh
-# 1. Backs up the live site on the server.
+# 1. Saves the live site to a private backup on this Mac.
 # 2. Copies the committed files (not notes, scripts or uncommitted work).
 set -e
 SERVER="opera-vps"   # SSH key login (see ~/.ssh/config)
@@ -10,9 +10,22 @@ cd "$(dirname "$0")"
 # Only publish what is committed and pushed, so GitHub and the live site always match.
 if [ -n "$(git status --porcelain)" ]; then echo "Commit your changes first."; exit 1; fi
 if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then echo "Run git push first."; exit 1; fi
-ssh "$SERVER" 'mkdir -p ~/backups && tar czf ~/backups/chamomile-$(date +%F-%H%M).tgz -C /var/www chamomile.studio'
-rm -rf /tmp/chamomile-release && mkdir /tmp/chamomile-release
-git archive HEAD | tar -x -C /tmp/chamomile-release
-rsync -av --exclude='*.md' --exclude='*.sh' --exclude='scripts/' --exclude='.git*' \
-  /tmp/chamomile-release/ "$SERVER":/var/www/chamomile.studio/
+# Stream the backup to the Mac so a release needs no archive space on the VPS.
+backup_dir="$HOME/Opera/Archive/chamomile-live"
+mkdir -p "$backup_dir"
+backup=$(mktemp "$backup_dir/chamomile-$(date +%Y%m%d-%H%M%S).XXXXXX")
+release=$(mktemp -d)
+trap 'rm -f "$backup"; rm -rf "$release"' EXIT
+trap 'exit 1' HUP INT TERM
+ssh "$SERVER" 'tar czf - -C /var/www chamomile.studio' > "$backup"
+gzip -t "$backup"
+tar -tzf "$backup" > /dev/null
+mv "$backup" "$backup.tgz"
+echo "Backup saved to $backup.tgz"
+
+git archive -o "$release/site.tar" HEAD
+mkdir "$release/site"
+tar -xf "$release/site.tar" -C "$release/site"
+rsync -av --checksum --exclude='*.md' --exclude='*.sh' --exclude='scripts/' --exclude='.git*' \
+  "$release/site/" "$SERVER":/var/www/chamomile.studio/
 echo "Done. Check https://chamomile.studio"
