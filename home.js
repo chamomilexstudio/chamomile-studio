@@ -145,13 +145,13 @@
     const thisAttempt = ++attempt;
     active = true;
     if (status) status.textContent = 'Loading the surprise.';
-    audio.currentTime = 0;
     // Reserve playback within the click gesture, but keep it silent until the
     // decoded artwork is ready. Restart from the beginning for a synchronized reveal.
     audio.muted = true;
     discovery.focus({ preventScroll: true });
     discovery.setAttribute('aria-label', 'Cancel surprise');
     try {
+      if (audio.currentTime !== 0) audio.currentTime = 0;
       const playback = audio.play();
       await Promise.all([playback, loadFrames(), loadWallpaper()]);
       if (!active || thisAttempt !== attempt) return;
@@ -173,13 +173,19 @@
       if (status) status.textContent = calm.matches
         ? 'Still image and music. Click anywhere or press Escape to return.'
         : 'Surprise revealed. Click anywhere or press Escape to return.';
-    } catch {
-      if (thisAttempt === attempt) stop('The surprise could not play.');
+    } catch (error) {
+      if (thisAttempt === attempt) {
+        console.warn('Dance could not start:', error.name, error.message);
+        stop('The surprise could not play.');
+      }
     }
   });
 
   audio.addEventListener('ended', () => stop('Original photograph restored.'));
-  audio.addEventListener('error', () => stop('The surprise could not play.'));
+  audio.addEventListener('error', () => {
+    if (active) console.warn('Dance audio error:', audio.error?.code, audio.error?.message);
+    stop('The surprise could not play.');
+  });
   window.addEventListener('pagehide', () => stop(''));
 
   // Start decoding on intentional exploration; no autoplay or eager page-load download.
