@@ -119,13 +119,14 @@
   aspect-ratio: 9 / 16;
   background-repeat: no-repeat;
   background-size: 1600% 600%;
-  opacity: .86;
+  opacity: 1;
+  filter: brightness(.92); /* settles her into the dimmed wallpaper without looking see-through */
   z-index: 0;
   pointer-events: none;
-  /* Fade the clip's square edges into the wallpaper. */
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent), linear-gradient(to bottom, #000 80%, transparent);
+  /* Soften only the outermost edges: a thin fade at the sides and a short hem at the bottom. */
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent), linear-gradient(to bottom, #000 93%, transparent);
   -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent), linear-gradient(to bottom, #000 80%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent), linear-gradient(to bottom, #000 93%, transparent);
   mask-composite: intersect;
 }
 /* During the dance the wordmark steps aside so it doesn't cross the dancer. */
