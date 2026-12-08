@@ -1,0 +1,54 @@
+name: Review branch validation
+on:
+  push:
+    branches: [refine/home-dance-2026-12-08]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/check-site.py
+      - run: node --check home.js
+      - run: python3 -m pip install playwright
+      - run: python3 -m playwright install --with-deps chromium webkit
+      - run: |
+          python3 -m http.server 8765 >/tmp/chamomile-http.log 2>&1 &
+          python3 - <<'PY'
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as p:
+              for engine in [p.chromium, p.webkit]:
+                  browser=engine.launch()
+                  for width,height in [(1440,900),(390,844),(320,568)]:
+                      page=browser.new_page(viewport={"width":width,"height":height})
+                      page.goto("http://127.0.0.1:8765/")
+                      page.evaluate("document.fonts.ready")
+                      assert page.locator(".home-nav a").count()==8
+                      photo=page.locator(".home-photo").bounding_box()
+                      assert abs(photo["x"]+photo["width"]/2-width/2)<2
+                      assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                      page.locator(".daisy-switch").click()
+                      assert page.locator(".home-photo").bounding_box()==photo
+                      page.locator(".home-discovery").click(force=True)
+                      page.wait_for_selector("body.is-party",timeout=30000)
+                      assert page.locator(".home-dancer").is_visible()
+                      assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                      page.wait_for_timeout(400)
+                      assert page.locator(".home-dance-audio").evaluate("(a)=>!a.paused && !a.muted && a.currentTime>0")
+                      page.mouse.click(5,5)
+                      assert not page.locator("body.is-party").count()
+                      assert page.locator(".home-dance-audio").evaluate("(a)=>a.paused")
+                      page.emulate_media(reduced_motion="reduce")
+                      page.locator(".home-discovery").click(force=True)
+                      page.wait_for_selector("body.is-party")
+                      position=page.locator(".home-dancer").evaluate("(e)=>e.style.backgroundPosition")
+                      page.wait_for_timeout(400)
+                      assert page.locator(".home-dancer").evaluate("(e)=>e.style.backgroundPosition")==position
+                      page.keyboard.press("Escape")
+                      assert not page.locator("body.is-party").count()
+                      print(engine.name,width,height,"PASS")
+                      page.close()
+                  browser.close()
+          PY
