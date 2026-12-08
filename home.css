@@ -11,8 +11,7 @@
   background:var(--home-bg); color:var(--home-text);
   transition:background-color .45s ease,color .45s ease;
 }
-.field-home.sunny-side,
-.field-home.is-party {
+.field-home.sunny-side:not(.is-party) {
   --home-bg:#f5f1e8;
   --home-text:#30332f;
   --home-accent:#30332f;
@@ -32,7 +31,7 @@
   opacity:0;transition:opacity .5s ease;
 }
 .sunny-side .secret-background {opacity:1}
-/* The dance uses the full-color photo and the same composition as both home scenes. */
+/* Steady charcoal tint on the wallpaper. The dance lettering uses the dark scene’s ivory palette. */
 .party-wallpaper-photo {
   position: fixed;
   inset: 0;
@@ -41,6 +40,7 @@
   height: 100%;
   object-fit: cover;
   object-position: center 41%;
+  filter: brightness(.46);
   visibility: hidden;
   pointer-events: none;
 }
