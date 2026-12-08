@@ -134,7 +134,6 @@
           drop-shadow(0 6px 10px rgba(0, 0, 0, .45));
 }
 /* During the dance the wordmark steps aside so it doesn't cross the dancer. */
-.field-home .home-wordmark { transition: translate .35s ease; }
 .field-home.is-party .home-wordmark { translate: -2rem 0; }
 .field-home.is-party :is(.home-wordmark, .home-greeting) {
   position: relative;
@@ -249,4 +248,36 @@
 }
 @media (max-height: 620px) {
   .field-home.is-party .home-party-ghost { display: none; }
+}
+
+/* ---- Party mood: everything below applies only while the dance plays. ---- */
+
+.field-home .home-wordmark { transition: translate .35s ease; }
+
+/* Warm chamomile-gold glow behind the dancer; it brightens on each beat. */
+.field-home .home-composition { position: relative; }
+.field-home.is-party .home-composition::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  inline-size: 34rem;
+  block-size: 34rem;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, rgba(214, 182, 108, .30), rgba(214, 182, 108, .10) 55%, transparent);
+  opacity: .8;
+  transition: opacity .3s ease-out;
+  pointer-events: none;
+  z-index: -1;
+}
+.field-home.is-party.is-beat .home-composition::before { opacity: 1; transition-duration: .05s; }
+
+/* The wallpaper brightens on each beat, like party lights, then settles. */
+.field-home.is-party .party-wallpaper-photo { transition: filter .3s ease-out; }
+.field-home.is-party.is-beat .party-wallpaper-photo { filter: brightness(.56); transition-duration: .05s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .field-home .home-wordmark,
+  .field-home.is-party .party-wallpaper-photo,
+  .field-home.is-party .home-composition::before { transition: none; }
 }

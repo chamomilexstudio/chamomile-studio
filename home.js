@@ -40,6 +40,13 @@
   const frameCount = 172;
   let shownSheet = -1;
   const framesPerSecond = 20;
+  // The music is about 140 beats per minute; the first beat lands 0.2 s in.
+  // On every beat the body gets .is-beat for a moment: the wallpaper and the glow brighten.
+  const beatSeconds = 60 / 140;
+  const firstBeat = 0.2;
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let lastBeat = -1;
+  let beatTimer;
   let spriteReady;
   let loadedSprites; // keeps the decoded sheets in memory
   let wallpaperReady;
@@ -63,6 +70,13 @@
       dancer.style.backgroundPosition = `${100 * column / (columns - 1)}% ${100 * row / (rows - 1)}%`;
       lastFrame = frame;
     }
+    const beat = Math.floor((audio.currentTime - firstBeat) / beatSeconds);
+    if (beat >= 0 && beat !== lastBeat && !calm.matches) {
+      lastBeat = beat;
+      document.body.classList.add('is-beat');
+      clearTimeout(beatTimer);
+      beatTimer = setTimeout(() => document.body.classList.remove('is-beat'), 110);
+    }
     nextFrame = requestAnimationFrame(showFrame);
   };
 
@@ -74,7 +88,8 @@
     audio.pause();
     dancer.hidden = true;
     milk.hidden = false;
-    document.body.classList.remove('is-party');
+    document.body.classList.remove('is-party', 'is-beat');
+    lastBeat = -1;
     button.disabled = false;
     navigation.inert = false;
     welcome.hidden = false;
