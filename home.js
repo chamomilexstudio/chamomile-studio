@@ -40,13 +40,7 @@
   const frameCount = 172;
   let shownSheet = -1;
   const framesPerSecond = 20;
-  // The music is about 140 beats per minute; the first beat lands 0.2 s in.
-  // On every beat the body gets .is-beat for a moment: the wallpaper and the glow brighten.
-  const beatSeconds = 60 / 140;
-  const firstBeat = 0.2;
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let lastBeat = -1;
-  let beatTimer;
   let spriteReady;
   let loadedSprites; // keeps the decoded sheets in memory
   let wallpaperReady;
@@ -70,13 +64,6 @@
       dancer.style.backgroundPosition = `${100 * column / (columns - 1)}% ${100 * row / (rows - 1)}%`;
       lastFrame = frame;
     }
-    const beat = Math.floor((audio.currentTime - firstBeat) / beatSeconds);
-    if (beat >= 0 && beat !== lastBeat && !calm.matches) {
-      lastBeat = beat;
-      document.body.classList.add('is-beat');
-      clearTimeout(beatTimer);
-      beatTimer = setTimeout(() => document.body.classList.remove('is-beat'), 110);
-    }
     nextFrame = requestAnimationFrame(showFrame);
   };
 
@@ -87,11 +74,9 @@
     cancelAnimationFrame(nextFrame);
     audio.pause();
     audio.muted = false;
-    clearTimeout(beatTimer);
     dancer.hidden = true;
     milk.hidden = false;
-    document.body.classList.remove('is-party', 'is-beat');
-    lastBeat = -1;
+    document.body.classList.remove('is-party', 'is-party-loading');
     button.disabled = false;
     navigation.inert = false;
     welcome.hidden = false;
@@ -129,13 +114,16 @@
     return wallpaperReady;
   };
 
-  // Capture the exit click before it can follow a link or switch the theme.
-  document.addEventListener('click', event => {
+  // Handle touch directly: WebKit may not synthesize a click on a noninteractive
+  // surface. Cancel its compatibility click so a tap never activates a restored link.
+  const dismiss = event => {
     if (!active) return;
     event.preventDefault();
     event.stopPropagation();
     stop('Original photograph restored.');
-  }, true);
+  };
+  document.addEventListener('click', dismiss, true);
+  document.addEventListener('touchend', dismiss, { capture: true, passive: false });
 
   document.addEventListener('keydown', event => {
     if (active && event.key === 'Escape') stop('Original photograph restored.');
@@ -150,6 +138,9 @@
     audio.muted = true;
     discovery.focus({ preventScroll: true });
     discovery.setAttribute('aria-label', 'Cancel surprise');
+    navigation.inert = true;
+    button.disabled = true;
+    document.body.classList.add('is-party-loading');
     try {
       if (audio.currentTime !== 0) audio.currentTime = 0;
       const playback = audio.play();
@@ -162,9 +153,7 @@
       if (navigation.contains(document.activeElement) || document.activeElement === skip) {
         discovery.focus({ preventScroll: true });
       }
-      navigation.inert = true;
-      document.body.classList.add('is-party');
-      button.disabled = true;
+      document.body.classList.replace('is-party-loading', 'is-party');
       discovery.setAttribute('aria-label', 'Stop dance and show navigation');
       welcome.hidden = true;
       partyMessage.hidden = false;
