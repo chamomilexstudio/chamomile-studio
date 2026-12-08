@@ -31,11 +31,17 @@
   const partyMessage = document.querySelector('.home-party-message');
   if (!discovery || !navigation || !milk || !dancer || !audio || !wallpaperPhoto || !welcome || !partyMessage) return;
 
+  // The 172 frames are split across two sheets (16 columns x 6 rows each) so that
+  // neither image exceeds the size limit phones place on a single picture.
+  const sheets = dancer.dataset.frames.trim().split(/\s+/);
   const columns = 16;
-  const rows = 11;
+  const rows = 6;
+  const framesPerSheet = columns * rows;
   const frameCount = 172;
+  let shownSheet = -1;
   const framesPerSecond = 20;
   let spriteReady;
+  let loadedSprites; // keeps the decoded sheets in memory
   let wallpaperReady;
   let attempt = 0;
   let active = false;
@@ -46,8 +52,14 @@
     if (!active || dancer.hidden) return;
     const frame = Math.floor(audio.currentTime * framesPerSecond) % frameCount;
     if (frame !== lastFrame) {
-      const column = frame % columns;
-      const row = Math.floor(frame / columns);
+      const sheet = Math.floor(frame / framesPerSheet);
+      if (sheet !== shownSheet) {
+        dancer.style.backgroundImage = `url("${sheets[sheet]}")`;
+        shownSheet = sheet;
+      }
+      const cell = frame % framesPerSheet;
+      const column = cell % columns;
+      const row = Math.floor(cell / columns);
       dancer.style.backgroundPosition = `${100 * column / (columns - 1)}% ${100 * row / (rows - 1)}%`;
       lastFrame = frame;
     }
@@ -73,10 +85,14 @@
 
   const loadFrames = () => {
     if (!spriteReady) {
-      const sprite = new Image();
-      sprite.src = dancer.dataset.frames;
-      spriteReady = sprite.decode().then(() => {
-        dancer.style.backgroundImage = `url("${sprite.src}")`;
+      // Decode both sheets before the dance starts, so switching between them never flickers.
+      spriteReady = Promise.all(sheets.map(src => {
+        const sprite = new Image();
+        sprite.src = src;
+        return sprite.decode().then(() => sprite);
+      })).then(sprites => {
+        loadedSprites = sprites;
+        shownSheet = -1;
       }).catch(error => {
         spriteReady = undefined;
         throw error;
