@@ -140,9 +140,9 @@
   z-index: 1;
   text-shadow: 0 1px 2px var(--home-bg), 0 0 .45rem var(--home-bg);
 }
-.field-home .home-nav {writing-mode:horizontal-tb;display:block;justify-self:center;white-space:nowrap;transition:opacity .35s ease,visibility .35s;}
-.field-home.is-party .home-nav { opacity: 0; visibility: hidden; }
-.field-home.is-party .skip { visibility: hidden; }
+.field-home .home-nav {writing-mode:horizontal-tb;display:block;justify-self:center;white-space:nowrap;}
+.field-home:is(.is-party, .is-party-loading) :is(.home-nav, .skip) { visibility: hidden; }
+.field-home.is-party-loading { cursor: progress; }
 .field-home .home-nav-list {display:flex;flex-direction:column;align-items:flex-start;list-style:none;margin:0;padding:0;}
 .field-home .home-nav-list li {margin:0;padding:0;list-style:none;}
 .field-home .home-nav a {
@@ -248,36 +248,4 @@
 }
 @media (max-height: 620px) {
   .field-home.is-party .home-party-ghost { display: none; }
-}
-
-/* ---- Party mood: everything below applies only while the dance plays. ---- */
-
-.field-home .home-wordmark { transition: translate .35s ease; }
-
-/* Warm chamomile-gold glow behind the dancer; it brightens on each beat. */
-.field-home .home-composition { position: relative; }
-.field-home.is-party .home-composition::before {
-  content: "";
-  position: absolute;
-  inset-block-start: 50%;
-  inset-inline-start: 50%;
-  inline-size: min(34rem, 100vw);
-  block-size: min(34rem, 100vw);
-  transform: translate(-50%, -50%);
-  background: radial-gradient(closest-side, rgba(214, 182, 108, .24), rgba(214, 182, 108, .08) 55%, transparent);
-  opacity: .8;
-  transition: opacity .3s ease-out;
-  pointer-events: none;
-  z-index: -1;
-}
-.field-home.is-party.is-beat .home-composition::before { opacity: 1; transition-duration: .05s; }
-
-/* The wallpaper brightens on each beat, like party lights, then settles. */
-.field-home.is-party .party-wallpaper-photo { transition: filter .3s ease-out; }
-.field-home.is-party.is-beat .party-wallpaper-photo { filter: brightness(.50); transition-duration: .08s; }
-
-@media (prefers-reduced-motion: reduce) {
-  .field-home .home-wordmark,
-  .field-home.is-party .party-wallpaper-photo,
-  .field-home.is-party .home-composition::before { transition: none; }
 }
