@@ -18,6 +18,14 @@
   <link rel="stylesheet" href="style.css?v=quiet-1">
   <link rel="stylesheet" href="geometry.css?v=spacing-1">
   <link rel="stylesheet" href="photos.css?v=symmetry-1">
+  <style>
+    .section-vocation .field-pair .field-vehicle { grid-column: 1 / -1; width: calc((100% - var(--space-large)) / 2); }
+    .section-vocation .field-pair .field-rain { margin-top: 0; }
+    @media (max-width: 520px) {
+      .section-vocation .field-pair .field-vehicle { width: 82%; }
+      .section-vocation .field-pair .field-rain { width: 82%; }
+    }
+  </style>
   <script src="archive-media.js?v=4" defer></script>
   <script src="mark-spin.js" defer></script>
 </head>
@@ -78,6 +86,13 @@
           <a href="assets/media/rain-windshield.mp4">Open video</a>
         </video>
             <figcaption><span>Rain through the windshield</span><small>Angelo Badalamenti · Twin Peaks Theme · 00:07</small></figcaption>
+          </figure>
+          <figure class="field-rain">
+            <video class="archive-video" controls playsinline preload="none" width="720" height="1280" poster="assets/media/rain-windshield-2.jpg" aria-label="Rain through the windshield of an emergency vehicle">
+              <source src="assets/media/rain-windshield-2.mp4" type="video/mp4">
+              <a href="assets/media/rain-windshield-2.mp4">Open video</a>
+            </video>
+            <figcaption><span>Rain through the windshield II</span><small>Angelo Badalamenti · Twin Peaks Theme · 00:15</small></figcaption>
           </figure>
         </div>
       </div>
