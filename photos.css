@@ -876,3 +876,17 @@
 @media(max-width:620px) {
   .notebook-grid { grid-template-columns: minmax(0,1fr); }
 }
+
+/* Gallery symmetry, December 9.
+   Paired photographs align at the top; a lone last photograph in a sequence is centred;
+   the short-film section spans the same width as the panels around it, with its films centred. */
+.section-gallery-curated .gallery-featured { align-items: start; }
+.section-gallery-curated .gallery-disclosure.gallery-opening { max-width: none; }
+.section-gallery-curated .film-series { max-width: 48rem; margin-inline: auto; }
+@media (min-width: 621px) {
+  .section-gallery-curated .edition-sequence .edition-plates > figure:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - .5rem);
+  }
+}
