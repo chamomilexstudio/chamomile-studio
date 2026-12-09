@@ -19,6 +19,15 @@
   <link rel="stylesheet" href="geometry.css?v=spacing-1">
   <link rel="stylesheet" href="photos.css?v=symmetry-1">
   <script src="mark-spin.js" defer></script>
+  <style>
+    .portrait-film-link { display: block; flex: 0 0 auto; cursor: pointer; }
+    .portrait-film-link .portrait { display: block; }
+    .portrait-film-link:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+    #portrait-film { box-sizing: border-box; width: min(92vw, 760px); max-height: 92vh; padding: 0; border: 0; background: #101010; color: white; overflow: auto; }
+    #portrait-film::backdrop { background: rgba(0, 0, 0, .88); }
+    #portrait-film video { display: block; width: 100%; max-height: 78vh; object-fit: contain; }
+    #portrait-film-close { display: block; margin: .5rem .5rem .5rem auto; padding: .5rem .9rem; background: transparent; color: white; border: 1px solid #888; cursor: pointer; font: inherit; }
+  </style>
 </head>
 <body class="section-about">
   <a class="skip" href="#content">Skip to content</a>
@@ -47,7 +56,7 @@
     <h1 class="section-heading section-heading--about">About</h1>
 
     <div class="profile">
-      <img class="portrait" src="assets/images/serafeim.webp" width="360" height="361" alt="Serafeim">
+      <a class="portrait-film-link" href="assets/media/about-portrait.mp4" aria-label="Play Roman’s portrait film" aria-haspopup="dialog"><img class="portrait" src="assets/images/serafeim.webp" width="360" height="361" alt="Serafeim"></a>
       <div>
         <p>Hi, I'm <strong>Roman</strong>, aka <strong>Serafeim</strong>.</p>
       </div>
@@ -139,5 +148,33 @@
 
   </div>
 
+  <dialog id="portrait-film" aria-label="Roman’s portrait film">
+    <button id="portrait-film-close" type="button" autofocus>Close ×</button>
+    <video controls playsinline preload="none" width="960" height="720">
+      <source src="assets/media/about-portrait.mp4" type="video/mp4">
+      <a href="assets/media/about-portrait.mp4">Open video</a>
+    </video>
+  </dialog>
+  <script>
+    (() => {
+      const link = document.querySelector('.portrait-film-link');
+      const dialog = document.getElementById('portrait-film');
+      const video = dialog.querySelector('video');
+      if (typeof dialog.showModal !== 'function') return;
+      link.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        dialog.showModal();
+        video.play().catch(() => {});
+      });
+      document.getElementById('portrait-film-close').addEventListener('click', () => dialog.close());
+      dialog.addEventListener('click', event => {
+        if (event.target !== dialog) return;
+        const r = dialog.getBoundingClientRect();
+        if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close();
+      });
+      dialog.addEventListener('close', () => { video.pause(); video.currentTime = 0; link.focus(); });
+    })();
+  </script>
 </body>
 </html>
