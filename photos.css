@@ -784,6 +784,11 @@
   min-width: 0;
   margin: 0;
 }
+.section-gallery-curated .gallery-featured > #skete-window-cross {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: min(100%, 20rem);
+}
 .section-gallery-curated .gallery-featured figure img {
   width: 100%;
   height: auto;

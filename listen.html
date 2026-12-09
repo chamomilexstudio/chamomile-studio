@@ -2,13 +2,14 @@
 <!-- Listening. The CD film and song list are in main. listen.js loads a Bandcamp player only when a visitor requests one. -->
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Music from the earlier Chamomile website."><meta name="referrer" content="no-referrer"><link rel="icon" href="gammadion.svg" type="image/svg+xml"><title>chamomile.studio | listening</title><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css?v=listen-1"><script src="listen.js" defer></script>  <link rel="stylesheet" href="geometry.css?v=spacing-1">
   <link rel="stylesheet" href="photos.css?v=1">
+  <script src="mark-spin.js" defer></script>
 </head>
 <body class="section-listen"><a class="skip" href="#content">Skip to music</a><div class="page layout-shell"><header class="site-header" id="top">
-      <a class="wordmark" href="index.html">
-        <span>chamomile</span>
-        <img class="gammadion" src="gammadion.svg" alt="" width="16" height="16">
-        <span>studio</span>
-      </a>
+      <div class="wordmark">
+        <span><a href="index.html">chamomile</a></span>
+        <button class="mark-spin" type="button" aria-label="Spin asterisk"><img class="gammadion" src="gammadion.svg" alt="" width="16" height="16"></button>
+        <span><a href="index.html">studio</a></span>
+      </div>
     <nav class="room-nav" aria-label="Main navigation">
         <a href="about.html">about</a>
         <a href="gallery.html">gallery</a>
