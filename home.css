@@ -249,3 +249,20 @@
 @media (max-height: 620px) {
   .field-home.is-party .home-party-ghost { display: none; }
 }
+
+
+/* A playful, motion-only entrance: the asterisk starts immediately while media
+   loads; the dancer settles into the scene without delaying playback or navigation. */
+@media (prefers-reduced-motion: no-preference) {
+  .field-home.is-party-loading .daisy-switch .gammadion {
+    animation: home-party-spin .7s linear infinite;
+  }
+  .field-home.is-party .home-dancer {
+    animation: home-party-entrance .38s cubic-bezier(.2,.8,.3,1.2) both;
+  }
+}
+@keyframes home-party-entrance {
+  0% { transform: translateX(-50%) scale(.91) rotate(-3deg); }
+  65% { transform: translateX(-50%) scale(1.025) rotate(1deg); }
+  100% { transform: translateX(-50%) scale(1) rotate(0); }
+}
