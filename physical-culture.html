@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<!-- Physical Culture: a personal training notebook. Restored December 9, 2026. The builder, timer and log are in physical-culture.js; entries stay in the visitor's own browser. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A personal, local-first movement and training notebook for strength, endurance and occupational readiness.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://chamomile.studio/physical-culture.html">
+  <meta property="og:title" content="chamomile.studio | Physical Culture">
+  <meta property="og:description" content="A personal, local-first movement and training notebook for strength, endurance and occupational readiness.">
+  <meta property="og:image" content="https://chamomile.studio/assets/images/web/milk-strip.jpg">
+  <meta property="og:image:alt" content="A person drinking milk through a red straw">
+  <meta name="author" content="Serafeim">
+  <link rel="icon" href="gammadion.svg" type="image/svg+xml">
+  <title>chamomile.studio | Physical Culture</title>
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="style.css?v=quiet-1">
+  <link rel="stylesheet" href="geometry.css?v=spacing-1">
+  <link rel="stylesheet" href="photos.css?v=symmetry-1">
+  <script src="mark-spin.js" defer></script>
+  <script src="physical-culture.js?v=3" defer></script>
+  <style>
+  .training-index{display:flex;flex-wrap:wrap;gap:.25rem 1rem;margin:1rem 0 2rem}
+  .training-index a{display:inline-flex;align-items:center;min-height:44px}
+  .training-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+  .training-card{border-top:1px solid var(--border,#b9b7aa);padding:.9rem 0}
+  .training-card h3{margin:0 0 .4rem;font-size:1.2rem}
+  .training-card ul{margin:.4rem 0;padding-left:1.4rem}
+  .training-form{display:grid;gap:.8rem;margin:1rem 0}
+  .training-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem}
+  .training-field{display:grid;gap:.3rem;min-width:0}
+  .training-field label,.training-note{font-size:.9rem}
+  .training-timer input,.training-form input,.training-form select,.training-form textarea,.training-button{font:inherit;font-size:1rem;color:inherit;background:transparent;border:1px solid currentColor;border-radius:2px;min-height:44px;padding:.45rem .65rem;max-width:100%;width:100%;box-sizing:border-box}
+  .training-button{width:auto;cursor:pointer}
+  .training-button.primary{background:#34483a;color:#f0ede4;border-color:#34483a}
+  .training-actions{display:flex;flex-wrap:wrap;gap:.55rem;margin:.75rem 0}
+  .training-actions button:disabled{opacity:.5;cursor:default}
+  .training-form :focus-visible,.training-button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+  .training-timer{border-block:1px solid var(--border,#b9b7aa);padding:1rem 0;margin:1rem 0}
+  #timer-display{font:400 clamp(2.5rem,8vw,4rem)/1.1 var(--font-mono,monospace);font-variant-numeric:tabular-nums;margin:.5rem 0}
+  #exercise-list,#log{list-style:none;padding:0}
+  #exercise-list li,#log li{border-top:1px solid var(--border,#b9b7aa);padding:.8rem 0;overflow-wrap:anywhere}
+  .exercise-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.6rem}
+  .entry-detail{display:block;font-size:.9rem;color:inherit}
+  .training-subtitle{font-variant:small-caps;letter-spacing:.05em}
+  @media(max-width:560px){.training-grid{grid-template-columns:1fr}.training-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.training-field.full{grid-column:1/-1}}
+  </style>
+</head>
+<body class="section-article">
+  <a class="skip" href="#content">Skip to content</a>
+
+  <div class="page layout-shell">
+
+    <header class="site-header" id="top">
+      <div class="wordmark">
+        <span><a href="index.html">chamomile</a></span>
+        <button class="mark-spin" type="button" aria-label="Spin asterisk"><img class="gammadion" src="gammadion.svg" alt="" width="16" height="16"></button>
+        <span><a href="index.html">studio</a></span>
+      </div>
+    <nav class="room-nav" aria-label="Main navigation">
+        <a href="about.html">about</a>
+        <a href="gallery.html">gallery</a>
+        <a href="quotes.html">library</a>
+        <a href="blog.html">journal</a>
+        <a href="vocation.html">vocation</a>
+        <a href="projects.html" class="section-parent">projects</a>
+        <a href="listen.html">listen</a>
+        <a href="mailto:hello@chamomile.studio">contact</a>
+      </nav>
+    </header>
+
+
+    <main id="content">
+      <a class="back-link" href="projects.html#personal">← back to Projects</a>
+      <article><h1 class="section-heading section-heading--physical-culture">Physical Culture</h1>
+<p class="section-description">Strength · endurance · mobility · recovery. A personal training notebook for movement and occupational readiness.</p>
+<nav class="training-index" aria-label="Training sections"><a href="#principles">Foundations</a><a href="#library">Movement library</a><a href="#builder">Session builder</a><a href="#timer">Timer</a><a href="#history">Log</a></nav>
+<h2 id="principles">Foundations</h2>
+<p>Simple equipment, varied movement, and useful strength: gymnastics rings, sandbags, running, stairs and swimming. The aim is to develop capacity for physical work, not merely accumulate repetitions.</p>
+<div class="training-grid">
+<div class="training-card"><h3>Aerobic capacity</h3><p>Easy running, walking, hiking and swimming; build an aerobic foundation.</p></div>
+<div class="training-card"><h3>Threshold &amp; economy</h3><p>Controlled faster efforts and relaxed technique in running and swimming.</p></div>
+<div class="training-card"><h3>Stairs &amp; loaded work</h3><p>Step-ups, carries, ground-to-shoulder lifts and grip work.</p></div>
+<div class="training-card"><h3>Recovery between efforts</h3><p>Rest, easy movement, mobility and sufficient nourishment.</p></div>
+</div>
+<h3>Training rhythm</h3><p>Alternate strength practice with easy aerobic work. Keep faster intervals and job-specific loaded sessions separate when possible, with recovery between demanding efforts. Work around swimming and training access.</p>
+<p>Equipment: rings and two 60 lb sandbags that can be combined. The available weight is not a required training load. Practise movements with an appropriate setup and resistance.</p>
+<h2 id="library">Movement library</h2>
+<div class="training-grid">
+<div class="training-card"><h3>Gymnastics rings</h3><ul><li>Pull-ups, chin-ups and rows</li><li>Ring push-ups and dips</li><li>Assisted pull-up-to-dip transitions</li><li>Support holds, hangs and knee raises</li></ul></div>
+<div class="training-card"><h3>Sandbag &amp; bodyweight</h3><ul><li>Bear-hug, front and shoulder carries</li><li>Squats, lunges and split squats</li><li>Deadlifts, hinges and ground-to-shoulder lifts</li><li>Step-ups, drags and controlled cleans</li><li>Push-ups and squat-to-press technique</li></ul></div>
+<div class="training-card"><h3>Endurance</h3><ul><li>Easy running or walking</li><li>Swimming — easy lengths and technique</li><li>Stairs, hills and steady step-ups</li><li>Controlled intervals, with recovery</li></ul></div>
+<div class="training-card"><h3>Mobility &amp; movement</h3><ul><li>Shoulders, hips and ankles</li><li>Balance and coordination</li><li>Gentle floor mobility and active recovery</li><li>Play and movement practice</li></ul></div>
+</div>
+<p class="training-note">Select a manageable load and movement variation. Keep technique controlled; progress one variable at a time. Challenging carries, transitions and explosive lifts are skills to develop gradually, not mandatory daily targets.</p>
+<!-- The builder field IDs and template keys are used by physical-culture.js. Edit labels freely and update the script if the identifiers change. -->
+<h2 id="builder">Build a session</h2>
+<p>Choose a focus, then add what you actually complete. Use minutes or repetitions as appropriate; leave unnecessary fields blank.</p>
+<div class="training-actions" aria-label="Session templates">
+<button type="button" class="training-button" data-template="rings">Rings</button><button type="button" class="training-button" data-template="sandbag">Sandbag</button><button type="button" class="training-button" data-template="fire">Firefighter circuit</button><button type="button" class="training-button" data-template="swim">Swim</button><button type="button" class="training-button" data-template="run">Run</button><button type="button" class="training-button" data-template="mobility">Mobility</button>
+</div><p class="training-note">Templates select a focus and a starting movement. Add only the movements you complete, using the fields below.</p>
+<form class="training-form" id="session">
+<div class="training-field"><label for="kind">Session focus</label><select id="kind"><option>Rings / strength</option><option>Sandbag / loaded work</option><option>Firefighter conditioning</option><option>Swimming</option><option>Running / aerobic</option><option>Stairs / step-ups</option><option>Threshold / intervals</option><option>Mobility / movement</option><option>Rest / recovery</option></select></div>
+<div class="training-field"><label for="date">Date</label><input id="date" type="date" required></div>
+<div class="training-field"><label for="exercise">Movement</label><select id="exercise"></select></div>
+<div class="training-fields">
+<div class="training-field"><label for="sets">Sets</label><input id="sets" type="number" min="1" max="100" step="1" placeholder="optional"></div>
+<div class="training-field"><label for="reps">Reps / set</label><input id="reps" type="number" min="1" max="1000" step="1" placeholder="optional"></div>
+<div class="training-field"><label for="load">Load (lb)</label><input id="load" type="number" min="0" max="1000" step="0.5" placeholder="optional"></div>
+<div class="training-field"><label for="minutes">Minutes</label><input id="minutes" type="number" min="0.1" max="600" step="0.1" placeholder="optional"></div>
+<div class="training-field full"><label for="distance">Distance (include unit)</label><input id="distance" maxlength="40" placeholder="e.g. 400 m"></div>
+</div>
+<div class="training-actions"><button class="training-button" id="add-exercise" type="button">Add movement</button><button class="training-button" id="clear-draft" type="button">Clear movements</button></div>
+<ul id="exercise-list" aria-label="Movements in this session"></ul>
+<div class="training-field"><label for="effort">Perceived effort</label><select id="effort"><option value="">Not recorded</option><option>Easy</option><option>Moderate</option><option>Hard</option></select></div>
+<div class="training-field"><label for="notes">Notes (optional)</label><textarea id="notes" rows="3" maxlength="500" placeholder="Technique, conditions, recovery…"></textarea></div>
+<div class="training-actions"><button class="training-button primary" type="submit">Save session</button></div>
+</form>
+<!-- The timer inputs and controls use matching IDs in physical-culture.js. -->
+<h2 id="timer">Interval &amp; rest timer</h2>
+<div class="training-timer">
+<div class="training-fields"><div class="training-field"><label for="work-seconds">Work (seconds)</label><input id="work-seconds" type="number" min="1" max="3600" value="30"></div><div class="training-field"><label for="rest-seconds">Rest (seconds)</label><input id="rest-seconds" type="number" min="1" max="3600" value="60"></div><div class="training-field"><label for="rounds">Rounds</label><input id="rounds" type="number" min="1" max="50" value="1"></div></div>
+<p id="timer-phase" class="training-subtitle" aria-live="polite">Ready</p><p id="timer-display" role="timer" aria-live="off">00:30</p>
+<div class="training-actions"><button class="training-button primary" id="timer-start" type="button">Start</button><button class="training-button" id="timer-pause" type="button" disabled>Pause</button><button class="training-button" id="timer-reset" type="button">Reset</button></div>
+<p class="training-note">A timer, not a required workout. Set durations suitable for the movement and stop when needed. Keep your screen visible.</p></div>
+<!-- The script fills this log from storage in the current browser. Export it before moving to a different browser. -->
+<h2 id="history">Training log</h2>
+<p>Sessions and notes stay in this browser only. No account, upload or calorie tracking. Export a copy before clearing browser data; avoid entering private information on shared devices.</p>
+<p id="status" role="status"></p><ul id="log"></ul><div class="training-actions"><button id="export-log" class="training-button" type="button">Export log</button><button id="clear" class="training-button" type="button">Clear local entries</button></div><noscript><p>The movement library remains available. JavaScript is required for the builder, timer and local log.</p></noscript>
+</article>
+
+    </main>
+
+    <footer>
+      <nav aria-label="Footer">
+        <a href="about.html">about</a>
+        <a href="gallery.html">gallery</a>
+        <a href="quotes.html">library</a>
+        <a href="blog.html">journal</a>
+        <a href="vocation.html">vocation</a>
+        <a href="projects.html" class="section-parent">projects</a>
+        <a href="listen.html">listen</a>
+        <a href="mailto:hello@chamomile.studio">contact</a>
+      </nav>
+      <div class="footer-utilities">
+        <a href="index.html">home</a>
+        <a class="back-to-top" href="#top">↑ top</a>
+      </div>
+    </footer>
+
+  </div>
+
+</body>
+</html>
