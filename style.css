@@ -605,3 +605,58 @@ footer nav a:hover {text-decoration:underline;text-underline-offset:4px}
   outline-offset: 2px;
 }
 .wordmark .mark-spin .gammadion { display: block; }
+
+/* ---- Quiet refinements, December 9 ----
+   Slower, gentler page changes; careful typesetting; Cyrillic in headings.
+   Remove this block to return to the previous behaviour. */
+:root {
+  /* Shippori Mincho has no Cyrillic: Ukrainian in headings now falls back to EB Garamond, not a system serif. */
+  --font-display: 'Shippori Mincho', 'EB Garamond', Georgia, serif;
+  --ease-calm: cubic-bezier(.33, 0, .2, 1);
+}
+body {
+  font-kerning: normal;
+  font-variant-ligatures: common-ligatures;
+  hanging-punctuation: first allow-end;
+}
+h1, h2, h3 { text-wrap: balance; }
+p, li, blockquote, figcaption, dd { text-wrap: pretty; }
+a { transition: color .4s var(--ease-calm), text-decoration-color .4s var(--ease-calm); }
+
+/* One page dissolves into the next, like turning a leaf. Chrome, Edge and Safari 18.2+; others change pages as before. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: .55s;
+    animation-timing-function: var(--ease-calm);
+  }
+}
+
+/* Index lists (Journal, Library, Orthodox, Studies): titles rest without underlines until hovered,
+   and the small descriptions sit in a left-aligned column instead of a ragged right edge. */
+.layout-shell .library-index li > a { text-decoration-color: var(--border); }
+.layout-shell .library-index li > a:hover,
+.layout-shell .library-index li > a:focus-visible { text-decoration-color: currentColor; }
+.layout-shell .library-index li { align-items: baseline; padding-block: .9rem; }
+@media (min-width: 35.01rem) {
+  .layout-shell .library-index li { grid-template-columns: minmax(0, 1fr) minmax(0, 15rem); }
+  .layout-shell .library-index li .resource-type { text-align: left; }
+}
+
+/* Epigraphs: a quotation from the Library at the foot of a page, without comment. */
+.epigraph { max-width: 34ch; margin: var(--space-section) auto 0; text-align: center; }
+.epigraph::before { content: ''; display: block; width: 2.5rem; height: 1px; margin: 0 auto var(--space-large); background: var(--gold); }
+.epigraph blockquote { margin: 0; font-style: italic; font-size: 1.12rem; line-height: 1.55; color: var(--ink-soft); }
+.epigraph blockquote p { margin: 0 0 .4rem; }
+.epigraph blockquote p[lang^="zh"] { font-style: normal; letter-spacing: .08em; }
+.epigraph-source { margin: .6rem 0 0; font: 400 .75rem/1.5 var(--font-mono); color: var(--ink-faint); }
+.epigraph-source a { color: inherit; text-decoration-color: var(--border); }
+.epigraph-source a:hover, .epigraph-source a:focus-visible { color: var(--ember); text-decoration-color: currentColor; }
+
+/* Passages: short original writing set apart from the page, for the owner's own words. */
+.passage { max-width: 46ch; margin: var(--space-section) auto 0; font-size: 1.15rem; line-height: 1.7; }
+.layout-shell .epigraph blockquote { border: 0; padding: 0; margin: 0; }
+
+/* Review fixes: no colour fades for visitors who prefer reduced motion. */
+@media (prefers-reduced-motion: reduce) { a { transition: none; } }

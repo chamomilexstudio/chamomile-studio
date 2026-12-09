@@ -1,0 +1,333 @@
+<!doctype html>
+<!--
+  Set & Event Construction — design concept.
+  Edit the wording inside each <section>. The style block belongs to this page only.
+  Imagery: both plates are original line drawings made for this concept (inline SVG, no external files).
+  They are illustrative, not construction documents. No photographs are used until real, rights-cleared ones exist.
+  Status: concept only. No clients, commissions, credentials or operating business are claimed.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Set & Event Construction — a design concept for scenic construction, event fabrication and temporary architecture.">
+<title>Set &amp; Event Construction — Design concept</title>
+<link rel="icon" href="../../gammadion.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../fonts.css">
+<style>
+/* Muslin, graphite, stage black and carpenter's chalk blue. */
+:root{--muslin:#ece6d6;--muslin-2:#e2dac6;--ink:#262624;--muted:#58554d;--rule:#b9b19d;--chalk:#2f5675;--timber:#8a5f37;--black:#1d1d1b;--black-ink:#e9e3d3;--black-muted:#b3ad9e;--mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;--serif:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif}
+*{box-sizing:border-box}
+html{background:var(--muslin);color:var(--ink);-webkit-text-size-adjust:100%;color-scheme:light}
+body{margin:0;font:1.08rem/1.65 var(--serif)}
+h1,h2,h3,p,figure,ul,ol,dl,dd{margin:0}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.22em}
+a:focus-visible{outline:2px solid var(--chalk);outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:var(--muslin);padding:.5rem .8rem;z-index:2}
+.wrap{max-width:1160px;margin:0 auto;padding-inline:clamp(1.1rem,5vw,3.5rem)}
+.label,nav,figcaption,.title-block,.seq,.terms dt,footer{font:.74rem/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+
+/* Header as a drawing title block */
+header{display:flex;justify-content:space-between;align-items:center;gap:1rem 2rem;flex-wrap:wrap;padding-block:1rem;border-bottom:1px solid var(--ink)}
+.title-block{display:flex;flex-direction:column;text-decoration:none;font-weight:500;letter-spacing:.1em}
+.title-block span{color:var(--muted);font-weight:400;letter-spacing:.05em;text-transform:none}
+nav{display:flex;flex-wrap:wrap;gap:0 1.25rem}
+nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+nav a:hover{text-decoration:underline}
+.back{flex-basis:100%;font:.74rem/1.5 var(--mono);color:var(--muted);text-decoration:none}.back:hover{text-decoration:underline}
+
+/* Sections */
+section{padding-block:clamp(2.75rem,7vw,5rem);border-bottom:1px solid var(--rule)}
+.grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(1.5rem,5vw,4rem)}
+.label{color:var(--chalk);margin-bottom:.9rem}
+h1{font:400 clamp(2.4rem,5.2vw,4.1rem)/1.02 var(--serif);letter-spacing:-.025em;margin-bottom:1.4rem}
+h2{font:400 clamp(1.7rem,3.4vw,2.5rem)/1.12 var(--serif);letter-spacing:-.015em}
+h3{font:600 1.02rem/1.4 var(--serif)}
+.lead{font-size:clamp(1.18rem,2vw,1.38rem);line-height:1.55;max-width:34ch}
+.prose{max-width:62ch}
+.prose p+p{margin-top:1rem}
+.prose>h3{margin-bottom:.5rem}
+.note{margin-top:1.4rem;padding-left:.9rem;border-left:2px solid var(--chalk);font-size:.95rem;color:var(--muted);max-width:52ch}
+
+/* Plates */
+.plate{border:1px solid var(--ink);background:var(--muslin-2)}
+.plate svg{display:block;width:100%;height:auto}
+.plate figcaption{display:flex;justify-content:space-between;gap:.5rem 1rem;flex-wrap:wrap;padding:.55rem .75rem;border-top:1px solid var(--ink);color:var(--muted)}
+.intro{padding-top:clamp(2rem,5vw,3.5rem)}
+.intro .grid{align-items:end}
+.intro .plate{margin-top:clamp(2rem,5vw,3rem)}
+
+/* Word notes */
+.terms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:clamp(2rem,4vw,3rem)}
+.terms div{background:var(--muslin);padding:1rem 1.1rem}
+.terms dt{color:var(--chalk);margin-bottom:.35rem;text-transform:none;letter-spacing:.02em;font-size:.82rem}
+.terms dd{font-size:.97rem;line-height:1.55}
+
+/* Lists */
+.entries{list-style:none;padding:0;border-top:1px solid var(--ink)}
+.entries li{display:grid;grid-template-columns:3.2rem minmax(0,1fr);gap:.25rem 1rem;padding:1.1rem 0;border-bottom:1px solid var(--rule)}
+.entries li>span{font:.74rem/1.9 var(--mono);color:var(--chalk)}
+.entries p{color:var(--muted);font-size:.99rem;margin-top:.2rem;max-width:56ch}
+
+/* Sequence: from drawing to strike */
+.seq{list-style:none;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:2px solid var(--ink);margin-top:clamp(2rem,4vw,3rem)}
+.seq li{padding:.7rem .6rem .2rem 0;border-right:1px dashed var(--rule)}
+.seq li:last-child{border-right:0}
+.seq b{display:block;font-weight:500;color:var(--ink)}
+.seq small{display:block;margin-top:.25rem;font:.9rem/1.45 var(--serif);text-transform:none;letter-spacing:0;color:var(--muted)}
+.materials{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.6rem clamp(1.5rem,4vw,3rem);margin-top:2rem}
+.materials p{color:var(--muted);font-size:.99rem;margin-top:.25rem}
+
+/* Stage black for the disciplines */
+.backstage{background:var(--black);color:var(--black-ink);border-bottom:0}
+.backstage .label{color:#9fb7cc}
+.backstage .entries{border-top-color:var(--black-ink)}
+.backstage .entries li{border-bottom-color:#45443f}
+.backstage .entries li>span{color:#9fb7cc}
+.backstage .entries p,.backstage .note{color:var(--black-muted)}
+.backstage .note{border-left-color:#9fb7cc}
+.backstage a:focus-visible{outline-color:#9fb7cc}
+
+/* Precedents */
+.precedents{list-style:none;padding:0}
+.precedents li{padding:1rem 0;border-top:1px solid var(--rule)}
+.precedents li:last-child{border-bottom:1px solid var(--rule)}
+.precedents .label{margin:0 0 .2rem;color:var(--muted)}
+.precedents p{max-width:60ch}
+
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem 1.5rem;padding-block:1.4rem 2rem;color:var(--muted)}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+
+@media (max-width:1100px){.seq{grid-template-columns:repeat(4,minmax(0,1fr))}.seq li:nth-child(4){border-right:0}.seq li{padding-bottom:.7rem}}
+@media (max-width:860px){
+  .grid,.materials{grid-template-columns:1fr}
+  .terms{grid-template-columns:1fr}
+  .seq{grid-template-columns:1fr 1fr}
+  .seq li{border-right:0;border-bottom:1px dashed var(--rule);padding-bottom:.7rem}
+}
+@media (max-width:420px){.seq{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a class="skip" href="#introduction">Skip to content</a>
+<div class="wrap">
+  <header>
+    <a class="back" href="../../projects.html">← Chamomile projects</a>
+    <a class="title-block" href="#introduction">Set &amp; Event Construction<span>Scenery · installations · temporary structures — design concept</span></a>
+    <nav aria-label="Sections">
+      <a href="#environments">Environments</a>
+      <a href="#materials">Materials &amp; process</a>
+      <a href="#disciplines">Disciplines</a>
+      <a href="#about">About</a>
+    </nav>
+  </header>
+</div>
+
+<main>
+  <section class="intro" id="introduction">
+    <div class="wrap">
+      <div class="grid">
+        <div>
+          <p class="label">01 / Introduction</p>
+          <h1>Set &amp; Event Construction</h1>
+        </div>
+        <div>
+          <p class="lead">Timber, cloth, paint and light, built into a room for a performance, a gathering or an exhibition, and taken down again when it is over.</p>
+          <p class="note">A design and development concept by Chamomile Studio. No completed commissions, clients or operating business are represented.</p>
+        </div>
+      </div>
+
+      <figure class="plate">
+        <svg viewBox="0 0 960 470" role="img" aria-labelledby="p1t p1d">
+          <title id="p1t">Plate 01: elevation of a small temporary stage</title>
+          <desc id="p1d">Line drawing of a stage framed by a proscenium, with three pairs of angled side wings, a painted backdrop with a horizon line, floor lines converging toward a vanishing point, a standing figure for scale and a dimension line.</desc>
+          <g fill="none" stroke="#262624" stroke-linecap="round" stroke-linejoin="round">
+            <!-- Proscenium -->
+            <path d="M110 40H850V420M110 40V420" stroke-width="2"/>
+            <path d="M140 70H820V420M140 70V420" stroke-width="1"/>
+            <!-- Stage floor edge -->
+            <path d="M70 420H890" stroke-width="2"/>
+            <!-- Backdrop -->
+            <path d="M330 150H630V300H330Z" stroke-width="1.2"/>
+            <path d="M330 248H630" stroke="#2f5675" stroke-width=".9" stroke-dasharray="6 5"/>
+            <path d="M345 248C380 222 412 232 440 214S505 196 540 222 600 232 615 248" stroke-width=".9"/>
+            <!-- Wings, stage left and right -->
+            <path d="M140 95L238 120V392L140 420Z" stroke-width="1.4"/>
+            <path d="M238 128L296 140V352L238 380" stroke-width="1.2"/>
+            <path d="M296 146L330 152V300L296 330" stroke-width="1"/>
+            <path d="M820 95L722 120V392L820 420Z" stroke-width="1.4"/>
+            <path d="M722 128L664 140V352L722 380" stroke-width="1.2"/>
+            <path d="M664 146L630 152V300L664 330" stroke-width="1"/>
+            <!-- Floor lines toward the vanishing point -->
+            <g stroke="#2f5675" stroke-width=".7" stroke-dasharray="3 5">
+              <path d="M180 420L480 248M300 420L480 248M420 420L480 248M540 420L480 248M660 420L480 248M780 420L480 248"/>
+            </g>
+            <path d="M200 395H760M250 366H710M290 342H670M318 324H642" stroke-width=".6"/>
+            <circle cx="480" cy="248" r="4" stroke="#2f5675" stroke-width="1.2"/>
+            <!-- Figure for scale -->
+            <g stroke-width="1.2"><circle cx="560" cy="331" r="7"/><path d="M560 338V381M560 352L546 368M560 352L574 368M560 381L550 415M560 381L570 415"/></g>
+            <!-- Dimension line -->
+            <g stroke="#2f5675" stroke-width=".9"><path d="M110 448H850M110 440V456M850 440V456M140 438V458M820 438V458"/></g>
+            <!-- Leaders -->
+            <g stroke="#8a5f37" stroke-width=".8"><path d="M188 250L64 214M690 250L900 212M480 150V112H588M560 330L640 300"/></g>
+          </g>
+          <g fill="#262624" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="11" letter-spacing=".6">
+            <text x="20" y="206">WINGS</text>
+            <text x="860" y="204">FLATS</text>
+            <text x="594" y="116">BACKDROP</text>
+            <text x="646" y="296">FIGURE FOR SCALE</text>
+            <text x="456" y="268" fill="#2f5675">VP</text>
+            <text x="404" y="466" fill="#2f5675">PROSCENIUM OPENING</text>
+          </g>
+        </svg>
+        <figcaption><span>Plate 01 / Elevation of a small temporary stage</span><span>Drawn in code with AI assistance · illustrative, not to scale</span></figcaption>
+      </figure>
+
+      <dl class="terms" aria-label="Words">
+        <div>
+          <dt>skēnē · σκηνή</dt>
+          <dd>Greek for a tent or hut. The first skene behind the playing area is thought to have been a light, temporary building; the word survives in <i>scene</i> and <i>scenography</i>.</dd>
+        </div>
+        <div>
+          <dt>vertep · вертеп</dt>
+          <dd>The Ukrainian portable puppet theatre: a wooden box of one or two storeys, carried through towns and villages at Christmas.</dd>
+        </div>
+        <div>
+          <dt>strike</dt>
+          <dd>The stage term for taking a set down. Temporary work is designed to be struck, stored or reused, not abandoned.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="environments">
+    <div class="wrap grid">
+      <div>
+        <p class="label">02 / Environments</p>
+        <h2>Five kinds of temporary place</h2>
+        <p class="note">Directions this concept explores. There is no completed work to show yet; documented projects would be added here only after they exist.</p>
+      </div>
+      <ul class="entries" role="list">
+        <li><span>2.1</span><div><h3>Theatrical sets</h3><p>Scenery for plays, concerts and dance: flats, platforms, stairs and backdrops that change a bare stage into a particular place.</p></div></li>
+        <li><span>2.2</span><div><h3>Event installations</h3><p>Rooms for weddings, feasts, services and celebrations, where the arrangement of tables, light and entrances matters more than spectacle.</p></div></li>
+        <li><span>2.3</span><div><h3>Exhibitions</h3><p>Walls, plinths, cases and routes that let objects and photographs be seen in a sensible order.</p></div></li>
+        <li><span>2.4</span><div><h3>Temporary structures</h3><p>Pavilions, stages, canopies and booths built for a season or a weekend and then dismantled.</p></div></li>
+        <li><span>2.5</span><div><h3>Scenic fabrication</h3><p>Individual pieces made in the shop for someone else’s design: a door unit, a painted drop, a column, a prop.</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="materials">
+    <div class="wrap">
+      <div class="grid">
+        <div>
+          <p class="label">03 / Materials &amp; process</p>
+          <h2>Ordinary materials, carefully joined</h2>
+        </div>
+        <div class="prose">
+          <p>Most scenery is built from the same few things: softwood framing, thin plywood, cotton muslin and canvas, glue, screws and paint. What changes a stack of lumber into a place is drawing, proportion and finish, and the light that falls on it.</p>
+          <div class="materials">
+            <div><h3>Timber and plywood</h3><p>Light frames that can be carried by two people and joined in many ways.</p></div>
+            <div><h3>Muslin and canvas</h3><p>Stretched over frames or hung as drops; takes paint and light evenly.</p></div>
+            <div><h3>Paint and texture</h3><p>Scenic painting turns flat surfaces into plaster, stone, timber or sky.</p></div>
+            <div><h3>Light</h3><p>Planned together with the set, since the same surface reads differently under each lamp.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid" style="margin-top:clamp(2.5rem,5vw,3.5rem)">
+        <figure class="plate">
+          <svg viewBox="0 0 420 560" role="img" aria-labelledby="p2t p2d">
+            <title id="p2t">Plate 02: back of a traditional theatrical flat</title>
+            <desc id="p2d">Line drawing of the back of a rectangular scenery flat: two vertical stiles, top and bottom rails, a horizontal toggle bar in the middle, triangular corner blocks and small keystones at each joint, with labelled leader lines.</desc>
+            <g fill="none" stroke="#262624" stroke-linejoin="round">
+              <path d="M110 40H310V520H110Z" stroke-width="1.6"/>
+              <path d="M126 56H294V504H126Z" stroke-width="1"/>
+              <path d="M126 272H294M126 288H294" stroke-width="1"/>
+              <g stroke="#8a5f37" stroke-width="1"><path d="M126 56H162L126 92ZM294 56H258L294 92ZM126 504H162L126 468ZM294 504H258L294 468Z"/>
+              <path d="M126 266H138V294H126M294 266H282V294H294"/></g>
+              <g stroke="#2f5675" stroke-width=".9"><path d="M110 536H310M110 529V543M310 529V543M330 40H346M330 520H346M338 40V520"/></g>
+              <g stroke="#262624" stroke-width=".7"><path d="M126 120L56 120M126 280L56 300M210 56L210 24H262M142 72L64 70M288 278L374 236M138 280L190 330"/></g>
+            </g>
+            <g fill="#262624" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="10.5" letter-spacing=".5">
+              <text x="10" y="116">STILE</text>
+              <text x="10" y="300">TOGGLE</text>
+              <text x="266" y="28">RAIL</text>
+              <text x="10" y="66">CORNER</text><text x="10" y="80">BLOCK</text>
+              <text x="320" y="232">KEYSTONE</text>
+              <text x="184" y="346">MUSLIN FACE</text><text x="184" y="360">ON THE FRONT</text>
+              <text x="190" y="552" fill="#2f5675">WIDTH</text>
+              <text x="352" y="284" fill="#2f5675">HEIGHT</text>
+            </g>
+          </svg>
+          <figcaption><span>Plate 02 / A flat, seen from behind</span><span>Drawn in code with AI assistance</span></figcaption>
+        </figure>
+        <div class="prose">
+          <h3>The flat</h3>
+          <p>A flat is the traditional working unit of scenery: a light timber frame of stiles and rails, braced by a toggle and joined with corner blocks and keystones, faced on the front with muslin or plywood. Many flats hinged and lashed together make a wall; painted, they become any wall at all.</p>
+          <p>It is a good emblem for this work: simple, repairable, standardised enough to reuse, and invisible from the audience.</p>
+        </div>
+      </div>
+
+      <ol class="seq" role="list" aria-label="Sequence of work">
+        <li><b>Brief</b><small>The event, the room, the date and the budget.</small></li>
+        <li><b>Drawing</b><small>Plans, elevations and a scale model.</small></li>
+        <li><b>Shop drawings</b><small>Every piece measured and listed.</small></li>
+        <li><b>Build</b><small>Framing, covering and painting in the shop.</small></li>
+        <li><b>Load-in</b><small>Transport, assembly and lighting on site.</small></li>
+        <li><b>The event</b><small>Checks and repairs between uses.</small></li>
+        <li><b>Strike</b><small>Take down, store, reuse or recycle.</small></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="backstage" id="disciplines">
+    <div class="wrap grid">
+      <div>
+        <p class="label">04 / Disciplines</p>
+        <h2>The trades behind a set</h2>
+        <p class="note">Overhead rigging, structural engineering, electrical work and fire-safety treatment of materials need qualified people, and the requirements depend on the work and the place. None of this is claimed here.</p>
+      </div>
+      <ul class="entries" role="list">
+        <li><span>4.1</span><div><h3>Scenic carpentry</h3><p>Framing, platforms, stairs, doors and the joinery that lets pieces assemble quickly and safely.</p></div></li>
+        <li><span>4.2</span><div><h3>Scenic painting</h3><p>Base coats, texture, graining, marbling and painted drops.</p></div></li>
+        <li><span>4.3</span><div><h3>Props and furnishing</h3><p>Objects that are handled, sat on or looked at closely.</p></div></li>
+        <li><span>4.4</span><div><h3>Exhibition and spatial design</h3><p>Routes, sightlines, heights and the order in which a visitor meets things.</p></div></li>
+        <li><span>4.5</span><div><h3>Lighting coordination</h3><p>Working with the lighting designer so that set and light are planned together.</p></div></li>
+        <li><span>4.6</span><div><h3>Load-in and strike</h3><p>Transport, crew planning, assembly on site and an orderly take-down.</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap grid">
+      <div>
+        <p class="label">05 / About</p>
+        <h2>Precedents and status</h2>
+      </div>
+      <div>
+        <ul class="precedents" role="list">
+          <li><p class="label">5th century BC · Greece</p><p>The <a href="https://en.wikipedia.org/wiki/Skene_(theatre)">skene</a> is thought to have begun as a tent or light wooden hut behind the playing area before it became a permanent building.</p></li>
+          <li><p class="label">1545 · Sebastiano Serlio</p><p>The second book of Serlio’s <i>Architettura</i> describes how to build a small temporary theatre, with a plan, a section and three model scenes: tragic, comic and satyric.</p></li>
+          <li><p class="label">1585 · Vicenza</p><p>Vincenzo Scamozzi’s timber-and-plaster street scenery in the <a href="https://en.wikipedia.org/wiki/Teatro_Olimpico">Teatro Olimpico</a>, built for its first performance, is generally described as the oldest surviving stage set.</p></li>
+          <li><p class="label">From the 17th century · Ukraine</p><p>The <a href="https://en.wikipedia.org/wiki/Vertep">vertep</a> carried a whole theatre inside a portable two-storey box.</p></li>
+          <li><p class="label">1929 · Barcelona</p><p>Mies van der Rohe and Lilly Reich’s German Pavilion stood for the International Exposition, was dismantled in 1930 and rebuilt on its site in 1986.</p></li>
+        </ul>
+        <div class="prose" style="margin-top:2rem">
+          <p>This page is a design study made by Chamomile Studio, one of a series of website concepts for small independent work. “Set &amp; Event Construction” is a descriptive working title, not a business name. The two drawings were made in code for this page with AI assistance; no photographs are used.</p>
+          <p><a href="mailto:hello@chamomile.studio?subject=Set%20%26%20Event%20Construction%20concept">hello@chamomile.studio</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="wrap">
+  <footer>
+    <span>Set &amp; Event Construction / Working title / Design concept</span>
+    <a href="../../projects.html">← Chamomile projects</a>
+  </footer>
+</div>
+</body>
+</html>
