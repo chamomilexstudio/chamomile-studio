@@ -758,6 +758,12 @@
   --photo-focus: 70% 41%;
 }
 
+.section-heading--orthodox {
+  --section-photo: url('assets/images/editorial/orthodox-cross-dried-flowers.webp');
+  --photo-focus: 50% 45%;
+  --photo-opacity: .7;
+}
+
 .section-heading--physical-culture {
   --section-photo: url('assets/images/editorial/pexels-ron-lach-10608198.webp');
   --photo-focus: 62% 30%; /* girl jumping on the bed: movement, not rest */
