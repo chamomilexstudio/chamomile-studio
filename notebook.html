@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<!-- Notebook: a private notebook that lives only in the visitor's browser (localStorage).
+     Nothing written here is sent anywhere, and no entry is ever part of this repository. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A private, ruled notebook kept only in your own browser: reflections, study, prayer, questions and nourishment.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://chamomile.studio/notebook.html">
+  <meta property="og:title" content="chamomile.studio | Notebook">
+  <meta property="og:description" content="A private, ruled notebook kept only in your own browser.">
+  <meta property="og:image" content="https://chamomile.studio/assets/images/editorial/pexels-cottonbro-7047430.webp">
+  <meta property="og:image:alt" content="A moka pot, a yellow cup, folded newspaper and reading glasses on a table by the water">
+  <meta name="author" content="Serafeim">
+  <link rel="icon" href="gammadion.svg" type="image/svg+xml">
+  <title>chamomile.studio | Notebook</title>
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="style.css?v=quiet-1">
+  <link rel="stylesheet" href="geometry.css?v=spacing-1">
+  <link rel="stylesheet" href="photos.css?v=symmetry-2">
+  <link rel="stylesheet" href="notebook.css?v=1">
+  <script src="mark-spin.js" defer></script>
+  <script src="notebook.js?v=1" defer></script>
+</head>
+<body class="section-projects">
+  <a class="skip" href="#content">Skip to content</a>
+
+  <div class="page layout-shell">
+
+    <header class="site-header" id="top">
+      <div class="wordmark">
+        <span><a href="index.html">chamomile</a></span>
+        <button class="mark-spin" type="button" aria-label="Spin asterisk"><img class="gammadion" src="gammadion.svg" alt="" width="16" height="16"></button>
+        <span><a href="index.html">studio</a></span>
+      </div>
+      <nav class="room-nav" aria-label="Main navigation">
+        <a href="about.html">about</a>
+        <a href="gallery.html">gallery</a>
+        <a href="quotes.html">library</a>
+        <a href="blog.html">journal</a>
+        <a href="vocation.html">vocation</a>
+        <a href="projects.html" class="section-parent">projects</a>
+        <a href="listen.html">listen</a>
+        <a href="mailto:hello@chamomile.studio">contact</a>
+      </nav>
+    </header>
+
+    <main id="content">
+      <a class="back-link" href="projects.html#personal">← back to Projects</a>
+      <h1 class="section-heading section-heading--notebook">Notebook</h1>
+      <p class="section-description">A ruled notebook for reflections, study, prayer, questions and meals. It is kept in this browser only, written for no one but you. The public <a href="blog.html">Journal</a> is separate.</p>
+
+      <details class="nb-privacy">
+        <summary>Where your entries are kept</summary>
+        <ul>
+          <li>Entries are saved in this browser's local storage on this device. They are never sent to chamomile.studio or anywhere else, and they are not published.</li>
+          <li>Local storage is <strong>not encrypted</strong>. Anyone who uses this browser profile can read it.</li>
+          <li>It is <strong>not a backup</strong>. Clearing site data, private browsing, or some browsers' storage limits (Safari may remove data for sites you have not visited in a while) can erase it. Download a backup now and then and keep it somewhere safe.</li>
+          <li>Entries do not move between devices or browsers unless you restore a backup there yourself.</li>
+        </ul>
+      </details>
+
+      <noscript><p>The notebook needs JavaScript, which stays in your browser.</p></noscript>
+
+      <div class="nb-views" role="group" aria-label="View">
+        <button type="button" data-view="all" aria-pressed="true">All entries</button>
+        <button type="button" data-view="nourishment" aria-pressed="false">Nourishment</button>
+      </div>
+
+      <div class="nb-app" id="nb-app" hidden>
+        <aside class="nb-side" aria-label="Entries">
+          <button type="button" id="nb-new">New entry</button>
+          <div class="nb-field"><label for="nb-search">Search</label><input id="nb-search" type="search" autocomplete="off"></div>
+          <div class="nb-field"><label for="nb-filter-category">Category</label><select id="nb-filter-category"><option value="">All categories</option></select></div>
+          <div class="nb-field"><label for="nb-filter-tag">Tag</label><select id="nb-filter-tag"><option value="">All tags</option></select></div>
+          <p class="nb-count" id="nb-count" aria-live="polite"></p>
+          <ul id="nb-list"></ul>
+          <div class="nb-tools">
+            <button type="button" id="nb-export-md">Export Markdown</button>
+            <button type="button" id="nb-backup">Download backup</button>
+            <label class="nb-file">Restore backup<input type="file" id="nb-restore" accept="application/json,.json"></label>
+            <button type="button" id="nb-clear">Erase all</button>
+          </div>
+        </aside>
+
+        <section class="nb-page" aria-label="Page">
+          <p id="nb-empty">Choose an entry, or begin a new one.</p>
+          <div id="nb-editor" hidden>
+            <div class="nb-meta">
+              <div class="nb-field"><label for="nb-date">Date</label><input id="nb-date" type="date"></div>
+              <div class="nb-field"><label for="nb-title">Title (optional)</label><input id="nb-title" maxlength="200" autocomplete="off"></div>
+              <div class="nb-field"><label for="nb-category">Category</label><select id="nb-category"></select></div>
+            </div>
+            <div class="nb-field"><label for="nb-tags">Tags (optional, separated by commas)</label><input id="nb-tags" list="nb-tag-suggestions" autocomplete="off"></div>
+            <datalist id="nb-tag-suggestions"></datalist>
+            <label for="nb-body" class="visually-hidden">Entry</label>
+            <textarea id="nb-body" spellcheck="true"></textarea>
+            <div id="nb-nourish" hidden>
+              <p class="nb-intro">A record of what was eaten and made, not a measure of it. Everything here is optional.</p>
+            </div>
+            <div class="nb-actions">
+              <p id="nb-status" role="status"></p>
+              <span>
+                <button type="button" id="nb-focus" aria-pressed="false">Quiet writing</button>
+                <button type="button" id="nb-delete">Delete entry</button>
+              </span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <details class="nb-privacy nb-subjects">
+        <summary>Subjects, if you want them</summary>
+        <p>Tags suggested while writing. They are not prompts. Use them, ignore them, or add your own.</p>
+        <p>Orthodoxy · Pentecostalism · church history · Polissia · mathematics and learning · medicine and emergency response · craft, agriculture and stewardship · physical culture and recovery · philosophy and vocation · meal prep · Fire Academy · Ukrainian cooking · fermentation</p>
+      </details>
+    </main>
+
+    <footer>
+      <nav aria-label="Footer">
+        <a href="about.html">about</a>
+        <a href="gallery.html">gallery</a>
+        <a href="quotes.html">library</a>
+        <a href="blog.html">journal</a>
+        <a href="vocation.html">vocation</a>
+        <a href="projects.html" class="section-parent">projects</a>
+        <a href="listen.html">listen</a>
+        <a href="mailto:hello@chamomile.studio">contact</a>
+      </nav>
+      <div class="footer-utilities">
+        <a href="index.html">home</a>
+        <a class="back-to-top" href="#top">↑ top</a>
+      </div>
+    </footer>
+
+  </div>
+
+</body>
+</html>
