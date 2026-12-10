@@ -22,6 +22,8 @@
   <style>
     .portrait-film-link { display: block; flex: 0 0 auto; cursor: pointer; }
     .portrait-film-link .portrait { display: block; }
+    /* The full photograph, not a square crop. */
+    .section-about .portrait-film-link .portrait { width: clamp(96px, 20vw, 150px); height: auto; aspect-ratio: 3 / 4; object-fit: cover; }
     .portrait-film-link:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
     #portrait-film { box-sizing: border-box; width: min(92vw, 760px); max-height: 92vh; padding: 0; border: 0; background: #101010; color: white; overflow: auto; }
     #portrait-film::backdrop { background: rgba(0, 0, 0, .88); }
@@ -56,7 +58,7 @@
     <h1 class="section-heading section-heading--about">About</h1>
 
     <div class="profile">
-      <a class="portrait-film-link" href="assets/media/about-portrait.mp4" aria-label="Play Roman’s portrait film" aria-haspopup="dialog"><img class="portrait" src="assets/images/serafeim.webp" width="360" height="361" alt="Serafeim"></a>
+      <a class="portrait-film-link" href="assets/media/about-portrait.mp4" aria-label="Play Roman’s portrait film" aria-haspopup="dialog"><img class="portrait" src="assets/images/about-portrait.webp" width="600" height="800" alt="Roman in a navy wool flat cap, headphones around his neck"></a>
       <div>
         <p>Hi, I'm <strong>Roman</strong>, aka <strong>Serafeim</strong>.</p>
       </div>
