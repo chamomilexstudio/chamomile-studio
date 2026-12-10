@@ -1,7 +1,7 @@
 #!/bin/sh
 # Publish the last commit to chamomile.studio.
 # Usage: ./deploy.sh
-# 1. Saves the live site to a private backup on this Mac.
+# 1. Saves the live site to a private backup on this Mac (the newest three are kept).
 # 2. Copies the committed files (not notes, scripts or uncommitted work).
 set -e
 SERVER="opera-vps"   # SSH key login (see ~/.ssh/config)
@@ -28,4 +28,7 @@ mkdir "$release/site"
 tar -xf "$release/site.tar" -C "$release/site"
 rsync -av --checksum --exclude='*.md' --exclude='*.sh' --exclude='scripts/' --exclude='.git*' \
   "$release/site/" "$SERVER":/var/www/chamomile.studio/
+# Keep the three newest automatic backups, pruning only after a successful release.
+# Rename a backup to milestone-<name>.tgz to keep it permanently.
+ls -1t "$backup_dir"/chamomile-*.tgz 2>/dev/null | tail -n +4 | while read -r old; do rm -f "$old"; done
 echo "Done. Check https://chamomile.studio"
