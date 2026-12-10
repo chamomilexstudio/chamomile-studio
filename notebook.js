@@ -103,13 +103,28 @@
   let entries = [], current = null, timer = null;
   const status = msg => { $('nb-status').textContent = msg; };
 
-  function load() {
-    try { const raw = JSON.parse(localStorage.getItem(KEY) || '[]'); entries = (Array.isArray(raw) ? raw : []).map(sanitize).filter(Boolean); }
-    catch { entries = []; status('Saved entries could not be read.'); }
+  /* Entries deleted in this tab, so a save does not bring them back from the stored copy. */
+  const removed = new Set();
+  let unreadable = false;
+  function stored() {
+    const raw = JSON.parse(localStorage.getItem(KEY) || '[]');
+    if (!Array.isArray(raw)) throw new Error('not a list');
+    return raw.map(sanitize).filter(Boolean);
   }
+  function load() {
+    try { entries = stored(); unreadable = false; }
+    catch { entries = []; unreadable = true; status('Saved entries could not be read, so nothing will be written over them.'); }
+  }
+  /* Save by merging with what is stored now (another tab, or the study desk, may have written since):
+     the more recently edited copy of each entry wins, and entries deleted here stay deleted. */
   function persist() {
-    try { localStorage.setItem(KEY, JSON.stringify(entries)); return true; }
-    catch { status('Could not save: browser storage is unavailable or full. Export a backup.'); return false; }
+    if (unreadable) { status('Not saved: the stored notebook could not be read and is left untouched.'); return false; }
+    try {
+      const keep = e => !removed.has(e.id);
+      entries = merge(stored().filter(keep), entries.filter(keep)).entries;
+      if (current) current = entries.find(e => e.id === current.id) || null;
+      localStorage.setItem(KEY, JSON.stringify(entries)); return true;
+    } catch { status('Could not save: browser storage is unavailable or full. Export a backup.'); return false; }
   }
 
   // Fill selects and suggestions.
@@ -151,7 +166,7 @@
     nourishWrap.hidden = e.category !== 'nourishment'; syncPhoto();
   }
 
-  function dropIfEmpty() { if (current && isEmpty(current)) { entries = entries.filter(e => e.id !== current.id); persist(); } }
+  function dropIfEmpty() { if (current && isEmpty(current)) { removed.add(current.id); entries = entries.filter(e => e.id !== current.id); persist(); } }
   function open(id) { flush(); dropIfEmpty(); current = entries.find(e => e.id === id) || null; fillEditor(); renderList(); if (current) $('nb-body').focus({ preventScroll: true }); }
   function create() {
     flush(); dropIfEmpty();
@@ -178,7 +193,7 @@
   $('nb-delete').addEventListener('click', () => {
     if (!current) return;
     if (!isEmpty(current) && !confirm('Delete this entry from this browser? This cannot be undone.')) return;
-    clearTimeout(timer); timer = null; entries = entries.filter(e => e.id !== current.id); current = null; persist(); fillEditor(); renderList(); status('Entry deleted.');
+    clearTimeout(timer); timer = null; removed.add(current.id); entries = entries.filter(e => e.id !== current.id); current = null; persist(); fillEditor(); renderList(); status('Entry deleted.');
   });
   for (const id of ['nb-search', 'nb-filter-category', 'nb-filter-tag']) $(id).addEventListener('input', renderList);
 
@@ -203,7 +218,7 @@
     try {
       const { entries: incoming, skipped } = parseBackup(await file.text());
       if (!confirm(`Restore ${incoming.length} entries from “${file.name}”? They are merged with this notebook; where both have the same entry, the more recently edited one is kept.`)) return;
-      flush(); const r = merge(entries, incoming); entries = r.entries;
+      flush(); for (const e of incoming) removed.delete(e.id); const r = merge(entries, incoming); entries = r.entries;
       if (persist()) status(`Restored: ${r.added} added, ${r.updated} updated${skipped ? `, ${skipped} unreadable skipped` : ''}.`);
       current = current && entries.find(e => e.id === current.id) || null; fillEditor(); renderList();
     } catch (err) { status(err.message); }
@@ -212,9 +227,16 @@
     if (!entries.length) return;
     if (!confirm('Erase every notebook entry from this browser? Download a backup first if you want to keep them.')) return;
     if (!confirm('This cannot be undone. Erase all entries?')) return;
-    clearTimeout(timer); timer = null; entries = []; current = null; persist(); fillEditor(); renderList(); status('All entries erased from this browser.');
+    clearTimeout(timer); timer = null; try { for (const e of stored()) removed.add(e.id); } catch {} for (const e of entries) removed.add(e.id); entries = []; current = null; persist(); fillEditor(); renderList(); status('All entries erased from this browser.');
   });
   window.addEventListener('pagehide', flush);
+  // Another tab (or the study desk) changed the notebook: show it, unless this tab is mid-sentence.
+  window.addEventListener('storage', e => {
+    if (e.key !== KEY || timer) return;
+    const before = current && current.updated;
+    load(); if (current) current = entries.find(x => x.id === current.id) || null;
+    renderList(); if (!current || current.updated !== before) fillEditor();
+  });
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flush(); });
 
   document.body.dataset.view = 'all';
