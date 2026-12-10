@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="geometry.css?v=spacing-1">
   <link rel="stylesheet" href="photos.css?v=symmetry-2">
   <script src="mark-spin.js" defer></script>
-  <script src="physical-culture.js?v=4" defer></script>
+  <script src="physical-culture.js?v=5" defer></script>
   <style>
   .training-index{display:flex;flex-wrap:wrap;gap:.25rem 1rem;margin:1rem 0 2rem}
   .training-index a{display:inline-flex;align-items:center;min-height:44px}
@@ -97,6 +97,9 @@
 <div class="training-card"><h3>Sandbag &amp; bodyweight</h3><ul><li>Bear-hug, front and shoulder carries</li><li>Squats, lunges and split squats</li><li>Deadlifts, hinges and ground-to-shoulder lifts</li><li>Step-ups, drags and controlled cleans</li><li>Push-ups and squat-to-press technique</li></ul></div>
 <div class="training-card"><h3>Endurance</h3><ul><li>Easy running or walking</li><li>Swimming — easy lengths and technique</li><li>Stairs, hills and steady step-ups</li><li>Controlled intervals, with recovery</li></ul></div>
 <div class="training-card"><h3>Mobility &amp; movement</h3><ul><li>Shoulders, hips and ankles</li><li>Balance and coordination</li><li>Gentle floor mobility and active recovery</li><li>Play and movement practice</li></ul></div>
+<div class="training-card"><h3>Cycling</h3><ul><li>Road, gravel and trail rides</li><li>Hills and steady climbs</li><li>Commuting and easy recovery rides</li><li>Indoor trainer sessions</li></ul><p>Record distance and minutes for each ride; terrain is in the ride type, and how it felt goes in the notes.</p></div>
+<div class="training-card"><h3>Judo &amp; grappling</h3><ul><li><i>Ukemi</i> — breakfalls, learned before throws</li><li><i>Nage-waza</i> — throwing techniques</li><li><i>Ne-waza</i> — groundwork: pins, escapes, holds</li><li><i>Uchikomi</i> — repeated entries without the throw</li><li><i>Randori</i> — free practice with a partner</li></ul><p>Practise throws and randori only under a qualified instructor, on mats.</p></div>
+<div class="training-card"><h3>Qigong, tai chi &amp; balance</h3><ul><li>Standing practice and slow breathing</li><li><i>Baduanjin</i>, the eight pieces of brocade</li><li>Tai chi form and push hands</li><li>Single-leg balance and walking a line</li></ul></div>
 </div>
 <p class="training-note">Select a manageable load and movement variation. Keep technique controlled; progress one variable at a time. Challenging carries, transitions and explosive lifts are skills to develop gradually, not mandatory daily targets.</p>
 <section class="stretch-practice" aria-labelledby="stretching">
@@ -114,10 +117,10 @@
 <h2 id="builder">Build a session</h2>
 <p>Choose a focus, then add what you actually complete. Use minutes or repetitions as appropriate; leave unnecessary fields blank.</p>
 <div class="training-actions" aria-label="Session templates">
-<button type="button" class="training-button" data-template="rings">Rings</button><button type="button" class="training-button" data-template="sandbag">Sandbag</button><button type="button" class="training-button" data-template="fire">Firefighter circuit</button><button type="button" class="training-button" data-template="swim">Swim</button><button type="button" class="training-button" data-template="run">Run</button><button type="button" class="training-button" data-template="mobility">Mobility</button><button type="button" class="training-button" data-template="stretching">Stretching / yoga</button>
+<button type="button" class="training-button" data-template="rings">Rings</button><button type="button" class="training-button" data-template="sandbag">Sandbag</button><button type="button" class="training-button" data-template="fire">Firefighter circuit</button><button type="button" class="training-button" data-template="swim">Swim</button><button type="button" class="training-button" data-template="run">Run</button><button type="button" class="training-button" data-template="mobility">Mobility</button><button type="button" class="training-button" data-template="stretching">Stretching / yoga</button><button type="button" class="training-button" data-template="cycling">Cycling</button><button type="button" class="training-button" data-template="judo">Judo</button><button type="button" class="training-button" data-template="qigong">Qigong / tai chi</button>
 </div><p class="training-note">Templates select a focus and a starting movement. Add only the movements you complete, using the fields below.</p>
 <form class="training-form" id="session">
-<div class="training-field"><label for="kind">Session focus</label><select id="kind"><option>Rings / strength</option><option>Sandbag / loaded work</option><option>Firefighter conditioning</option><option>Swimming</option><option>Running / aerobic</option><option>Stairs / step-ups</option><option>Threshold / intervals</option><option>Mobility / movement</option><option>Stretching / yoga</option><option>Rest / recovery</option></select></div>
+<div class="training-field"><label for="kind">Session focus</label><select id="kind"><option>Rings / strength</option><option>Sandbag / loaded work</option><option>Firefighter conditioning</option><option>Swimming</option><option>Running / aerobic</option><option>Stairs / step-ups</option><option>Threshold / intervals</option><option>Mobility / movement</option><option>Stretching / yoga</option><option>Cycling</option><option>Judo / grappling</option><option>Qigong / tai chi</option><option>Rest / recovery</option></select></div>
 <div class="training-field"><label for="date">Date</label><input id="date" type="date" required></div>
 <div class="training-field"><label for="exercise">Movement</label><select id="exercise"></select></div>
 <div class="training-fields">
@@ -130,7 +133,8 @@
 <div class="training-actions"><button class="training-button" id="add-exercise" type="button">Add movement</button><button class="training-button" id="clear-draft" type="button">Clear movements</button></div>
 <ul id="exercise-list" aria-label="Movements in this session"></ul>
 <div class="training-field"><label for="effort">Perceived effort</label><select id="effort"><option value="">Not recorded</option><option>Easy</option><option>Moderate</option><option>Hard</option></select></div>
-<div class="training-field"><label for="notes">Notes (optional)</label><textarea id="notes" rows="3" maxlength="500" placeholder="Technique, conditions, recovery…"></textarea></div>
+<div class="training-field" id="revisit-field" hidden><label for="revisit">Techniques to revisit (optional)</label><input id="revisit" maxlength="300" placeholder="e.g. o-soto-gari entry, escaping side control"></div>
+<div class="training-field"><label for="notes">Notes (optional)</label><textarea id="notes" rows="3" maxlength="500" placeholder="Technique, terrain, conditions, how it felt…"></textarea></div>
 <div class="training-actions"><button class="training-button primary" type="submit">Save session</button></div>
 </form>
 <!-- The timer inputs and controls use matching IDs in physical-culture.js. -->

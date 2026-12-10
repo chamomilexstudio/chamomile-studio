@@ -9,6 +9,9 @@
     'Endurance': ['Easy run', 'Walk / hike', 'Swim', 'Swim technique', 'Stairs / hills', 'Controlled interval'],
     'Mobility & recovery': ['Shoulder mobility', 'Hip mobility', 'Ankle mobility', 'Balance / coordination', 'Gentle floor mobility', 'Active recovery', 'Rest'],
     'Stretching & gentle yoga': ['Shoulder circles', 'Cat–cow', 'Spinal rotation / knee rolls', 'Hip circles', 'Ankle rocks', 'Doorway chest stretch', 'Cross-body shoulder stretch', 'Hip flexor stretch', 'Hamstring stretch', 'Wall calf stretch', 'Child’s pose / supported reach', 'Supine figure-four', 'Quiet breathing / rest'],
+    'Cycling': ['Road ride', 'Gravel / trail ride', 'Hill ride', 'Commute ride', 'Indoor / trainer ride'],
+    'Judo & grappling': ['Ukemi (breakfalls)', 'Nage-waza (throws)', 'Ne-waza (groundwork)', 'Uchikomi (entry repetitions)', 'Nage-komi (throwing practice)', 'Kumi-kata (gripping)', 'Randori (free practice)', 'Technique drilling'],
+    'Qigong, tai chi & balance': ['Qigong standing practice', 'Baduanjin (eight pieces of brocade)', 'Tai chi form', 'Tai chi push hands', 'Single-leg balance', 'Balance walk / beam', 'Coordination practice'],
     'Other': ['Other movement']
   };
   for (const [label, names] of Object.entries(catalogue)) {
@@ -27,7 +30,7 @@
   try {
     const raw = JSON.parse(localStorage.getItem(key) ?? localStorage.getItem(legacy) ?? '[]');
     if (!Array.isArray(raw)) throw Error('Bad log');
-    entries=raw.filter(validEntry).map(x=>({date:x.date,kind:x.kind,movements:Array.isArray(x.movements)?x.movements.filter(m=>m&&validNames.has(m.name)).map(m=>({name:m.name,sets:m.sets,reps:m.reps,load:m.load,minutes:m.minutes,distance:typeof m.distance==='string'?m.distance.slice(0,40):''})):[],effort:typeof x.effort==='string'?x.effort:'',notes:typeof x.notes==='string'?x.notes.slice(0,500):''}));
+    entries=raw.filter(validEntry).map(x=>({date:x.date,kind:x.kind,movements:Array.isArray(x.movements)?x.movements.filter(m=>m&&validNames.has(m.name)).map(m=>({name:m.name,sets:m.sets,reps:m.reps,load:m.load,minutes:m.minutes,distance:typeof m.distance==='string'?m.distance.slice(0,40):''})):[],effort:typeof x.effort==='string'?x.effort:'',notes:typeof x.notes==='string'?x.notes.slice(0,500):'',...(typeof x.revisit==='string'&&x.revisit.trim()?{revisit:x.revisit.slice(0,300)}:{})}));
   } catch { status.textContent='Local records could not be read.'; }
   const detail=m=>[m.sets?m.sets+' sets':'',m.reps?m.reps+' reps/set':'',m.load!==''&&m.load!=null?m.load+' lb':'',m.minutes?m.minutes+' min':'',m.distance||''].filter(Boolean).join(' · ');
   function renderDraft() {
@@ -47,6 +50,7 @@
       const li=document.createElement('li'), title=document.createElement('strong');title.textContent=x.date+' — '+x.kind;li.append(title);
       if(x.effort){const span=document.createElement('span');span.className='entry-detail';span.textContent='Effort: '+x.effort;li.append(span);}
       for(const m of x.movements||[]){const span=document.createElement('span');span.className='entry-detail';span.textContent=m.name+(detail(m)?' · '+detail(m):'');li.append(span);}
+      if(x.revisit){const span=document.createElement('span');span.className='entry-detail';span.textContent='To revisit: '+x.revisit;li.append(span);}
       if(x.notes){const note=document.createElement('p');note.textContent=x.notes;li.append(note);}
       list.append(li);
     }
@@ -57,9 +61,12 @@
     try { localStorage.setItem(key,JSON.stringify(next));entries=next;renderLog();status.textContent='Saved on this browser.';return true; }
     catch {status.textContent='Storage unavailable; nothing was saved.';return false;}
   }
-  const templates={rings:['Rings / strength','Pull-up'],sandbag:['Sandbag / loaded work','Bear-hug carry'],fire:['Firefighter conditioning','Step-up'],swim:['Swimming','Swim'],run:['Running / aerobic','Easy run'],mobility:['Mobility / movement','Gentle floor mobility'],stretching:['Stretching / yoga','Cat–cow']};
+  const templates={rings:['Rings / strength','Pull-up'],sandbag:['Sandbag / loaded work','Bear-hug carry'],fire:['Firefighter conditioning','Step-up'],swim:['Swimming','Swim'],run:['Running / aerobic','Easy run'],mobility:['Mobility / movement','Gentle floor mobility'],stretching:['Stretching / yoga','Cat–cow'],cycling:['Cycling','Road ride'],judo:['Judo / grappling','Ukemi (breakfalls)'],qigong:['Qigong / tai chi','Qigong standing practice']};
+  // Techniques to revisit belongs to judo and grappling sessions; hide it otherwise.
+  const syncRevisit=()=>{const judo=$('kind').value==='Judo / grappling';$('revisit-field').hidden=!judo;};
+  $('kind').addEventListener('change',syncRevisit);
   for(const button of document.querySelectorAll('[data-template]'))button.addEventListener('click',()=>{
-    const [kind,name]=templates[button.dataset.template];$('kind').value=kind;$('exercise').value=name;$('exercise').focus();status.textContent='Focus selected. Add the movements you complete.';
+    const [kind,name]=templates[button.dataset.template];$('kind').value=kind;$('exercise').value=name;syncRevisit();$('exercise').focus();status.textContent='Focus selected. Add the movements you complete.';
   });
   const inputs=['sets','reps','load','minutes','distance'];
   $('add-exercise').addEventListener('click',()=>{
@@ -72,15 +79,16 @@
   form.addEventListener('submit',e=>{
     e.preventDefault();
     if(inputs.some(id=>$(id).value.trim())){status.textContent='Add the movement before saving, or clear its fields.';$('add-exercise').focus();return;}
-    if(save([...entries,{date:$('date').value,kind:$('kind').value,movements:draft.slice(),effort:$('effort').value,notes:$('notes').value.trim()}])){
-      draft=[];renderDraft();$('notes').value='';$('effort').value='';$('date').value=dateToday();
+    const revisit=$('kind').value==='Judo / grappling'?$('revisit').value.trim():'';
+    if(save([...entries,{date:$('date').value,kind:$('kind').value,movements:draft.slice(),effort:$('effort').value,notes:$('notes').value.trim(),...(revisit?{revisit}:{})}])){
+      draft=[];renderDraft();$('notes').value='';$('revisit').value='';$('effort').value='';$('date').value=dateToday();
     }
   });
   $('clear').addEventListener('click',()=>{if(confirm('Clear all local training records? Export a copy first if you want to keep them.'))save([]);});
   $('export-log').addEventListener('click',()=>{
     const url=URL.createObjectURL(new Blob([JSON.stringify(entries,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='physical-culture-'+dateToday()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
   });
-  renderDraft();renderLog();
+  syncRevisit();renderDraft();renderLog();
   // Timer uses absolute deadlines rather than counting callbacks.
   let running=false,paused=false,handle=null,phase='ready',round=1,total=1,work=30,rest=60,remaining=30000,deadline=0;
   const timerFields=['work-seconds','rest-seconds','rounds'];
