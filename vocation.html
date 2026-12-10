@@ -17,9 +17,11 @@
   <link rel="stylesheet" href="fonts.css">
   <link rel="stylesheet" href="style.css?v=quiet-1">
   <link rel="stylesheet" href="geometry.css?v=spacing-1">
-  <link rel="stylesheet" href="photos.css?v=symmetry-1">
+  <link rel="stylesheet" href="photos.css?v=symmetry-2">
   <style>
-    .section-vocation .field-pair .field-vehicle { grid-column: 1 / -1; width: calc((100% - var(--space-large)) / 2); }
+    .section-vocation .field-pair .field-vehicle { grid-column: 1 / -1; justify-self: center; width: calc((100% - var(--space-large)) / 2); }
+    /* Both rain films in the same 9:16 frame so they line up side by side. */
+    .section-vocation .field-pair .field-rain video { width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; }
     .section-vocation .field-pair .field-rain { margin-top: 0; }
     @media (max-width: 520px) {
       .section-vocation .field-pair .field-vehicle { width: 82%; }

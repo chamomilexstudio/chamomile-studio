@@ -759,8 +759,8 @@
 }
 
 .section-heading--physical-culture {
-  --section-photo: url('assets/images/editorial/pexels-cottonbro-7117521.webp');
-  --photo-focus: center 61%;
+  --section-photo: url('assets/images/editorial/pexels-ron-lach-10608198.webp');
+  --photo-focus: 62% 30%; /* girl jumping on the bed: movement, not rest */
 }
 
 @media (max-width: 32rem) {
