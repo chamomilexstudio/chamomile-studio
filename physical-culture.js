@@ -8,6 +8,7 @@
     'Sandbag & bodyweight': ['Bear-hug carry', 'Front carry', 'Shoulder carry', 'Sandbag squat', 'Split squat', 'Lunge', 'Deadlift / hinge', 'Ground-to-shoulder lift', 'Step-up', 'Sandbag drag', 'Controlled clean', 'Squat-to-press technique', 'Push-up'],
     'Endurance': ['Easy run', 'Walk / hike', 'Swim', 'Swim technique', 'Stairs / hills', 'Controlled interval'],
     'Mobility & recovery': ['Shoulder mobility', 'Hip mobility', 'Ankle mobility', 'Balance / coordination', 'Gentle floor mobility', 'Active recovery', 'Rest'],
+    'Stretching & gentle yoga': ['Shoulder circles', 'Cat–cow', 'Spinal rotation / knee rolls', 'Hip circles', 'Ankle rocks', 'Doorway chest stretch', 'Cross-body shoulder stretch', 'Hip flexor stretch', 'Hamstring stretch', 'Wall calf stretch', 'Child’s pose / supported reach', 'Supine figure-four', 'Quiet breathing / rest'],
     'Other': ['Other movement']
   };
   for (const [label, names] of Object.entries(catalogue)) {
@@ -56,7 +57,7 @@
     try { localStorage.setItem(key,JSON.stringify(next));entries=next;renderLog();status.textContent='Saved on this browser.';return true; }
     catch {status.textContent='Storage unavailable; nothing was saved.';return false;}
   }
-  const templates={rings:['Rings / strength','Pull-up'],sandbag:['Sandbag / loaded work','Bear-hug carry'],fire:['Firefighter conditioning','Step-up'],swim:['Swimming','Swim'],run:['Running / aerobic','Easy run'],mobility:['Mobility / movement','Gentle floor mobility']};
+  const templates={rings:['Rings / strength','Pull-up'],sandbag:['Sandbag / loaded work','Bear-hug carry'],fire:['Firefighter conditioning','Step-up'],swim:['Swimming','Swim'],run:['Running / aerobic','Easy run'],mobility:['Mobility / movement','Gentle floor mobility'],stretching:['Stretching / yoga','Cat–cow']};
   for(const button of document.querySelectorAll('[data-template]'))button.addEventListener('click',()=>{
     const [kind,name]=templates[button.dataset.template];$('kind').value=kind;$('exercise').value=name;$('exercise').focus();status.textContent='Focus selected. Add the movements you complete.';
   });

@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="geometry.css?v=spacing-1">
   <link rel="stylesheet" href="photos.css?v=symmetry-2">
   <script src="mark-spin.js" defer></script>
-  <script src="physical-culture.js?v=3" defer></script>
+  <script src="physical-culture.js?v=4" defer></script>
   <style>
   .training-index{display:flex;flex-wrap:wrap;gap:.25rem 1rem;margin:1rem 0 2rem}
   .training-index a{display:inline-flex;align-items:center;min-height:44px}
@@ -44,6 +44,11 @@
   .exercise-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.6rem}
   .entry-detail{display:block;font-size:.9rem;color:inherit}
   .training-subtitle{font-variant:small-caps;letter-spacing:.05em}
+  .stretch-practice{border-block:1px solid var(--border,#b9b7aa);padding:1.5rem 0;margin:1.5rem 0}
+  .stretch-practice .stretch-label{font:400 .75rem/1.5 var(--font-mono,monospace);letter-spacing:.08em;color:var(--ink-faint)}
+  .stretch-practice h3{margin-top:1rem}
+  .stretch-practice ol{padding-left:1.4rem}
+  .stretch-practice li{margin:.6rem 0}
   @media(max-width:560px){.training-grid{grid-template-columns:1fr}.training-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.training-field.full{grid-column:1/-1}}
   </style>
 </head>
@@ -75,7 +80,7 @@
       <a class="back-link" href="projects.html#personal">← back to Projects</a>
       <article><h1 class="section-heading section-heading--physical-culture">Physical Culture</h1>
 <p class="section-description">Strength · endurance · mobility · recovery. A personal training notebook for movement and occupational readiness.</p>
-<nav class="training-index" aria-label="Training sections"><a href="#principles">Foundations</a><a href="#library">Movement library</a><a href="#builder">Session builder</a><a href="#timer">Timer</a><a href="#history">Log</a></nav>
+<nav class="training-index" aria-label="Training sections"><a href="#principles">Foundations</a><a href="#library">Movement library</a><a href="#stretching">Stretching &amp; quiet movement</a><a href="#builder">Session builder</a><a href="#timer">Timer</a><a href="#history">Log</a></nav>
 <h2 id="principles">Foundations</h2>
 <p>Simple equipment, varied movement, and useful strength: gymnastics rings, sandbags, running, stairs and swimming. The aim is to develop capacity for physical work, not merely accumulate repetitions.</p>
 <div class="training-grid">
@@ -94,14 +99,25 @@
 <div class="training-card"><h3>Mobility &amp; movement</h3><ul><li>Shoulders, hips and ankles</li><li>Balance and coordination</li><li>Gentle floor mobility and active recovery</li><li>Play and movement practice</li></ul></div>
 </div>
 <p class="training-note">Select a manageable load and movement variation. Keep technique controlled; progress one variable at a time. Challenging carries, transitions and explosive lifts are skills to develop gradually, not mandatory daily targets.</p>
+<section class="stretch-practice" aria-labelledby="stretching">
+<h2 id="stretching">Stretching &amp; quiet movement</h2>
+<p>Not every session needs to be demanding. Make room for flexibility, unhurried movement and a few moments of rest. A mat, a wall and a little floor space are enough.</p>
+<div class="training-grid">
+<div class="training-card"><p class="stretch-label">01 · Before training</p><h3>Prepare to move</h3><ul><li>Shoulder circles and gentle arm swings</li><li>Cat–cow and comfortable spinal rotations</li><li>Hip circles and ankle rocks</li></ul><p>Move slowly through a comfortable range after a brief easy warm-up.</p></div>
+<div class="training-card"><p class="stretch-label">02 · After training</p><h3>Loosen and lengthen</h3><ul><li>Doorway chest stretch and cross-body shoulder stretch</li><li>Supported hip flexor and hamstring stretches</li><li>Wall calf stretch</li></ul><p>Hold each side gently for 10–30 seconds.</p></div>
+<div class="training-card"><p class="stretch-label">03 · A slower day</p><h3>Gentle floor practice</h3><ol><li>Cat–cow: 5–8 slow repetitions.</li><li>Child’s pose or supported seated reach: 20–30 seconds.</li><li>Supine figure-four: 20–30 seconds per side.</li><li>Supine knee rolls: 5 per side.</li><li>Rest on your back or sit comfortably, breathing normally for a minute.</li></ol></div>
+<div class="training-card"><p class="stretch-label">04 · Choose your pace</p><h3>Mobility for daily life</h3><p>Try a few minutes after running, swimming or loaded work, or use the floor sequence on an easier day. Skip any movement that feels uncomfortable. No equipment or performance targets are required.</p></div>
+</div>
+<p class="training-note">Warm up with easy activity before stretching. Avoid bouncing, forcing a position or holding your breath. Stop if pain occurs; consult a healthcare professional for injuries or individual restrictions. <a href="https://www.mayoclinic.org/healthy-lifestyle/fitness/in-depth/stretching/art-20546848">Basic stretching guidance — Mayo Clinic</a>.</p>
+</section>
 <!-- The builder field IDs and template keys are used by physical-culture.js. Edit labels freely and update the script if the identifiers change. -->
 <h2 id="builder">Build a session</h2>
 <p>Choose a focus, then add what you actually complete. Use minutes or repetitions as appropriate; leave unnecessary fields blank.</p>
 <div class="training-actions" aria-label="Session templates">
-<button type="button" class="training-button" data-template="rings">Rings</button><button type="button" class="training-button" data-template="sandbag">Sandbag</button><button type="button" class="training-button" data-template="fire">Firefighter circuit</button><button type="button" class="training-button" data-template="swim">Swim</button><button type="button" class="training-button" data-template="run">Run</button><button type="button" class="training-button" data-template="mobility">Mobility</button>
+<button type="button" class="training-button" data-template="rings">Rings</button><button type="button" class="training-button" data-template="sandbag">Sandbag</button><button type="button" class="training-button" data-template="fire">Firefighter circuit</button><button type="button" class="training-button" data-template="swim">Swim</button><button type="button" class="training-button" data-template="run">Run</button><button type="button" class="training-button" data-template="mobility">Mobility</button><button type="button" class="training-button" data-template="stretching">Stretching / yoga</button>
 </div><p class="training-note">Templates select a focus and a starting movement. Add only the movements you complete, using the fields below.</p>
 <form class="training-form" id="session">
-<div class="training-field"><label for="kind">Session focus</label><select id="kind"><option>Rings / strength</option><option>Sandbag / loaded work</option><option>Firefighter conditioning</option><option>Swimming</option><option>Running / aerobic</option><option>Stairs / step-ups</option><option>Threshold / intervals</option><option>Mobility / movement</option><option>Rest / recovery</option></select></div>
+<div class="training-field"><label for="kind">Session focus</label><select id="kind"><option>Rings / strength</option><option>Sandbag / loaded work</option><option>Firefighter conditioning</option><option>Swimming</option><option>Running / aerobic</option><option>Stairs / step-ups</option><option>Threshold / intervals</option><option>Mobility / movement</option><option>Stretching / yoga</option><option>Rest / recovery</option></select></div>
 <div class="training-field"><label for="date">Date</label><input id="date" type="date" required></div>
 <div class="training-field"><label for="exercise">Movement</label><select id="exercise"></select></div>
 <div class="training-fields">
