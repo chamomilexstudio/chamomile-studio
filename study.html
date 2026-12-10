@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<!-- Study desk: flashcards, a mistake notebook and small study tools. Everything is kept in this
+     browser's localStorage; nothing is sent anywhere. Scheduling and data logic: srs.js (tested by scripts/test-study.js). -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A private study desk: flashcards with spaced repetition, a mistake notebook, written recall and a quiet timer. Kept only in your browser.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://chamomile.studio/study.html">
+  <meta property="og:title" content="chamomile.studio | Study desk">
+  <meta property="og:description" content="Flashcards, a mistake notebook and quiet study tools, kept only in your browser.">
+  <meta property="og:image" content="https://chamomile.studio/assets/images/web/milk-strip.jpg">
+  <meta property="og:image:alt" content="A person drinking milk through a red straw">
+  <meta name="author" content="Serafeim">
+  <link rel="icon" href="gammadion.svg" type="image/svg+xml">
+  <title>chamomile.studio | Study desk</title>
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="style.css?v=quiet-1">
+  <link rel="stylesheet" href="geometry.css?v=spacing-1">
+  <link rel="stylesheet" href="photos.css?v=symmetry-3">
+  <link rel="stylesheet" href="study.css?v=1">
+  <script src="mark-spin.js" defer></script>
+  <script src="srs.js?v=1" defer></script>
+  <script src="study.js?v=1" defer></script>
+</head>
+<body class="section-projects">
+  <a class="skip" href="#content">Skip to content</a>
+
+  <div class="page layout-shell">
+
+    <header class="site-header" id="top">
+      <div class="wordmark">
+        <span><a href="index.html">chamomile</a></span>
+        <button class="mark-spin" type="button" aria-label="Spin asterisk"><img class="gammadion" src="gammadion.svg" alt="" width="16" height="16"></button>
+        <span><a href="index.html">studio</a></span>
+      </div>
+      <nav class="room-nav" aria-label="Main navigation">
+        <a href="about.html">about</a>
+        <a href="gallery.html">gallery</a>
+        <a href="quotes.html">library</a>
+        <a href="blog.html">journal</a>
+        <a href="vocation.html">vocation</a>
+        <a href="projects.html" class="section-parent">projects</a>
+        <a href="listen.html">listen</a>
+        <a href="mailto:hello@chamomile.studio">contact</a>
+      </nav>
+    </header>
+
+    <main id="content">
+      <a class="back-link" href="studies.html#how-i-study">← back to Studies</a>
+      <h1 class="section-heading section-heading--studies">Study desk</h1>
+      <p class="section-description">Flashcards, a mistake notebook and a few quiet tools for the habits on the <a href="studies.html#how-i-study">Studies</a> page. Reflections and longer notes belong in the <a href="notebook.html">Notebook</a>.</p>
+
+      <details class="sd-note">
+        <summary>Where this is kept</summary>
+        <ul>
+          <li>Cards, schedules, mistakes and drafts are saved in this browser on this device. Nothing is sent to chamomile.studio or anywhere else.</li>
+          <li>Browser storage is <strong>not encrypted</strong> and <strong>not a backup</strong>. Clearing site data or private browsing erases it, and Safari may remove data for sites you have not visited in a while. Download a backup now and then (Data, below).</li>
+          <li>Opening the desk in two tabs is safe: each change is written on top of the latest saved copy, and the other tab refreshes.</li>
+          <li>It needs a connection to open the page. It does not yet work offline.</li>
+        </ul>
+      </details>
+
+      <details class="sd-note">
+        <summary>What each tool is for</summary>
+        <ul>
+          <li><strong>Flashcards</strong> are for things that must be exact and quick to recall: terms, values, sequences, vocabulary. Memorising is not understanding: a card can hold a fact, not the reasoning behind it.</li>
+          <li><strong>Written recall</strong> and <strong>explaining</strong> test understanding: reconstruct a topic or a step from memory, in your own words, before opening your notes.</li>
+          <li><strong>Mixed practice</strong> trains judgement: problems from several topics, so you decide which method applies.</li>
+          <li><strong>The mistake notebook</strong> turns errors into practice: what went wrong in the reasoning, and a later attempt without help.</li>
+          <li>Practical skills (hose work, patient assessment, knots, ladders) are learned with hands, instructors and repetition. Cards can support them, not replace them.</li>
+        </ul>
+        <p class="sd-small">After Brown, Roediger and McDaniel, <cite>Make It Stick</cite> (2014), and Dunlosky et al., <a href="https://doi.org/10.1177/1529100612453266">“Improving Students’ Learning With Effective Learning Techniques”</a> (2013), which rate practice testing and distributed practice as high utility, and interleaved practice and self-explanation as moderate.</p>
+      </details>
+
+      <nav class="sd-tabs" aria-label="Study desk sections">
+        <a href="#review" data-tab="review">Review</a>
+        <a href="#cards" data-tab="cards">Cards</a>
+        <a href="#mistakes" data-tab="mistakes">Mistakes</a>
+        <a href="#recall" data-tab="recall">Recall &amp; explain</a>
+        <a href="#timer" data-tab="timer">Timer</a>
+        <a href="#data" data-tab="data">Data</a>
+      </nav>
+
+      <p id="sd-alert" class="sd-alert" role="alert" hidden></p>
+      <noscript><p>The study desk needs JavaScript, which runs only in your browser.</p></noscript>
+
+      <!-- ============ Review ============ -->
+      <section class="sd-panel" id="review" data-panel="review" aria-labelledby="review-h" hidden>
+        <h2 id="review-h" class="visually-hidden">Review</h2>
+        <div class="sd-review-bar">
+          <fieldset class="sd-decks" id="rv-decks"><legend>Decks</legend></fieldset>
+          <div class="sd-modes">
+            <label><input type="checkbox" id="rv-mixed"> Mix the decks (deck hidden until the answer)</label>
+            <label><input type="checkbox" id="rv-cram"> Extra practice: random cards, schedule unchanged</label>
+          </div>
+          <p class="sd-counts" id="rv-counts" aria-live="polite"></p>
+        </div>
+        <p class="sd-caution" id="rv-caution" hidden>Study notes, not protocols. Check cards against your academy curriculum, current department protocols and medical direction.</p>
+
+        <article class="sd-card" id="rv-card" aria-live="polite" hidden>
+          <p class="sd-card-deck" id="rv-deck"></p>
+          <div class="sd-face" id="rv-front"></div>
+          <div class="sd-back" id="rv-back" hidden>
+            <hr>
+            <div class="sd-face" id="rv-answer"></div>
+            <p class="sd-extra" id="rv-extra" hidden></p>
+            <p class="sd-source" id="rv-source" hidden></p>
+          </div>
+        </article>
+        <p class="sd-empty" id="rv-empty" hidden></p>
+
+        <div class="sd-actions" id="rv-actions">
+          <button type="button" id="rv-show" class="sd-primary">Show answer <kbd>Space</kbd></button>
+          <div class="sd-ratings" id="rv-ratings" role="group" aria-label="How well did you recall it?" hidden>
+            <button type="button" data-rate="1"><span>Again</span><small id="rv-i1"></small><kbd>1</kbd></button>
+            <button type="button" data-rate="2"><span>Hard</span><small id="rv-i2"></small><kbd>2</kbd></button>
+            <button type="button" data-rate="3"><span>Good</span><small id="rv-i3"></small><kbd>3</kbd></button>
+            <button type="button" data-rate="4"><span>Easy</span><small id="rv-i4"></small><kbd>4</kbd></button>
+          </div>
+          <div class="sd-minor">
+            <button type="button" id="rv-undo" disabled>Undo last review <kbd>U</kbd></button>
+            <button type="button" id="rv-edit" disabled>Edit this card <kbd>E</kbd></button>
+          </div>
+        </div>
+        <p class="sd-small">Again: forgot. Hard: recalled with real effort. Good: recalled. Easy: no effort. The scheduler is SM-2 with learning steps, after Anki’s older scheduler; it is not identical to Anki (no interval fuzz, no FSRS).</p>
+      </section>
+
+      <!-- ============ Cards ============ -->
+      <section class="sd-panel" id="cards" data-panel="cards" aria-labelledby="cards-h" hidden>
+        <h2 id="cards-h" class="visually-hidden">Cards</h2>
+
+        <div class="sd-two">
+          <form class="sd-form sd-index" id="cf" novalidate>
+            <h3 id="cf-title">New card</h3>
+            <div class="sd-row">
+              <div class="sd-field"><label for="cf-deck">Deck</label><select id="cf-deck" required></select></div>
+              <div class="sd-field"><label for="cf-type">Kind</label>
+                <select id="cf-type"><option value="basic">Basic: front → back</option><option value="reverse">Reversible: both directions</option><option value="cloze">Cloze: fill the gap</option></select></div>
+            </div>
+            <div class="sd-field"><label for="cf-front" id="cf-front-l">Front</label><textarea id="cf-front" rows="3" maxlength="10000"></textarea>
+              <p class="sd-small" id="cf-cloze-help" hidden>Mark gaps like <code>{{c1::answer}}</code> or <code>{{c1::answer::hint}}</code>. Each number becomes its own card. <button type="button" id="cf-cloze" class="sd-link">Wrap selection as a gap</button></p></div>
+            <div class="sd-field" id="cf-back-f"><label for="cf-back">Back</label><textarea id="cf-back" rows="3" maxlength="10000"></textarea></div>
+            <div class="sd-field"><label for="cf-extra">Explanation (optional)</label><textarea id="cf-extra" rows="2" maxlength="10000" placeholder="Why it is so; how to reason it out"></textarea></div>
+            <div class="sd-row">
+              <div class="sd-field"><label for="cf-source">Source (optional)</label><input id="cf-source" maxlength="300" placeholder="Book, chapter, page; course module"></div>
+              <div class="sd-field"><label for="cf-tags">Tags (optional)</label><input id="cf-tags" maxlength="400" placeholder="space or comma separated"></div>
+            </div>
+            <p class="sd-status" id="cf-status" role="status"></p>
+            <div class="sd-buttons"><button type="submit" class="sd-primary" id="cf-save">Add card</button><button type="button" id="cf-cancel">Clear</button></div>
+          </form>
+
+          <div class="sd-decks-admin">
+            <h3>Decks</h3>
+            <ul class="sd-drawer" id="dk-list"></ul>
+            <form class="sd-form" id="dk-form" novalidate>
+              <div class="sd-field"><label for="dk-name">New deck</label><input id="dk-name" maxlength="120" placeholder="e.g. Hydraulics, Cardiology, Ukrainian verbs"></div>
+              <div class="sd-field"><label for="dk-cat">Subject</label><select id="dk-cat"></select></div>
+              <button type="submit">Add deck</button>
+            </form>
+          </div>
+        </div>
+
+        <h3>Catalogue</h3>
+        <div class="sd-row sd-filters">
+          <div class="sd-field"><label for="cl-q">Search</label><input id="cl-q" type="search" autocomplete="off"></div>
+          <div class="sd-field"><label for="cl-deck">Deck</label><select id="cl-deck"><option value="">All decks</option></select></div>
+          <div class="sd-field"><label for="cl-type">Kind</label><select id="cl-type"><option value="">All kinds</option><option value="basic">Basic</option><option value="reverse">Reversible</option><option value="cloze">Cloze</option></select></div>
+          <div class="sd-field"><label for="cl-tag">Tag</label><select id="cl-tag"><option value="">All tags</option></select></div>
+        </div>
+        <p class="sd-small" id="cl-count" aria-live="polite"></p>
+        <ol class="sd-catalogue" id="cl-list"></ol>
+      </section>
+
+      <!-- ============ Mistakes ============ -->
+      <section class="sd-panel" id="mistakes" data-panel="mistakes" aria-labelledby="mistakes-h" hidden>
+        <h2 id="mistakes-h" class="visually-hidden">Mistake notebook</h2>
+        <div class="sd-two">
+          <div>
+            <button type="button" id="mk-new" class="sd-primary">New mistake</button>
+            <div class="sd-row sd-filters"><div class="sd-field"><label for="mk-filter">Show</label><select id="mk-filter"><option value="open">To revisit</option><option value="resolved">Resolved</option><option value="">All</option></select></div></div>
+            <ul class="sd-drawer" id="mk-list"></ul>
+          </div>
+          <form class="sd-form sd-ledger" id="mk" novalidate hidden>
+            <h3>Mistake</h3>
+            <div class="sd-row">
+              <div class="sd-field"><label for="mk-deck">Subject</label><select id="mk-deck"><option value="">No deck</option></select></div>
+              <div class="sd-field"><label for="mk-date">Revisit on (optional)</label><input id="mk-date" type="date"></div>
+            </div>
+            <div class="sd-field"><label for="mk-question">Original question</label><textarea id="mk-question" rows="2" maxlength="10000"></textarea></div>
+            <div class="sd-field"><label for="mk-attempt">What I answered</label><textarea id="mk-attempt" rows="2" maxlength="10000"></textarea></div>
+            <div class="sd-field"><label for="mk-correction">Correct answer</label><textarea id="mk-correction" rows="2" maxlength="10000"></textarea></div>
+            <div class="sd-field"><label for="mk-error">Where the reasoning went wrong</label><textarea id="mk-error" rows="2" maxlength="10000" placeholder="Misread the question, wrong formula, units, a gap in knowledge, rushed…"></textarea></div>
+            <div class="sd-field"><label for="mk-source">Source</label><input id="mk-source" maxlength="300"></div>
+            <div class="sd-field"><label for="mk-followup">Later attempt, without help</label><textarea id="mk-followup" rows="2" maxlength="10000"></textarea></div>
+            <label class="sd-check"><input type="checkbox" id="mk-resolved"> Resolved: I can now get it right without help</label>
+            <p class="sd-status" id="mk-status" role="status"></p>
+            <div class="sd-buttons"><button type="button" id="mk-card">Make a card from this</button><button type="button" id="mk-delete" class="sd-danger">Delete</button></div>
+          </form>
+        </div>
+      </section>
+
+      <!-- ============ Recall & explain ============ -->
+      <section class="sd-panel" id="recall" data-panel="recall" aria-labelledby="recall-h" hidden>
+        <h2 id="recall-h" class="visually-hidden">Written recall and self-explanation</h2>
+        <div class="sd-two">
+          <form class="sd-form sd-index" id="wr" novalidate>
+            <h3>Written recall</h3>
+            <p class="sd-small">Write everything you remember about a topic before opening your notes. Then check, and record what you missed.</p>
+            <div class="sd-field"><label for="wr-topic">Topic</label><input id="wr-topic" maxlength="200"></div>
+            <div class="sd-field"><label for="wr-text">From memory</label><textarea id="wr-text" rows="9" maxlength="100000"></textarea></div>
+            <div class="sd-field"><label for="wr-missed">After checking: missed or wrong</label><textarea id="wr-missed" rows="3" maxlength="10000"></textarea></div>
+            <p class="sd-status" id="wr-status" role="status"></p>
+            <div class="sd-buttons"><button type="button" class="sd-primary" id="wr-save">Save to Notebook</button><button type="button" id="wr-clear">Clear</button></div>
+          </form>
+          <form class="sd-form sd-index" id="se" novalidate>
+            <h3>Explain it</h3>
+            <p class="sd-small">Explain a step or idea plainly, then compare with a trusted explanation.</p>
+            <div class="sd-field"><label for="se-q">Question</label><input id="se-q" maxlength="300"></div>
+            <div class="sd-field"><label for="se-mine">My explanation</label><textarea id="se-mine" rows="5" maxlength="20000"></textarea></div>
+            <div class="sd-field"><label for="se-ref">Reference explanation</label><textarea id="se-ref" rows="4" maxlength="20000" placeholder="From the textbook, instructor or a reliable source; note which"></textarea></div>
+            <div class="sd-field"><label for="se-unsure">Still uncertain</label><textarea id="se-unsure" rows="2" maxlength="10000"></textarea></div>
+            <p class="sd-status" id="se-status" role="status"></p>
+            <div class="sd-buttons"><button type="button" class="sd-primary" id="se-save">Save to Notebook</button><button type="button" id="se-clear">Clear</button></div>
+          </form>
+        </div>
+        <p class="sd-small">Drafts are kept here until you save or clear them. Saved pages go to the <a href="notebook.html">Notebook</a> under Study, so they live in one place.</p>
+      </section>
+
+      <!-- ============ Timer ============ -->
+      <section class="sd-panel" id="timer" data-panel="timer" aria-labelledby="timer-h" hidden>
+        <h2 id="timer-h" class="visually-hidden">Focus timer</h2>
+        <div class="sd-timer">
+          <div class="sd-field"><label for="tm-min">Minutes</label><input id="tm-min" type="number" min="1" max="180" value="25" inputmode="numeric"></div>
+          <p class="sd-clock" id="tm-clock" aria-live="off">25:00</p>
+          <div class="sd-buttons"><button type="button" class="sd-primary" id="tm-start">Start</button><button type="button" id="tm-reset">Reset</button></div>
+          <p class="sd-status" id="tm-status" role="status"></p>
+        </div>
+        <p class="sd-small">A block of attention, then a real break. Nothing is counted or kept.</p>
+      </section>
+
+      <!-- ============ Data ============ -->
+      <section class="sd-panel" id="data" data-panel="data" aria-labelledby="data-h" hidden>
+        <h2 id="data-h" class="visually-hidden">Data</h2>
+        <div class="sd-two">
+          <div>
+            <h3>Daily limits</h3>
+            <div class="sd-row">
+              <div class="sd-field"><label for="st-new">New cards per day</label><input id="st-new" type="number" min="0" max="9999" inputmode="numeric"></div>
+              <div class="sd-field"><label for="st-rev">Reviews per day</label><input id="st-rev" type="number" min="0" max="99999" inputmode="numeric"></div>
+            </div>
+            <p class="sd-small">The day turns over at 04:00, so late-night study counts for the day you started.</p>
+
+            <h3>Backup</h3>
+            <p class="sd-small">A complete copy: decks, cards, schedules, history and mistakes.</p>
+            <div class="sd-buttons"><button type="button" class="sd-primary" id="bk-save">Download backup</button>
+              <label class="sd-file">Restore from backup<input type="file" id="bk-file" accept="application/json,.json"></label></div>
+            <div class="sd-restore" id="bk-preview" hidden>
+              <p id="bk-summary"></p>
+              <div class="sd-buttons"><button type="button" class="sd-primary" id="bk-merge">Merge into this desk</button><button type="button" id="bk-replace" class="sd-danger">Replace this desk</button><button type="button" id="bk-cancel">Cancel</button></div>
+              <p class="sd-small">Merging keeps everything here and adds what is new; where both have the same card, the more recent edit and the more recent review win. Replacing first downloads a copy of this desk.</p>
+            </div>
+            <p class="sd-status" id="bk-status" role="status"></p>
+          </div>
+          <div>
+            <h3>Anki and spreadsheets</h3>
+            <p class="sd-small">Export as tab-separated text that Anki (2.1.55 or later) imports with note types, decks and tags. Basic and reversible cards carry front and back; cloze cards carry text and back extra. Explanations and sources of basic cards are only in the full backup.</p>
+            <div class="sd-row"><div class="sd-field"><label for="ex-deck">Export</label><select id="ex-deck"><option value="">All decks</option></select></div></div>
+            <div class="sd-buttons"><button type="button" id="ex-save">Download .txt</button></div>
+            <p class="sd-small">Import Anki plain-text exports (“Notes in Plain Text”), or a CSV or TSV with columns front, back and tags.</p>
+            <div class="sd-row">
+              <div class="sd-field"><label for="im-deck">Into deck (if the file names none)</label><select id="im-deck"></select></div>
+            </div>
+            <label class="sd-file">Choose a file to import<input type="file" id="im-file" accept=".txt,.tsv,.csv,text/plain,text/csv,text/tab-separated-values"></label>
+            <div class="sd-restore" id="im-preview" hidden><p id="im-summary"></p><div class="sd-buttons"><button type="button" class="sd-primary" id="im-go">Import</button><button type="button" id="im-cancel">Cancel</button></div></div>
+            <p class="sd-status" id="im-status" role="status"></p>
+          </div>
+        </div>
+        <h3>Recent reviews</h3>
+        <ol class="sd-history" id="hs-list"></ol>
+        <p class="sd-small" id="hs-summary"></p>
+      </section>
+    </main>
+
+    <footer>
+      <nav aria-label="Footer">
+        <a href="about.html">about</a>
+        <a href="gallery.html">gallery</a>
+        <a href="quotes.html">library</a>
+        <a href="blog.html">journal</a>
+        <a href="vocation.html">vocation</a>
+        <a href="projects.html" class="section-parent">projects</a>
+        <a href="listen.html">listen</a>
+        <a href="mailto:hello@chamomile.studio">contact</a>
+      </nav>
+      <div class="footer-utilities">
+        <a href="index.html">home</a>
+        <a class="back-to-top" href="#top">↑ top</a>
+      </div>
+    </footer>
+
+  </div>
+</body>
+</html>
