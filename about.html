@@ -20,15 +20,11 @@
   <link rel="stylesheet" href="photos.css?v=symmetry-3">
   <script src="mark-spin.js" defer></script>
   <style>
-    .portrait-film-link { display: block; flex: 0 0 auto; cursor: pointer; }
-    .portrait-film-link .portrait { display: block; }
     /* The full photograph, not a square crop. */
-    .section-about .portrait-film-link .portrait { width: clamp(96px, 20vw, 150px); height: auto; aspect-ratio: 3 / 4; object-fit: cover; }
-    .portrait-film-link:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
-    #portrait-film { box-sizing: border-box; width: min(92vw, 760px); max-height: 92vh; padding: 0; border: 0; background: #101010; color: white; overflow: auto; }
-    #portrait-film::backdrop { background: rgba(0, 0, 0, .88); }
-    #portrait-film video { display: block; width: 100%; max-height: 78vh; object-fit: contain; }
-    #portrait-film-close { display: block; margin: .5rem .5rem .5rem auto; padding: .5rem .9rem; background: transparent; color: white; border: 1px solid #888; cursor: pointer; font: inherit; }
+    .section-about .profile .portrait { width: clamp(96px, 20vw, 150px); height: auto; aspect-ratio: 3 / 4; object-fit: cover; }
+    /* The laptop cut-out, kept as a small picture under Interests. */
+    .about-sticker { margin: 1.2rem auto 0; width: clamp(120px, 28vw, 180px); }
+    .about-sticker img { display: block; width: 100%; height: auto; }
   </style>
 </head>
 <body class="section-about">
@@ -58,7 +54,7 @@
     <h1 class="section-heading section-heading--about">About</h1>
 
     <div class="profile">
-      <a class="portrait-film-link" href="assets/media/about-portrait.mp4" aria-label="Play Roman’s portrait film" aria-haspopup="dialog"><img class="portrait" src="assets/images/about-portrait.webp" width="600" height="800" alt="Roman in a navy wool flat cap, headphones around his neck"></a>
+      <img class="portrait" src="assets/images/about-portrait.webp" width="600" height="800" alt="Roman in a navy wool flat cap, headphones around his neck">
       <div>
         <p>Hi, I'm <strong>Roman</strong>, aka <strong>Serafeim</strong>.</p>
       </div>
@@ -100,6 +96,8 @@
     <h2 id="interests">Interests</h2>
 
     <p><a href="gallery.html">Photography</a>, cycling, emergency medical services (EMS) and search and rescue operations, herbalism, Linux and digital minimalism, languages (Suomi, Русский, Українська, 普通话), Orthodox spirituality, philosophy, mathematics, judo, learning and craftsmanship.</p>
+
+    <figure class="about-sticker"><img src="assets/images/serafeim.webp" width="360" height="361" alt="Roman at his laptop" loading="lazy" decoding="async"></figure>
 
     <h2 id="credits">Photographic credits &amp; references</h2>
     <p>Homepage dark-scene photograph: <a href="https://www.pexels.com/photo/10608208/">peaches on the dock</a>, by <a href="https://www.pexels.com/@ron-lach/">Ron Lach</a> via Pexels. The <a href="https://www.pexels.com/photo/10607995/">previous dark-scene photograph</a> is also by Ron Lach. The wallpaper behind the homepage dance, <a href="https://www.pexels.com/photo/10608198/">jumping on the bed</a>, is also by Ron Lach. All three are used under the <a href="https://www.pexels.com/license/">Pexels License</a>.</p>
@@ -150,33 +148,5 @@
 
   </div>
 
-  <dialog id="portrait-film" aria-label="Roman’s portrait film">
-    <button id="portrait-film-close" type="button" autofocus>Close ×</button>
-    <video controls playsinline preload="none" width="960" height="720">
-      <source src="assets/media/about-portrait.mp4" type="video/mp4">
-      <a href="assets/media/about-portrait.mp4">Open video</a>
-    </video>
-  </dialog>
-  <script>
-    (() => {
-      const link = document.querySelector('.portrait-film-link');
-      const dialog = document.getElementById('portrait-film');
-      const video = dialog.querySelector('video');
-      if (typeof dialog.showModal !== 'function') return;
-      link.addEventListener('click', event => {
-        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-        event.preventDefault();
-        dialog.showModal();
-        video.play().catch(() => {});
-      });
-      document.getElementById('portrait-film-close').addEventListener('click', () => dialog.close());
-      dialog.addEventListener('click', event => {
-        if (event.target !== dialog) return;
-        const r = dialog.getBoundingClientRect();
-        if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close();
-      });
-      dialog.addEventListener('close', () => { video.pause(); video.currentTime = 0; link.focus(); });
-    })();
-  </script>
 </body>
 </html>
