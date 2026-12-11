@@ -13,13 +13,19 @@
 @media (max-aspect-ratio: 1/1) {
   .field-home.is-party:not(.sunny-side) { background-position: center, 49% center; }
 }
+/* The photograph stays, softly out of focus, so the crisp cutout reads like a collage on top of it
+   and the photograph's own figure becomes atmosphere rather than a second dancer. */
 .field-home.is-party .party-wallpaper-photo {
-  filter: brightness(.48) saturate(.8); /* dim enough that its own figure recedes behind Nathalie */
+  inset: -24px;
+  width: calc(100% + 48px);
+  height: calc(100% + 48px);
+  filter: brightness(.95) saturate(1.15) blur(5px);
   animation: lite-wallpaper-in .75s ease-out both;
 }
 @keyframes lite-wallpaper-in { from { opacity: 0; } to { opacity: 1; } }
 
-/* A restrained, translucent iridescent wash: the photograph remains visible. */
+/* Candy colours over the original photograph: violet, turquoise, fuchsia and coral,
+   kept light and airy like the CapCut edit, with enough depth for the white type and ghost. */
 .field-home.is-party .party-colour {
   display: block;
   position: fixed;
@@ -27,14 +33,35 @@
   z-index: -1;
   pointer-events: none;
   background:
-    repeating-radial-gradient(ellipse at 50% 43%, transparent 0 27px, rgba(246,225,255,.10) 28px 29px, transparent 30px 51px),
-    radial-gradient(ellipse at 18% 25%, rgba(151,111,207,.78), transparent 62%),
-    radial-gradient(ellipse at 88% 37%, rgba(67,190,184,.68), transparent 58%),
-    radial-gradient(ellipse at 60% 94%, rgba(221,133,149,.64), transparent 64%),
-    linear-gradient(155deg, rgba(33,22,62,.25), rgba(29,20,46,.57));
+    radial-gradient(ellipse at 14% 22%, rgba(112,42,223,.72), transparent 61%),
+    radial-gradient(ellipse at 92% 30%, rgba(0,211,211,.70), transparent 59%),
+    radial-gradient(ellipse at 57% 98%, rgba(246,65,153,.74), transparent 64%),
+    radial-gradient(ellipse at 12% 88%, rgba(255,139,81,.52), transparent 48%),
+    linear-gradient(155deg, rgba(255,240,250,.10), rgba(60,24,110,.22));
+  /* Hard light lets the photograph's own light and texture show through the colour. */
+  mix-blend-mode: hard-light;
   animation: lite-colour-in .85s ease-out both;
 }
-@keyframes lite-colour-in { from { opacity: 0; } to { opacity: .8; } }
+@keyframes lite-colour-in { from { opacity: 0; } to { opacity: .9; } }
+
+/* The two-armed spiral is a square vector, not a viewport-sized ellipse.
+   Its diameter follows the shorter viewport dimension; it stays round on phones. */
+.field-home.is-party .party-colour::after {
+  content: "";
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  width: min(88vmin, 40rem);
+  aspect-ratio: 1;
+  background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 320 320%22%3E%3Cg fill=%22none%22 stroke=%22white%22 stroke-width=%225%22 stroke-linecap=%22round%22%3E%3Cpath id=%22arm%22 d=%22M163.0 160.0C165.5 160.8 167.5 163.7 167.3 167.3C167.2 171.0 164.7 175.3 160.0 177.8C155.3 180.2 148.6 180.7 142.2 177.8C135.8 174.9 129.9 168.5 127.4 160.0C125.0 151.5 126.1 140.9 131.8 131.8C137.4 122.6 147.6 115.1 160.0 112.7C172.4 110.2 186.8 112.9 198.7 121.3C210.6 129.7 219.6 143.7 222.1 160.0C224.6 176.3 220.3 194.5 209.1 209.1C198.0 223.8 180.1 234.4 160.0 236.9C139.9 239.4 117.7 233.5 100.4 219.6C83.1 205.7 70.8 184.0 68.3 160.0C65.9 136.0 73.4 110.0 90.0 90.0C106.6 69.9 132.1 56.0 160.0 53.6C187.9 51.1 217.7 60.2 240.5 79.5C263.3 98.8 278.8 128.3 281.2 160.0C283.7 191.7 273.0 225.4 250.9 250.9C228.9 276.5 195.6 293.5 160.0 296.0%22/%3E%3Cuse href=%22%23arm%22 transform=%22rotate(180 160 160)%22/%3E%3C/g%3E%3C/svg%3E");
+  opacity: .42; /* drawn inside the blended colour layer, so it reads as light in the picture */
+  transform: translate(-50%, -50%);
+  animation: lite-spiral-turn 15.8s linear infinite;
+}
+@keyframes lite-spiral-turn {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
 
 /* The familiar navigation dissolves while the media is being prepared. */
 .field-home .home-nav {
@@ -53,7 +80,7 @@
   to { transform: scaleX(1.4); background: transparent; }
 }
 
-/* One dancer, no panels or sticker outline. The original strip retains its
+/* One dancer, no panels. The original strip retains its
    layout footprint, while the cutout settles on the viewport's lower edge. */
 .field-home.is-party .home-photo { filter: none; }
 .field-home.is-party .home-milk { animation: lite-photo-out .4s ease both; }
@@ -71,7 +98,15 @@
   aspect-ratio: 9 / 16;
   transform: translateX(-50%);
   transform-origin: 50% 100%;
-  filter: none;
+  /* Preserve the actual alpha edge, then draw a thin ivory sticker contour.
+     The filter belongs to the dancer, not the parent of the fixed element. */
+  -webkit-mask-image: none;
+  mask-image: none;
+  filter: drop-shadow(1.25px 0 0 #fff5e9)
+          drop-shadow(-1.25px 0 0 #fff5e9)
+          drop-shadow(0 1.25px 0 #fff5e9)
+          drop-shadow(0 -1.25px 0 #fff5e9)
+          drop-shadow(0 3px 4px rgba(25,8,52,.36));
   animation: lite-dancer-in .75s cubic-bezier(.22,.7,.25,1) both;
 }
 @keyframes lite-dancer-in {
@@ -86,8 +121,19 @@
   text-align: center;
   animation: lite-wallpaper-in .75s ease-out both;
 }
+/* On wide screens the vertical wordmark sits just left of the dancer instead of over her sleeve. */
+@media (min-aspect-ratio: 3/4) {
+  .field-home.is-party .home-wordmark {
+    position: fixed;
+    inset: 50% auto auto max(1rem, calc(50% - min(72svh, 90vw * 16 / 9) * 9 / 32 - 3.6rem));
+    translate: 0 -50%;
+    animation: lite-wallpaper-in .75s ease-out both;
+  }
+}
 @media (max-aspect-ratio: 3/4) {
   .field-home.is-party .home-dancer { height: min(77svh, 90vw * 16 / 9); }
+  /* On narrow phones she is shorter, so the spiral follows her head (a quarter down her height). */
+  .field-home.is-party .party-colour::after { top: calc(100% - min(77svh, 90vw * 16 / 9) * .75); }
   .field-home.is-party .home-wordmark {
     position: fixed;
     inset: 50% auto auto calc(env(safe-area-inset-left, 0px) + .55rem);
@@ -98,10 +144,11 @@
 }
 /* The original soundtrack, asterisk and ASCII ghost keep their existing timing. */
 @media (prefers-reduced-motion: reduce) {
-  .field-home.is-party :is(.party-wallpaper-photo, .party-colour, .home-milk, .home-dancer, .home-discovery, .home-party-message) {
+  .field-home.is-party :is(.party-wallpaper-photo, .party-colour, .home-milk, .home-dancer, .home-discovery, .home-party-message, .home-wordmark) {
     animation: none;
   }
-  .field-home.is-party .party-colour { opacity: .8; }
+  .field-home.is-party .party-colour { opacity: .9; }
+  .field-home.is-party .party-colour::after { animation: none; }
   .field-home.is-party .home-milk { opacity: 0; visibility: hidden; }
   .field-home.is-party .home-discovery { background: transparent; }
 }
