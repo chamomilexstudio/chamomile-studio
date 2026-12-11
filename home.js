@@ -82,6 +82,7 @@
     audio.muted = false;
     dancer.hidden = true;
     milk.hidden = false;
+    milk.removeAttribute('aria-hidden');
     document.body.classList.remove('is-party', 'is-party-loading');
     button.disabled = false;
     navigation.inert = false;
@@ -154,7 +155,8 @@
       if (!active || thisAttempt !== attempt) return;
       audio.currentTime = 0;
       lastFrame = -1;
-      milk.hidden = true;
+      // Keep the photograph in place during the brief CSS crossfade.
+      milk.setAttribute('aria-hidden', 'true');
       dancer.hidden = false;
       if (navigation.contains(document.activeElement) || document.activeElement === skip) {
         discovery.focus({ preventScroll: true });

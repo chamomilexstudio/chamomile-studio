@@ -1,0 +1,107 @@
+/* A small extension of the existing hidden scene, not a replacement homepage.
+   No new media, scripts, shaders, or animation loops. Loaded after geometry.css. */
+.party-colour { display: none; }
+
+/* Keep the ordinary background underneath the party photograph as it fades in. */
+.field-home.is-party:not(.sunny-side) {
+  background-color: #302c29;
+  background-image: linear-gradient(145deg, rgba(32,29,26,.66), rgba(23,27,29,.72)), url('assets/images/editorial/pexels-ron-lach-10608208-full.webp');
+  background-position: center, center 64%;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+@media (max-aspect-ratio: 1/1) {
+  .field-home.is-party:not(.sunny-side) { background-position: center, 49% center; }
+}
+.field-home.is-party .party-wallpaper-photo {
+  filter: brightness(.48) saturate(.8); /* dim enough that its own figure recedes behind Nathalie */
+  animation: lite-wallpaper-in .75s ease-out both;
+}
+@keyframes lite-wallpaper-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* A restrained, translucent iridescent wash: the photograph remains visible. */
+.field-home.is-party .party-colour {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    repeating-radial-gradient(ellipse at 50% 43%, transparent 0 27px, rgba(246,225,255,.10) 28px 29px, transparent 30px 51px),
+    radial-gradient(ellipse at 18% 25%, rgba(151,111,207,.78), transparent 62%),
+    radial-gradient(ellipse at 88% 37%, rgba(67,190,184,.68), transparent 58%),
+    radial-gradient(ellipse at 60% 94%, rgba(221,133,149,.64), transparent 64%),
+    linear-gradient(155deg, rgba(33,22,62,.25), rgba(29,20,46,.57));
+  animation: lite-colour-in .85s ease-out both;
+}
+@keyframes lite-colour-in { from { opacity: 0; } to { opacity: .8; } }
+
+/* The familiar navigation dissolves while the media is being prepared. */
+.field-home .home-nav {
+  opacity: 1;
+  transition: opacity .28s ease, visibility 0s;
+}
+.field-home:is(.is-party, .is-party-loading) .home-nav {
+  opacity: 0;
+  transition: opacity .28s ease, visibility 0s .28s;
+}
+.field-home.is-party .home-discovery {
+  animation: lite-dash .65s ease-out both;
+}
+@keyframes lite-dash {
+  from { transform: scaleX(1); background: currentColor; }
+  to { transform: scaleX(1.4); background: transparent; }
+}
+
+/* One dancer, no panels or sticker outline. The original strip retains its
+   layout footprint, while the cutout settles on the viewport's lower edge. */
+.field-home.is-party .home-photo { filter: none; }
+.field-home.is-party .home-milk { animation: lite-photo-out .4s ease both; }
+@keyframes lite-photo-out {
+  from { opacity: 1; visibility: visible; }
+  99% { visibility: visible; }
+  to { opacity: 0; visibility: hidden; }
+}
+.field-home.is-party .home-dancer {
+  position: fixed;
+  inset: auto auto 0 50%;
+  width: auto;
+  height: 72vh;
+  height: min(72svh, 90vw * 16 / 9);
+  aspect-ratio: 9 / 16;
+  transform: translateX(-50%);
+  transform-origin: 50% 100%;
+  filter: none;
+  animation: lite-dancer-in .75s cubic-bezier(.22,.7,.25,1) both;
+}
+@keyframes lite-dancer-in {
+  from { opacity: 0; transform: translate(-50%, 1.5rem) scale(.92); }
+  to { opacity: 1; transform: translateX(-50%) scale(1); }
+}
+/* Keep the familiar wordmark and greeting, but clear the dancer's silhouette. */
+.field-home.is-party .home-party-message {
+  position: fixed;
+  inset: calc(env(safe-area-inset-top, 0px) + 1.25rem) 1rem auto;
+  margin: 0 auto;
+  text-align: center;
+  animation: lite-wallpaper-in .75s ease-out both;
+}
+@media (max-aspect-ratio: 3/4) {
+  .field-home.is-party .home-dancer { height: min(77svh, 90vw * 16 / 9); }
+  .field-home.is-party .home-wordmark {
+    position: fixed;
+    inset: 50% auto auto calc(env(safe-area-inset-left, 0px) + .55rem);
+    translate: 0 -50%;
+    font-size: clamp(.9rem, 4vw, 1.2rem);
+    gap: .2em;
+  }
+}
+/* The original soundtrack, asterisk and ASCII ghost keep their existing timing. */
+@media (prefers-reduced-motion: reduce) {
+  .field-home.is-party :is(.party-wallpaper-photo, .party-colour, .home-milk, .home-dancer, .home-discovery, .home-party-message) {
+    animation: none;
+  }
+  .field-home.is-party .party-colour { opacity: .8; }
+  .field-home.is-party .home-milk { opacity: 0; visibility: hidden; }
+  .field-home.is-party .home-discovery { background: transparent; }
+}
