@@ -54,10 +54,18 @@
   let active = false;
   let nextFrame;
   let lastFrame = -1;
+  // The scene behind the dancer changes every two bars (see home-party-lite.css).
+  const phraseLength = 4 * 2 * 60 / 121.6; // seconds
+  let phrase = -1;
 
   const showFrame = () => {
     if (!active || dancer.hidden) return;
     const frame = calm.matches ? 0 : Math.floor(audio.currentTime * framesPerSecond) % frameCount;
+    const nextPhrase = calm.matches ? 3 : Math.min(3, Math.floor(audio.currentTime / phraseLength));
+    if (nextPhrase !== phrase) {
+      document.body.dataset.phrase = nextPhrase;
+      phrase = nextPhrase;
+    }
     if (frame !== lastFrame) {
       const sheet = Math.floor(frame / framesPerSheet);
       if (sheet !== shownSheet) {
@@ -84,6 +92,8 @@
     milk.hidden = false;
     milk.removeAttribute('aria-hidden');
     document.body.classList.remove('is-party', 'is-party-loading');
+    delete document.body.dataset.phrase;
+    phrase = -1;
     button.disabled = false;
     navigation.inert = false;
     welcome.hidden = false;

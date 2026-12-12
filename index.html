@@ -18,17 +18,31 @@
   <link rel="stylesheet" href="fonts.css">
   <link rel="stylesheet" href="style.css?v=quiet-1">
   <link rel="stylesheet" href="home.css?v=party-scene-26">
-  <script src="home.js?v=party-lite-1" defer></script>
+  <script src="home.js?v=pastel-1" defer></script>
   <script src="mark-spin.js" defer></script>
   <link rel="stylesheet" href="geometry.css?v=spacing-1">
-  <link rel="stylesheet" href="home-party-lite.css?v=3">
+  <link rel="stylesheet" href="home-party-lite.css?v=pastel-4">
 </head>
 <body class="home-page field-home">
   <div class="secret-background" aria-hidden="true"></div>
   <!-- Dance wallpaper by Ron Lach. Change the photograph here and its crop in home.css. -->
   <img class="party-wallpaper-photo" data-src="assets/images/editorial/pexels-ron-lach-10608198.webp?v=3" alt="">
 
-  <div class="party-colour" aria-hidden="true"></div>
+  <!-- Pastel colour and the library mandala, shown only during the dance. The rings are drawn in
+       assets/images/web/party-mandala.svg; the three layers above are the recipe's phrases (see home-party-lite.css). -->
+  <div class="party-colour" aria-hidden="true">
+    <div class="party-layer party-sunburst"></div>
+    <div class="party-layer party-tunnel"></div>
+    <div class="party-layer party-spiral"></div>
+    <svg class="party-mandala" viewBox="-200 -200 400 400" focusable="false">
+      <use class="ring-scallops" href="assets/images/web/party-mandala.svg#ring-scallops"/>
+      <use class="ring-beads" href="assets/images/web/party-mandala.svg#ring-beads"/>
+      <use class="ring-petals" href="assets/images/web/party-mandala.svg#ring-petals"/>
+      <use class="ring-centre" href="assets/images/web/party-mandala.svg#ring-centre"/>
+      <use class="twinkles" href="assets/images/web/party-mandala.svg#twinkles"/>
+      <use class="twinkles-late" href="assets/images/web/party-mandala.svg#twinkles-late"/>
+    </svg>
+  </div>
 
   <a class="skip" href="#home-navigation">Skip to navigation</a>
   <main class="home">
@@ -45,7 +59,7 @@
            Audio: Crystal Castles, “Good Time”, 63.7–80.1 s (eight bars at about 121.6 BPM, short fade at the end). -->
       <div class="home-photo" id="home-photo">
         <img class="home-milk" src="assets/images/web/milk-strip.jpg" width="2922" height="1592" alt="A person drinking milk through a red straw">
-        <div class="home-dancer" data-frames="assets/images/editorial/home-dance-frames-1.webp?v=2 assets/images/editorial/home-dance-frames-2.webp?v=2" role="img" aria-label="A person in a white sweatshirt dancing" hidden></div>
+        <div class="home-dancer" data-frames="assets/images/editorial/home-dance-frames-1.webp?v=4 assets/images/editorial/home-dance-frames-2.webp?v=4" role="img" aria-label="A person in a white sweatshirt dancing" hidden></div>
         <audio class="home-dance-audio" src="assets/media/home-dance-good-time.m4a?v=2" preload="none" hidden></audio>
       </div>
 
