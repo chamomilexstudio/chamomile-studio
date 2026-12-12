@@ -1,0 +1,177 @@
+"""Writes assets/images/web/party-street.svg: the dusk street behind the party-scene dancer.
+Static backdrop in one group; every part that moves is its own top-level group,
+so index.html can place it with <use> and home-party-lite.css can animate it."""
+import math, random, sys
+
+PLUM, NIGHT, CREAM = "#5A3D78", "#2A1838", "#FFF6FA"
+PINK, LAV, BLUE, MINT, BUTTER, PEACH = "#FFB3D1", "#CDB8FF", "#A9DDFF", "#B9F3DA", "#FFF0A6", "#FFC9B0"
+SERIF = "'EB Garamond', Georgia, serif"
+CJK = "'Shippori Mincho', 'Hiragino Mincho ProN', 'Songti SC', 'Noto Serif CJK SC', serif"
+
+def pines(x0, x1, base, seed):
+    rnd = random.Random(seed)
+    pts, x = [f"M{x0} {base}"], x0
+    while x < x1:
+        w = rnd.uniform(26, 44); h = rnd.uniform(46, 88)
+        pts.append(f"L{x + w * .5:.0f} {base - h:.0f}L{x + w:.0f} {base}")
+        x += w * rnd.uniform(.55, .8)
+    pts.append(f"L{x1} {base}V760H{x0}Z")
+    return "".join(pts)
+
+def lantern(cx, top, colour, label, size):
+    """A paper lantern hanging from the string: cap, ribbed body, base, tassel, character."""
+    cy, rx, ry = top + 58, 34, 44
+    ribs = "".join(f'<path d="M{cx + k * 12} {cy - ry + 6}Q{cx + k * 18} {cy} {cx + k * 12} {cy + ry - 6}"/>' for k in (-2, -1, 1, 2))
+    text = "".join(f'<text x="{cx}" y="{cy + (i - (len(label) - 1) / 2) * size * 1.05 + size * .36:.0f}">{ch}</text>' for i, ch in enumerate(label))
+    return (f'<line x1="{cx}" y1="{top - 12}" x2="{cx}" y2="{top + 6}"/>'
+            f'<rect x="{cx - 16}" y="{top + 6}" width="32" height="10" rx="2" fill="{PLUM}"/>'
+            f'<ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}" fill="{colour}"/>'
+            f'<g fill="none" stroke-width="1.2" opacity=".55">{ribs}</g>'
+            f'<rect x="{cx - 16}" y="{cy + ry - 2}" width="32" height="10" rx="2" fill="{PLUM}"/>'
+            f'<path d="M{cx} {cy + ry + 8}v22" stroke-width="2"/>'
+            f'<g fill="{PLUM}" stroke="none" font-family="{CJK}" font-size="{size}" text-anchor="middle">{text}</g>')
+
+LANTERNS = [(690, PINK, "宵", 30), (820, PEACH, "晚风", 22), (950, MINT, "星", 30)]
+
+def window(x, y, w, h, panes=2):
+    bars = "".join(f'<line x1="{x + w * k / panes:.0f}" y1="{y}" x2="{x + w * k / panes:.0f}" y2="{y + h}"/>' for k in range(1, panes))
+    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{BUTTER}" fill-opacity=".45"/>{bars}'
+
+# Windows that glow on the last phrase: (x, y, w, h). The first is the shop window Nathalie's first step lights.
+SHOP_WINDOW = (80, 470, 250, 200)
+WINDOWS = [SHOP_WINDOW, (140, 228, 80, 62), (320, 228, 80, 62), (1150, 470, 210, 200), (1380, 228, 80, 62)]
+
+out = []
+w = out.append
+w('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">')
+w(f'''<!-- The party scene's dusk street, after Eilene's idea (Dec 2026): a little street where the shops
+     wake up while Nathalie dances. Made by scripts/make-party-street.py; change it there and run it again, or edit here by hand.
+     "sky" and "backdrop" never move. Every other top-level group has an id that index.html places with <use>
+     and home-party-lite.css animates by phrase. Coordinates: 1600 x 900, street level at y 760.
+     Palette: the pastel library, with plum ink {PLUM} and night plum {NIGHT}. -->''')
+w(f'''<defs>
+  <linearGradient id="sky-grad" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="{LAV}"/><stop offset=".5" stop-color="{PINK}"/>
+    <stop offset=".68" stop-color="{PEACH}"/><stop offset=".8" stop-color="{BUTTER}"/>
+  </linearGradient>
+  <linearGradient id="sky-blue" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#8FB8E8"/><stop offset=".75" stop-color="{BLUE}"/>
+  </linearGradient>
+  <linearGradient id="street" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="{PLUM}"/><stop offset="1" stop-color="{NIGHT}"/>
+  </linearGradient>
+  <radialGradient id="glow"><stop offset="0" stop-color="{BUTTER}" stop-opacity=".95"/><stop offset=".45" stop-color="{BUTTER}" stop-opacity=".45"/><stop offset="1" stop-color="{BUTTER}" stop-opacity="0"/></radialGradient>
+  <radialGradient id="lamp"><stop offset="0" stop-color="#FF9A6B"/><stop offset="1" stop-color="#FF9A6B" stop-opacity="0"/></radialGradient>
+  <clipPath id="windshield"><path d="M150 690L205 640H330L372 690Z"/></clipPath>
+</defs>''')
+
+# ---------------- backdrop ----------------
+w('<rect id="sky" width="1600" height="900" fill="url(#sky-grad)"/>')
+w(f'<g id="backdrop" stroke="{PLUM}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">')
+w(f'  <!-- A low, pale sun behind the Polissia pines -->')
+w(f'  <circle cx="800" cy="575" r="70" fill="{CREAM}" fill-opacity=".75" stroke="none"/>')
+w(f'  <path d="{pines(380, 1220, 610, 7)}" fill="{PLUM}" fill-opacity=".55" stroke="none"/>')
+w(f'  <path d="{pines(420, 1180, 640, 3)}" fill="{PLUM}" stroke="none"/>')
+# street and kerb
+w(f'  <rect y="760" width="1600" height="140" fill="url(#street)" stroke="none"/>')
+w(f'  <path d="M0 760H1600" stroke="{CREAM}" stroke-width="4"/>')
+w(f'  <g stroke="{LAV}" stroke-opacity=".35" stroke-width="3">'
+  + "".join(f'<path d="M{x} {y}h{l}"/>' for x, y, l in [(120, 800, 90), (560, 820, 140), (980, 805, 110), (1320, 840, 160), (300, 860, 120), (760, 870, 90)])
+  + '</g>')
+# left shop: Ромашка
+w('  <!-- Left: the chamomile shop. Upper floor, eaves, shop window with a card, door. -->')
+w(f'  <rect x="80" y="200" width="380" height="130" fill="{CREAM}"/>')
+w(f'  <path d="M50 212H490L440 150H100Z" fill="#7B5A9E"/>')
+w(f'  <rect x="40" y="380" width="460" height="380" fill="{CREAM}"/>')
+w(f'  <path d="M10 392H530L480 318H60Z" fill="#7B5A9E"/>')
+w(f'  <path d="M10 392H530" stroke-width="5"/>')
+for (x, y, ww, hh) in WINDOWS[:3]:
+    w('  ' + window(x, y, ww, hh, 3 if ww > 200 else 2))
+w(f'  <rect x="96" y="486" width="150" height="40" rx="3" fill="{CREAM}" transform="rotate(-3 171 506)"/>')
+w(f'  <text x="171" y="513" font-family="{SERIF}" font-size="20" text-anchor="middle" fill="{PLUM}" stroke="none" transform="rotate(-3 171 506)">Трав’яний чай</text>')
+w(f'  <rect x="368" y="470" width="96" height="290" fill="#E9DDF6"/>')
+w(f'  <circle cx="448" cy="620" r="5" fill="{PLUM}" stroke="none"/>')
+w(f'  <!-- the sign bracket; the sign itself swings (#sign) -->')
+w(f'  <path d="M460 222H600M590 222V230"/>')
+# right shop: tea house
+w('  <!-- Right: the tea house. Round upper window (the mandala, placed by index.html), icon window,')
+w('       kettle window, door with a two-panel curtain: 花 flower, 茶 tea. -->')
+w(f'  <rect x="1140" y="200" width="380" height="130" fill="{CREAM}"/>')
+w(f'  <path d="M1110 212H1550L1500 150H1160Z" fill="#7B5A9E"/>')
+w(f'  <rect x="1100" y="380" width="460" height="380" fill="{CREAM}"/>')
+w(f'  <path d="M1070 392H1590L1540 318H1120Z" fill="#7B5A9E"/>')
+w(f'  <path d="M1070 392H1590" stroke-width="5"/>')
+w(f'  <circle cx="1240" cy="265" r="54" fill="{NIGHT}"/>')
+for (x, y, ww, hh) in WINDOWS[3:]:
+    w('  ' + window(x, y, ww, hh, 3 if ww > 200 else 2))
+w('  <!-- An icon with its oil lamp, glimpsed upstairs -->')
+w(f'  <rect x="1404" y="236" width="32" height="40" rx="3" fill="#E8B866"/>')
+w(f'  <path d="M1420 246a6 6 0 1 0 .1 0M1410 270q10-9 20 0" fill="none" stroke-width="2"/>')
+w(f'  <circle cx="1420" cy="283" r="14" fill="url(#lamp)" stroke="none"/>')
+w(f'  <circle cx="1420" cy="283" r="3.5" fill="#E2574C" stroke="none"/>')
+w(f'  <!-- Carpathian-style woven cloth under the tea tin, the tin, and the kettle -->')
+w(f'  <rect x="1172" y="640" width="90" height="12" fill="{PINK}"/>')
+w(f'  <path d="M1172 646h90" stroke="{MINT}" stroke-width="3" stroke-dasharray="6 6"/>')
+w(f'  <rect x="1190" y="602" width="34" height="38" rx="3" fill="{LAV}"/>')
+w(f'  <text x="1207" y="626" font-family="{CJK}" font-size="16" text-anchor="middle" fill="{PLUM}" stroke="none">茶</text>')
+w(f'  <path d="M1270 640h66q0-44-33-44t-33 44ZM1336 618l20-14M1290 596q13-12 26 0" fill="{PEACH}"/>')
+w(f'  <rect x="1392" y="470" width="128" height="290" fill="#E9DDF6"/>')
+w(f'  <path d="M1392 470h62v86h-62ZM1458 470h62v86h-62Z" fill="{LAV}"/>')
+w(f'  <g font-family="{CJK}" font-size="34" text-anchor="middle" fill="{PLUM}" stroke="none"><text x="1423" y="526">花</text><text x="1489" y="526">茶</text></g>')
+# car on the left of the street
+w('  <!-- A parked car; rain runs over its windshield in the third phrase (#rain) -->')
+w(f'  <path d="M70 760V712q0-20 22-22H150L205 640H330L372 690H430q22 2 22 22V760Z" fill="{BLUE}"/>')
+w(f'  <path d="M150 690L205 640H330L372 690Z" fill="{CREAM}" fill-opacity=".6"/>')
+w(f'  <path d="M262 640V690"/>')
+w(f'  <g fill="{NIGHT}"><circle cx="150" cy="760" r="28"/><circle cx="372" cy="760" r="28"/></g>')
+w(f'  <g fill="{CREAM}" stroke="none"><circle cx="150" cy="760" r="10"/><circle cx="372" cy="760" r="10"/></g>')
+# lantern string
+w('  <!-- The lantern string across the street -->')
+w(f'  <path d="M540 100Q820 150 1100 100" fill="none" stroke-width="2.5"/>')
+w('</g>')
+
+# ---------------- animated parts ----------------
+w('\n<!-- Phrase 1: the Ромашка sign swings once. Pivot: (515, 222), under the upper eave. -->')
+w(f'<g id="sign" stroke="{PLUM}" stroke-width="3" stroke-linejoin="round">'
+  f'<path d="M455 222V238M575 222V238" stroke-width="2"/>'
+  f'<rect x="420" y="238" width="190" height="62" rx="6" fill="{CREAM}"/>'
+  f'<rect x="428" y="246" width="174" height="46" rx="3" fill="none" stroke="{PINK}" stroke-width="2"/>'
+  f'<text x="515" y="279" font-family="{SERIF}" font-size="30" font-style="italic" text-anchor="middle" fill="{PLUM}" stroke="none">Ромашка</text>'
+  f'</g>')
+
+w('\n<!-- Lanterns. #lantern-N-light is a halo placed behind each one; it fades in on its beat. -->')
+for i, (cx, col, label, size) in enumerate(LANTERNS, 1):
+    top = 100 + int(25 * (1 - ((cx - 820) / 280) ** 2)) + 12  # hang from the string's sag
+    w(f'<g id="lantern-{i}" stroke="{PLUM}" stroke-width="2">{lantern(cx, top, col, label, size)}</g>')
+    w(f'<g id="lantern-{i}-light"><circle cx="{cx}" cy="{top + 58}" r="110" fill="url(#glow)"/></g>')
+
+w('\n<!-- Phrase 1: the first window catches the light. Last phrase: every window glows. -->')
+x, y, ww, hh = SHOP_WINDOW
+w(f'<g id="glow-first"><rect x="{x}" y="{y}" width="{ww}" height="{hh}" fill="{BUTTER}"/><circle cx="{x + ww / 2}" cy="{y + hh / 2}" r="190" fill="url(#glow)"/></g>')
+w('<g id="glow-all">' + "".join(f'<rect x="{x}" y="{y}" width="{ww}" height="{hh}" fill="{BUTTER}"/>' for x, y, ww, hh in WINDOWS)
+  + '<circle cx="1240" cy="265" r="54" fill="url(#glow)"/></g>')
+
+w('\n<!-- Phrase 2: a curl of steam from the kettle that briefly makes a face -->')
+w(f'<g id="steam" fill="none" stroke="{LAV}" stroke-width="6" stroke-linecap="round">'
+  f'<path d="M1356 600q-14-22 6-40t-4-44q-18-22 4-44"/>'
+  f'<text x="1362" y="440" font-family="system-ui, sans-serif" font-size="26" text-anchor="middle" fill="{PLUM}" stroke="{CREAM}" stroke-width="5" paint-order="stroke">(˶ᵔ ᵕ ᵔ˶)</text></g>')
+
+w('\n<!-- Phrase 3: the street goes baby blue and rain runs over the windshield -->')
+w('<rect id="sky-rain" width="1600" height="760" fill="url(#sky-blue)"/>')
+rnd = random.Random(11)
+streaks = "".join(f'<path d="M{rnd.uniform(140, 380):.0f} {rnd.uniform(560, 690):.0f}l-8 26"/>' for _ in range(26))
+w(f'<g id="rain" stroke="{CREAM}" stroke-width="2.5" stroke-linecap="round" opacity=".9">'
+  f'<g clip-path="url(#windshield)">{streaks}</g></g>')
+rnd = random.Random(5)
+w(f'<g id="drizzle" stroke="{CREAM}" stroke-width="2" stroke-linecap="round" opacity=".55">'
+  + "".join(f'<path d="M{rnd.uniform(0, 1600):.0f} {rnd.uniform(-60, 760):.0f}l-10 34"/>' for _ in range(70)) + '</g>')
+
+w('\n<!-- Last phrase: stars come out (星), and one chamomile petal skates along the kerb -->')
+rnd = random.Random(2)
+def star(x, y, r):
+    q = r * .25
+    return f'<path transform="translate({x:.0f} {y:.0f})" d="M0 {-r}Q{q} {-q} {r} 0Q{q} {q} 0 {r}Q{-q} {q} {-r} 0Q{-q} {-q} 0 {-r}Z"/>'
+w(f'<g id="stars" fill="{CREAM}">' + "".join(star(rnd.uniform(40, 1560), rnd.uniform(20, 140), rnd.uniform(4, 9)) for _ in range(16)) + '</g>')
+w(f'<g id="petal"><path d="M60 748q14-12 30 0q-16 10-30 0Z" fill="{CREAM}" stroke="{PLUM}" stroke-width="1.5"/></g>')
+w('</svg>')
+open(sys.argv[1], "w").write("\n".join(out) + "\n")

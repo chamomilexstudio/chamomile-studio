@@ -1,6 +1,6 @@
 /* A small extension of the existing hidden scene, not a replacement homepage.
-   Pastel day version (Dec 2026), drawn from ~/Movies/Video: the pastel palette, the mandala and the
-   CapCut "Sugar Spell" recipe, rebuilt in CSS and one small SVG. The only media is the dancer's two frame sheets. Loaded after geometry.css. */
+   Dusk street version (Dec 2026): a pastel street drawn in SVG, with the mandala from ~/Movies/Video as a window.
+   The only media is the dancer's two frame sheets. Loaded after geometry.css. */
 .party-colour { display: none; }
 
 /* Keep the ordinary background underneath the party photograph as it fades in. */
@@ -25,10 +25,7 @@
 }
 @keyframes lite-wallpaper-in { from { opacity: 0; } to { opacity: 1; } }
 
-/* Pastel day, from the video library: cream (#FFF6FA) washed with pink, lavender, baby blue,
-   mint, butter and peach, as in the pastel loops. Text, mandala and ghost switch to the library's
-   plum ink (#5A3D78), like the mandala's "plum ink with pastels on cream" variant.
-   The photograph shows through only faintly. */
+/* During the dance, text and ghost switch to the pastel library's plum ink (#5A3D78). */
 .field-home.is-party {
   --home-text: #5A3D78;
   --home-accent: #5A3D78;
@@ -39,112 +36,92 @@
   position: fixed;
   inset: 0;
   z-index: -1;
+  overflow: hidden;
   pointer-events: none;
-  background:
-    radial-gradient(ellipse at 12% 18%, rgba(255,179,209,.95), transparent 55%),
-    radial-gradient(ellipse at 90% 22%, rgba(169,221,255,.90), transparent 52%),
-    radial-gradient(ellipse at 82% 88%, rgba(185,243,218,.90), transparent 50%),
-    radial-gradient(ellipse at 14% 92%, rgba(255,240,166,.90), transparent 48%),
-    radial-gradient(ellipse at 50% 108%, rgba(255,201,176,.85), transparent 45%),
-    radial-gradient(ellipse at 52% 40%, rgba(205,184,255,.80), transparent 60%),
-    linear-gradient(rgba(255,246,250,.88), rgba(255,246,250,.88));
+  background: #CDB8FF;
   animation: lite-colour-in .85s ease-out both;
 }
 @keyframes lite-colour-in { from { opacity: 0; } to { opacity: 1; } }
 
-/* The mandala from the library, behind the dancer's head. Its rings live in
-   assets/images/web/party-mandala.svg; index.html places them with <use>.
-   Timing follows the song (about 121.6 BPM, one bar = 1.974 s):
-   the large petals turn by exactly two petals over the eight-bar clip, the centre
-   one petal every two bars the other way, the scallops slowly back, and the whole
-   figure breathes 1.2% every two bars, as in the CapCut loop. */
-.field-home .party-mandala { display: none; }
-.field-home.is-party .party-mandala {
-  display: block;
+/* The dusk street, after Eilene's idea: the shops wake up while Nathalie dances.
+   home.js sets data-phrase on <body> from the music's clock, one phrase every two bars
+   (about 121.6 BPM: a beat is .4935 s, a bar 1.974 s, a phrase 3.947 s):
+   0  the Ромашка sign swings and the shop window catches the light
+   1  the three lanterns light, one every two beats, and the kettle's steam makes a face
+   2  the sky turns baby blue and rain runs down the car's windshield; a cool glint on Nathalie (Hanna)
+   3  every window glows for a beat, stars come out and a chamomile petal skates along the kerb
+   Every change fades; nothing flashes. */
+.party-street {
   position: absolute;
-  top: 46%;
-  left: 50%;
-  width: min(96vmin, 44rem);
-  height: auto;
-  aspect-ratio: 1;
-  translate: -50% -50%;
-  opacity: .25;
-  transition: opacity .45s ease;
-  overflow: visible;
-  animation: lite-breathe 3.947s ease-in-out infinite alternate;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
+/* On phones the street is wider than the screen: keep the sign and the first lanterns in view. */
+@media (max-aspect-ratio: 3/4) {
+  .party-street {
+    width: auto;
+    aspect-ratio: 16 / 9;
+    left: 50%;
+    translate: -41% 0; /* x = 660 of 1600 sits in the middle of the screen */
+  }
+}
+.party-street use { transform-box: view-box; }
+.party-street :is(.street-sky-rain, .street-stars, .street-glow-first, .street-glow-all,
+                  .street-light, .street-steam, .street-rain, .street-drizzle, .street-petal) {
+  opacity: 0;
+  transition: opacity .6s ease;
+}
+
+/* Phrase 0 */
+.is-party[data-phrase] .street-glow-first { opacity: .55; }
+.is-party[data-phrase="0"] .street-sign {
+  transform-origin: 515px 222px;
+  animation: lite-swing 1.974s ease-in-out both;
+}
+@keyframes lite-swing {
+  0% { rotate: 0deg; } 20% { rotate: 7deg; } 45% { rotate: -5deg; } 70% { rotate: 2.5deg; } 100% { rotate: 0deg; }
+}
+
+/* Phrase 1: lanterns stay lit from here on */
+.is-party:is([data-phrase="1"], [data-phrase="2"], [data-phrase="3"]) .street-light { opacity: 1; }
+.is-party[data-phrase="1"] .street-light { animation: lite-on .35s ease-out both; }
+.is-party[data-phrase="1"] .street-light-2 { animation-delay: .987s; }
+.is-party[data-phrase="1"] .street-light-3 { animation-delay: 1.974s; }
+@keyframes lite-on { from { opacity: 0; } to { opacity: 1; } }
+.is-party[data-phrase="1"] .street-steam { animation: lite-steam 3.6s ease-out .4s both; }
+@keyframes lite-steam {
+  0% { opacity: 0; translate: 0 24px; }
+  25%, 75% { opacity: 1; translate: 0 0; }
+  100% { opacity: 0; translate: 0 -24px; }
+}
+
+/* Phrase 2: rain */
+.is-party[data-phrase="2"] .street-sky-rain { opacity: .85; }
+.is-party[data-phrase="2"] :is(.street-rain, .street-drizzle) { opacity: 1; }
+.is-party[data-phrase="2"] .street-drizzle { animation: lite-fall .5s linear infinite; }
+.is-party[data-phrase="2"] .street-rain { animation: lite-fall 1.2s linear infinite; }
+@keyframes lite-fall { from { translate: 0 -30px; } to { translate: -9px 0; } }
+.field-home.is-party[data-phrase="2"] .home-dancer {
+  filter: drop-shadow(0 0 7px rgba(90,61,120,.45)) drop-shadow(0 0 16px rgba(169,221,255,.95));
+}
+
+/* Phrase 3: windows, stars, petal */
+.is-party[data-phrase="3"] .street-glow-all { opacity: .6; animation: lite-window-beat .987s ease-in-out both; }
+@keyframes lite-window-beat { 0% { opacity: 0; } 50% { opacity: 1; } 100% { opacity: .6; } }
+.is-party[data-phrase="3"] .street-stars { opacity: 1; transition-duration: 1.2s; }
+.is-party[data-phrase="3"] .street-petal { opacity: 1; animation: lite-petal 3.6s ease-in-out both; }
+@keyframes lite-petal {
+  0% { translate: 0 0; rotate: 0deg; }
+  100% { translate: 640px 6px; rotate: 0deg; }
+}
+
+/* The mandala window turns slowly, its rings against each other, as in the CapCut loop. */
 .party-mandala use { transform-box: fill-box; transform-origin: center; }
 .is-party .party-mandala .ring-centre   { animation: lite-turn 47.37s linear infinite reverse; }
 .is-party .party-mandala .ring-petals   { animation: lite-turn 126.3s linear infinite; }
 .is-party .party-mandala .ring-scallops { animation: lite-turn 189.5s linear infinite reverse; }
-/* Twinkles: a gentle fade every two beats, the second set half a cycle later. */
-.is-party .party-mandala :is(.twinkles, .twinkles-late) { animation: lite-twinkle 1.974s ease-in-out infinite alternate; }
-.is-party .party-mandala .twinkles-late { animation-delay: -.987s; }
-.field-home.is-party[data-phrase="3"] .party-mandala { opacity: .9; }
 @keyframes lite-turn { to { transform: rotate(360deg); } }
-@keyframes lite-breathe { from { scale: 1; } to { scale: 1.012; } }
-@keyframes lite-twinkle { from { opacity: .25; } to { opacity: 1; } }
-
-/* Four phrases, after the "Sugar Spell" recipe in the CapCut guide (~/Movies/Video/Production/Prompts).
-   The eight-bar clip is four two-bar phrases. home.js sets data-phrase on <body> from the music's clock:
-   0 sunburst, 1 checker tunnel, 2 hypnotic spiral, 3 mandala with lingering twinkles.
-   CapCut cuts between them; here they crossfade, so the scene never flashes.
-   Each is drawn in CSS after the matching loop in fx.c, in the library's pastel palette. */
-.party-layer {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  opacity: 0;
-  transition: opacity .45s ease;
-}
-.is-party[data-phrase="0"] .party-sunburst,
-.is-party[data-phrase="1"] .party-tunnel,
-.is-party[data-phrase="2"] .party-spiral { opacity: 1; }
-.party-layer::before {
-  content: "";
-  position: absolute;
-  top: 46%;
-  left: 50%;
-  width: 150vmax;
-  aspect-ratio: 1;
-  translate: -50% -50%;
-}
-@media (max-aspect-ratio: 3/4) {
-  .party-layer::before { top: calc(100% - min(77svh, 90vw * 16 / 9) * .75); }
-}
-/* Sunburst: 36 rays (fx.c effect 0), turning one ray per bar. */
-.party-sunburst::before {
-  /* The six pastels in turn, six times round: 36 rays of 10 degrees. */
-  background: repeating-conic-gradient(
-    rgba(255,179,209,.75) 0 10deg, rgba(205,184,255,.75) 10deg 20deg, rgba(169,221,255,.75) 20deg 30deg,
-    rgba(185,243,218,.75) 30deg 40deg, rgba(255,240,166,.75) 40deg 50deg, rgba(255,201,176,.75) 50deg 60deg);
-  -webkit-mask-image: radial-gradient(closest-side, transparent 3%, #000 14%, transparent 80%);
-  mask-image: radial-gradient(closest-side, transparent 3%, #000 14%, transparent 80%);
-  animation: lite-turn 71.05s linear infinite;
-}
-/* Checker tunnel: 24 sectors crossed with rings (fx.c effect 1). The two masks cancel where they
-   overlap, which makes the checks; the rings travel outward one ring per bar. */
-@property --tunnel { syntax: "<length>"; inherits: false; initial-value: 0px; }
-.party-tunnel::before {
-  background: radial-gradient(closest-side, rgba(255,179,209,.3) 3%, rgba(255,179,209,.8) 16%, rgba(205,184,255,.75) 30%, rgba(169,221,255,.65) 44%, rgba(185,243,218,.5) 56%, transparent 70%);
-  -webkit-mask-image:
-    repeating-conic-gradient(#000 0 7.5deg, transparent 7.5deg 15deg),
-    repeating-radial-gradient(circle, #000 var(--tunnel) calc(var(--tunnel) + 2.5rem), transparent calc(var(--tunnel) + 2.5rem) calc(var(--tunnel) + 5rem));
-  -webkit-mask-composite: xor;
-  mask-image:
-    repeating-conic-gradient(#000 0 7.5deg, transparent 7.5deg 15deg),
-    repeating-radial-gradient(circle, #000 var(--tunnel) calc(var(--tunnel) + 2.5rem), transparent calc(var(--tunnel) + 2.5rem) calc(var(--tunnel) + 5rem));
-  mask-composite: exclude;
-  animation: lite-tunnel 1.974s linear infinite;
-}
-@keyframes lite-tunnel { to { --tunnel: 5rem; } }
-/* Hypnotic spiral: two arms (fx.c effect 2), one turn every two bars. */
-.party-spiral::before {
-  width: min(120vmin, 58rem);
-  background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 320 320%22%3E%3Cg fill=%22none%22 stroke-width=%228%22 stroke-linecap=%22round%22%3E%3Cpath id=%22arm%22 stroke=%22%23F28DB8%22 d=%22M163.0 160.0C165.5 160.8 167.5 163.7 167.3 167.3C167.2 171.0 164.7 175.3 160.0 177.8C155.3 180.2 148.6 180.7 142.2 177.8C135.8 174.9 129.9 168.5 127.4 160.0C125.0 151.5 126.1 140.9 131.8 131.8C137.4 122.6 147.6 115.1 160.0 112.7C172.4 110.2 186.8 112.9 198.7 121.3C210.6 129.7 219.6 143.7 222.1 160.0C224.6 176.3 220.3 194.5 209.1 209.1C198.0 223.8 180.1 234.4 160.0 236.9C139.9 239.4 117.7 233.5 100.4 219.6C83.1 205.7 70.8 184.0 68.3 160.0C65.9 136.0 73.4 110.0 90.0 90.0C106.6 69.9 132.1 56.0 160.0 53.6C187.9 51.1 217.7 60.2 240.5 79.5C263.3 98.8 278.8 128.3 281.2 160.0C283.7 191.7 273.0 225.4 250.9 250.9C228.9 276.5 195.6 293.5 160.0 296.0%22/%3E%3Cuse href=%22%23arm%22 stroke=%22%23A98BEA%22 transform=%22rotate(180 160 160)%22/%3E%3C/g%3E%3C/svg%3E");
-  opacity: .75;
-  animation: lite-turn 3.947s linear infinite;
-}
 
 /* Film grain over everything, like film-grain-for-overlay.mp4 at Overlay 10-20%,
    but as a 180 px noise tile that jumps position eight times a second. */
@@ -233,8 +210,6 @@
 }
 @media (max-aspect-ratio: 3/4) {
   .field-home.is-party .home-dancer { height: min(77svh, 90vw * 16 / 9); }
-  /* On narrow phones she is shorter, so the spiral follows her head (a quarter down her height). */
-  .field-home.is-party .party-mandala { top: calc(100% - min(77svh, 90vw * 16 / 9) * .75); }
   .field-home.is-party .home-wordmark {
     position: fixed;
     inset: 50% auto auto calc(env(safe-area-inset-left, 0px) + .55rem);
@@ -249,10 +224,8 @@
     animation: none;
   }
   .field-home.is-party .party-colour { opacity: 1; }
-  .field-home.is-party .party-mandala,
-  .is-party .party-mandala :is(use, .twinkles, .twinkles-late),
-  .party-layer::before,
-  .field-home.is-party::after { animation: none; }
+  .party-street *, .party-street use,
+  .field-home.is-party::after { animation: none !important; }
   .field-home.is-party .home-dancer { animation: none; }
   .field-home.is-party .home-milk { opacity: 0; visibility: hidden; }
   .field-home.is-party .home-discovery { background: transparent; }
