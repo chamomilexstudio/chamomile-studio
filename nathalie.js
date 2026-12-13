@@ -1,5 +1,5 @@
 /* Typing “nathalie” opens the Notebook dance once per visit. Sound is optional.
-   Selecting the dancer swaps between the cutout and the original video. */
+   Selecting the dancer swaps between the cutout and the silent video. */
 (() => {
   const template = document.getElementById('nathalie');
   if (!template) return;
@@ -124,7 +124,6 @@
     const setSound = () => {
       const showingOriginal = scene.classList.contains('is-original');
       audio.muted = !soundEnabled || showingOriginal;
-      original.muted = !soundEnabled;
       sound.textContent = soundEnabled ? 'Mute sound' : 'Play sound';
     };
 
@@ -143,30 +142,39 @@
       });
     });
 
-    // The soundtrack keeps time behind the original, with only the selected source audible.
+    const restoreCutout = () => {
+      scene.classList.remove('is-original');
+      swap.setAttribute('aria-pressed', 'false');
+      swap.setAttribute('aria-label', 'Show the silent video');
+      original.pause();
+      sound.disabled = false;
+      setSound();
+      if (!calm.matches || soundEnabled) {
+        audio.play().then(() => {
+          if (active && !scene.classList.contains('is-original')) draw();
+        }).catch(() => {});
+      }
+    };
+
+    // Give the silent video its own playback time, starting at the beginning.
     swap.addEventListener('click', event => {
       event.stopPropagation();
-      const showing = scene.classList.toggle('is-original');
-      swap.setAttribute('aria-pressed', String(showing));
-      swap.setAttribute('aria-label', showing ? 'Show the cutout again' : 'Show the original video');
-      setSound();
-      if (!showing) { original.pause(); return; }
+      if (scene.classList.contains('is-original')) {
+        restoreCutout();
+        return;
+      }
+      scene.classList.add('is-original');
+      swap.setAttribute('aria-pressed', 'true');
+      swap.setAttribute('aria-label', 'Show the cutout again');
+      sound.disabled = true;
+      audio.pause();
+      cancelAnimationFrame(nextFrame);
       if (!original.getAttribute('src')) original.src = original.dataset.src;
-      // Start playing inside the click itself, so phones allow the sound; line it up with the music
-      // as soon as its length is known.
-      const lineUp = () => {
-        if (!calm.matches && Number.isFinite(original.duration) && original.duration > 0) {
-          original.currentTime = audio.currentTime % original.duration;
-        }
-      };
-      if (original.readyState >= 1) lineUp(); else original.addEventListener('loadedmetadata', lineUp, { once: true });
+      else original.currentTime = 0;
       original.play().catch(error => {
         if (!active || error.name === 'AbortError' || !scene.classList.contains('is-original')) return;
-        scene.classList.remove('is-original');
-        swap.setAttribute('aria-pressed', 'false');
-        swap.setAttribute('aria-label', 'Show the original video');
-        setSound();
-        status.textContent = 'The original video could not play.';
+        restoreCutout();
+        status.textContent = 'The silent video could not play.';
       });
     });
 
@@ -190,7 +198,7 @@
       swap.disabled = false;
       sound.disabled = false;
       scene.classList.add('is-playing');
-      status.textContent = 'A little dance. Play sound, select the dancer for the original video, or press Escape to return.';
+      status.textContent = 'A little dance. Play sound, select the dancer for the silent video, or press Escape to return.';
       draw();
     }).catch(end);
   };
