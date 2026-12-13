@@ -1,21 +1,11 @@
-/* A hidden dance in the Notebook, after Eilene's idea (Dec 2026).
-   Typing the word "nathalie" in the Search box, an entry's title or its body reveals a small invitation
-   as the final "e" lands. Only if the writer chooses Play does the 16-second scene begin, once per visit:
-   a minimalist hypnotic background, with my friend dancing to the music. Nothing is saved or sent;
-   the word stays only where it was typed. "Not now", "Back to writing", a click anywhere or Esc returns
-   the writer to the same field and cursor. During the scene, clicking the dancer swaps in her original
-   video with its own sound (assets/media/nathalie-original.mp4, loaded only then); clicking again swaps back.
-
-   Markup: the <template id="nathalie"> at the end of notebook.html. Styles: nathalie.css.
-   Spiral: assets/images/web/hypno-spiral.svg. */
+/* Typing “nathalie” opens the Notebook dance once per visit. Sound is optional.
+   Selecting the dancer swaps between the cutout and the original video. */
 (() => {
   const template = document.getElementById('nathalie');
-  const inviteTemplate = document.getElementById('nathalie-invite');
-  if (!template || !inviteTemplate) return;
+  if (!template) return;
 
   const fields = '#nb-search, #nb-title, #nb-body';
   const word = /(^|[^\p{L}])nathalie$/iu;   // the word, right before the caret
-  const phraseLength = 4 * 2 * 60 / 121.6;  // two bars of the song (about 121.6 BPM), in seconds
   const framesPerSecond = 20;
   const frameCount = 172;                    // 16 columns x 6 rows on each of two sheets
   const columns = 16;
@@ -26,7 +16,6 @@
   let framesReady;      // decoded frame sheets, shared between preparing and playing
   let keepSheets;       // keeps the decoded images in memory
   let bloom;
-  let invitation;     // the open invitation, if any
 
   const sheetsOf = scene => scene.querySelector('.nathalie-dancer').dataset.frames.trim().split(/\s+/);
 
@@ -70,12 +59,15 @@
     const status = scene.querySelector('.nathalie-status');
     const original = scene.querySelector('.nathalie-original');
     const swap = scene.querySelector('.nathalie-swap');
+    const sound = scene.querySelector('.nathalie-sound');
+    swap.disabled = true;
+    sound.disabled = true;
     const sheets = sheetsOf(scene);
     let active = true;
     let frame = -1;
     let sheet = -1;
-    let phrase = -1;
     let nextFrame;
+    let soundEnabled = false;
 
     const draw = () => {
       if (!active) return;
@@ -89,9 +81,7 @@
           `${100 * (cell % columns) / (columns - 1)}% ${100 * Math.floor(cell / columns) / (rows - 1)}%`;
         frame = now;
       }
-      const nextPhrase = calm.matches ? 3 : Math.min(3, Math.floor(time / phraseLength));
-      if (nextPhrase !== phrase) { scene.dataset.phrase = nextPhrase; phrase = nextPhrase; }
-      nextFrame = requestAnimationFrame(draw);
+      if (!calm.matches && !audio.paused) nextFrame = requestAnimationFrame(draw);
     };
 
     let behind = [];   // the page behind the scene, made inert while it is open
@@ -119,7 +109,7 @@
     const onKey = event => {
       if (event.key === 'Tab') {
         event.preventDefault();
-        const buttons = [...scene.querySelectorAll('button:not([hidden])')];
+        const buttons = [...scene.querySelectorAll('button:not([hidden]):not(:disabled)')];
         const here = buttons.indexOf(document.activeElement);
         const next = (here + (event.shiftKey ? -1 : 1) + buttons.length) % buttons.length;
         buttons[next].focus();
@@ -131,21 +121,53 @@
       end();
     };
 
-    // Clicking the dancer swaps in her original video with its own sound; the music goes quiet but keeps
-    // running, so the scene stays in time. Clicking again swaps back and the music returns.
+    const setSound = () => {
+      const showingOriginal = scene.classList.contains('is-original');
+      audio.muted = !soundEnabled || showingOriginal;
+      original.muted = !soundEnabled;
+      sound.textContent = soundEnabled ? 'Mute sound' : 'Play sound';
+    };
+
+    sound.addEventListener('click', event => {
+      event.stopPropagation();
+      soundEnabled = !soundEnabled;
+      setSound();
+      if (!soundEnabled || !audio.paused) return;
+      audio.play().then(() => {
+        cancelAnimationFrame(nextFrame);
+        draw();
+      }).catch(() => {
+        soundEnabled = false;
+        setSound();
+        status.textContent = 'Sound could not play. You can still view the dance.';
+      });
+    });
+
+    // The soundtrack keeps time behind the original, with only the selected source audible.
     swap.addEventListener('click', event => {
       event.stopPropagation();
       const showing = scene.classList.toggle('is-original');
       swap.setAttribute('aria-pressed', String(showing));
       swap.setAttribute('aria-label', showing ? 'Show the cutout again' : 'Show the original video');
-      audio.muted = showing;
+      setSound();
       if (!showing) { original.pause(); return; }
       if (!original.getAttribute('src')) original.src = original.dataset.src;
       // Start playing inside the click itself, so phones allow the sound; line it up with the music
       // as soon as its length is known.
-      const lineUp = () => { if (!calm.matches) original.currentTime = audio.currentTime % original.duration; };
+      const lineUp = () => {
+        if (!calm.matches && Number.isFinite(original.duration) && original.duration > 0) {
+          original.currentTime = audio.currentTime % original.duration;
+        }
+      };
       if (original.readyState >= 1) lineUp(); else original.addEventListener('loadedmetadata', lineUp, { once: true });
-      original.play().catch(() => {});
+      original.play().catch(error => {
+        if (!active || error.name === 'AbortError' || !scene.classList.contains('is-original')) return;
+        scene.classList.remove('is-original');
+        swap.setAttribute('aria-pressed', 'false');
+        swap.setAttribute('aria-label', 'Show the original video');
+        setSound();
+        status.textContent = 'The original video could not play.';
+      });
     });
 
     document.addEventListener('keydown', onKey, true);
@@ -159,81 +181,30 @@
     // The close button holds focus, so Enter or Space also returns to the writing.
     scene.querySelector('.nathalie-close').focus({ preventScroll: true });
 
-    // With reduced motion the picture stays still: the dancer's first frame and the last phrase.
-    if (calm.matches) {
-      Promise.all([audio.play(), loadFrames(sheets)]).then(() => {
-        if (!active) return;
-        scene.classList.add('is-playing');
-        status.textContent = 'A still scene with music. Press Back to writing or Escape to return.';
-        draw();
-      }).catch(end);
-      return;
-    }
-
-    // The typing is the gesture that lets the music play. Start it silently while the frames
-    // decode, then rewind and begin together.
-    audio.muted = true;
-    Promise.all([audio.play(), loadFrames(sheets)]).then(() => {
+    // Start silently. Reduced-motion users see the still scene until they select a control.
+    setSound();
+    const startSoundtrack = calm.matches ? Promise.resolve() : audio.play().catch(() => {});
+    Promise.all([startSoundtrack, loadFrames(sheets)]).then(() => {
       if (!active) return;
       audio.currentTime = 0;
-      audio.muted = false;
+      swap.disabled = false;
+      sound.disabled = false;
       scene.classList.add('is-playing');
-      status.textContent = 'A little dance. Press Back to writing, click anywhere or press Escape to return.';
+      status.textContent = 'A little dance. Play sound, select the dancer for the original video, or press Escape to return.';
       draw();
-    }).catch(error => {
-      console.warn('The dance could not start:', error.name, error.message);
-      end();
-    });
-  };
-
-  // The word reveals an invitation; the writer decides whether to leave their writing for a moment.
-  const invite = field => {
-    if (invitation) return;
-    const caret = [field.selectionStart, field.selectionEnd];
-    invitation = inviteTemplate.content.firstElementChild.cloneNode(true);
-    const [playButton, laterButton] = invitation.querySelectorAll('button');
-    const close = choice => {
-      document.removeEventListener('keydown', onKey, true);
-      invitation.remove();
-      invitation = undefined;
-      if (choice === 'play') { play(field); return; }
-      field.focus({ preventScroll: true });
-      try { field.setSelectionRange(...caret); } catch { /* some fields have no caret */ }
-    };
-    const shownAt = performance.now();
-    const onKey = event => {
-      // An Enter straight after the word is a new line, not a choice.
-      if (event.key === 'Enter' && performance.now() - shownAt < 700) { close('later'); return; }
-      // Carrying on typing means "not now": the invitation closes and the keystroke lands in the
-      // writing as usual. Only Enter or a click on Play starts the scene.
-      if (event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey || event.key === 'Backspace') {
-        close('later');
-        return;
-      }
-      if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); close('later'); }
-      if (event.key === 'Tab') {
-        event.preventDefault();
-        (document.activeElement === playButton ? laterButton : playButton).focus();
-      }
-    };
-    playButton.addEventListener('click', () => close('play'));
-    laterButton.addEventListener('click', () => close('later'));
-    document.addEventListener('keydown', onKey, true);
-    document.body.append(invitation);
-    playButton.focus({ preventScroll: true });
-    loadFrames(sheetsOf(template.content)).catch(() => {});
+    }).catch(end);
   };
 
   const typedIn = field => field.value.slice(0, field.selectionStart ?? field.value.length);
 
-  // The invitation appears as the final "e" is typed. Carrying on typing simply closes it again.
+  // Open as the final “e” is typed, without waiting for punctuation or Enter.
   document.addEventListener('input', event => {
     removeBloom();
     const field = event.target;
-    if (played || !field.matches || !field.matches(fields)) return;
+    if (played || event.isComposing || !field.matches || !field.matches(fields)) return;
     if (event.inputType && !event.inputType.startsWith('insert')) return;   // not on deleting back to the word
     const typed = typedIn(field);
     if (/nath$/i.test(typed)) loadFrames(sheetsOf(template.content)).catch(() => {});
-    if (word.test(typed)) invite(field);
+    if (word.test(typed)) play(field);
   });
 })();

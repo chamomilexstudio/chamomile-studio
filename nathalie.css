@@ -1,153 +1,95 @@
-/* The hidden dance in the Notebook (see nathalie.js). Loaded only by notebook.html.
-   A minimalist hypnotic background behind the dancer, after the pastel overlay library
-   (~/Movies/Video/Production/Generators): a soft pastel wash, a two-arm spiral (fx.c effect 2)
-   turning once every four bars, and a thin ring on every downbeat (after the ripple rings, effect 5).
-   The song is about 121.6 BPM: a beat is .4935 s, a bar 1.974 s, a phrase (two bars) 3.947 s.
-   nathalie.js sets data-phrase from the music's clock:
-   0  the wash and the rings; the spiral fades in
-   1  the spiral at full strength
-   2  the turn: a second spiral, turning the other way, fades in over the first, and the two
-      make a slow moiré; the rings deepen to plum
-   3  the second spiral fades, and the first slows into stillness as the clip ends
-   Everything fades; nothing flashes. The scene only begins when the writer accepts the invitation.
-   Colours are the pastel library's, with plum ink #5A3D78. */
+/* Four two-bar phrases at 121.6 BPM. The wash stays still as the rings breathe. */
 .nathalie {
   position: fixed;
   inset: 0;
   z-index: 100;
+  display: grid;
+  place-items: center;
   overflow: hidden;
-  background: transparent;
+  background: #CDB8FF;
   color: #5A3D78;
-  cursor: pointer;
   transition: opacity .9s ease;
 }
 .nathalie:focus { outline: none; }
 .nathalie.is-leaving { opacity: 0; }
 
-/* First a butter-yellow glow gathers at the edge of the page; once the scene is in, it eases to a faint edge. */
-.nathalie::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 4;
-  pointer-events: none;
-  animation: nathalie-gather 2.6s ease-out forwards;
-}
-@keyframes nathalie-gather {
-  0% { box-shadow: inset 0 0 0 0 rgba(255,240,166,0); }
-  30% { box-shadow: inset 0 0 5rem 1.25rem rgba(255,240,166,.8); }
-  100% { box-shadow: inset 0 0 4rem .5rem rgba(255,240,166,.3); }
-}
-.nathalie :is(.nathalie-hypno, .nathalie-dancer, .nathalie-swap) {
-  opacity: 0;
-  transition: opacity .9s ease;
-}
-.nathalie.is-playing :is(.nathalie-hypno, .nathalie-dancer, .nathalie-swap) { opacity: 1; }
-
-/* Film grain over everything, like film-grain-for-overlay.mp4 at Overlay 10-20%. */
-.nathalie::after {
-  content: "";
-  position: absolute;
-  inset: -90px;
-  z-index: 3;
-  pointer-events: none;
-  background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22180%22 height=%22180%22%3E%3Cfilter id=%22n%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%22.85%22 numOctaves=%222%22 stitchTiles=%22stitch%22/%3E%3CfeColorMatrix type=%22saturate%22 values=%220%22/%3E%3C/filter%3E%3Crect width=%22180%22 height=%22180%22 filter=%22url%28%23n%29%22/%3E%3C/svg%3E") 0 0 / 180px;
-  mix-blend-mode: overlay;
-  opacity: .16;
-  animation: nathalie-grain .5s steps(1) infinite;
-}
-@keyframes nathalie-grain {
-  0% { translate: 0 0; } 25% { translate: -47px 31px; } 50% { translate: 23px -61px; } 75% { translate: -71px -17px; }
-}
-
-/* ---------- The hypnotic background ---------- */
 .nathalie-hypno {
   position: absolute;
   inset: 0;
   overflow: hidden;
-  background:
-    radial-gradient(circle at 50% 42%, #FFF6FA 0, #F3E9FF 28%, #CDB8FF 70%, #FFB3D1 115%);
+  pointer-events: none;
+  background: radial-gradient(ellipse at 48% 49%, #FFF0A6 0%, transparent 62%),
+              linear-gradient(145deg, #FFB3D1, #CDB8FF 52%, #A9DDFF);
 }
-/* The spiral is centred a little above the middle, behind her head and shoulders. */
-.hypno-spiral {
+.nathalie-hypno::before {
+  content: "";
   position: absolute;
-  top: 42%;
-  left: 50%;
-  width: 150vmax;
+  top: 43%;
+  left: 57%;
+  width: min(90vmax, 72rem);
   aspect-ratio: 1;
   translate: -50% -50%;
-  background: #A98BEA;
-  -webkit-mask: center / contain no-repeat url("assets/images/web/hypno-spiral.svg");
-  mask: center / contain no-repeat url("assets/images/web/hypno-spiral.svg");
-  opacity: 0;
-  transition: opacity 1.6s ease;
-  animation: hypno-turn 7.895s linear infinite;   /* one turn every four bars */
-}
-.nathalie[data-phrase] .hypno-spiral:not(.hypno-counter) { opacity: .3; }
-.nathalie:is([data-phrase="1"], [data-phrase="2"]) .hypno-spiral:not(.hypno-counter) { opacity: .42; }
-/* The counter-spiral: mirrored and turning the other way, so the two make a slow moiré. */
-.hypno-counter {
-  background: #F28DB8;
-  scale: -1 1;
-  animation-direction: reverse;
-}
-.nathalie[data-phrase="2"] .hypno-counter { opacity: .28; }
-/* In the last phrase the spiral slows into stillness. */
-.nathalie[data-phrase="3"] .hypno-spiral { animation-duration: 15.79s; }
-@keyframes hypno-turn { from { rotate: 0deg; } to { rotate: 360deg; } }
-
-/* A thin ring on every downbeat, widening from the centre and fading. */
-.hypno-ring {
-  position: absolute;
-  top: 42%;
-  left: 50%;
-  width: 40vmin;
-  aspect-ratio: 1;
-  translate: -50% -50%;
-  border: 2px solid rgba(90,61,120,.35);
   border-radius: 50%;
-  opacity: 0;
+  background: radial-gradient(circle,
+    transparent 0 20%, #CDB8FF 21% 24%, transparent 25% 32%,
+    #FFB3D1 33% 36%, transparent 37% 44%, #B9F3DA 45% 48%, transparent 49%);
+  opacity: .32;
 }
-.nathalie.is-playing .hypno-ring { animation: hypno-ring 1.974s cubic-bezier(.2,.6,.3,1) infinite; }
-.nathalie[data-phrase="2"] .hypno-ring { border-color: rgba(90,61,120,.6); }
-@keyframes hypno-ring {
-  0% { opacity: .9; scale: .2; }
-  100% { opacity: 0; scale: 3.2; }
+.nathalie.is-playing .nathalie-hypno::before {
+  animation: nathalie-rings 15.789s ease-in-out both;
+}
+@keyframes nathalie-rings {
+  0% { opacity: .32; scale: 1; }
+  25% { opacity: .58; scale: 1; }
+  50% { opacity: .58; scale: 1.06; }
+  75% { opacity: .58; scale: 1; }
+  100% { opacity: .32; scale: 1; }
 }
 
-/* ---------- The dancer ---------- */
+/* All media fits the viewport at its source ratio. The wash fills any extra space. */
+.nathalie-dancer,
+.nathalie-original,
+.nathalie-swap {
+  position: relative;
+  grid-area: 1 / 1;
+  width: min(100vw, 56.25vh);
+  height: min(100vh, 177.7778vw);
+  width: min(100vw, 56.25dvh);
+  height: min(100dvh, 177.7778vw);
+  min-width: 0;
+  min-height: 0;
+}
 .nathalie-dancer {
-  position: absolute;
-  left: 50%;
-  bottom: 0;
-  height: min(72svh, 90vw * 16 / 9);
-  aspect-ratio: 9 / 16;
-  translate: -50% 0;
-  transform-origin: 50% 100%;
   background-repeat: no-repeat;
   background-size: 1600% 600%;
-  /* Solid cutout frames, rebuilt from her original video (Dec 11), with a thin white sticker outline
-     and a soft shadow. A thin fade at the sides softens arms that leave the video frame. */
-  filter: drop-shadow(1.25px 0 0 #FFF6FA) drop-shadow(-1.25px 0 0 #FFF6FA)
-          drop-shadow(0 1.25px 0 #FFF6FA) drop-shadow(0 -1.25px 0 #FFF6FA)
-          drop-shadow(0 3px 6px rgba(42,24,56,.3));
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+  opacity: 0;
+  transition: opacity .55s ease;
+  filter: drop-shadow(1px 0 0 #FFF6FA) drop-shadow(-1px 0 0 #FFF6FA)
+          drop-shadow(0 2px 3px rgba(90,61,120,.24));
 }
-/* A small pulse on every downbeat (one bar = 1.974 s). */
-.nathalie.is-playing .nathalie-dancer { animation: nathalie-pulse 1.974s cubic-bezier(.2,.7,.3,1) infinite; }
-@keyframes nathalie-pulse { 0% { scale: 1.035; } 35%, 100% { scale: 1; } }
-@media (max-aspect-ratio: 3/4) {
-  .nathalie-dancer { height: min(77svh, 90vw * 16 / 9); }
+.nathalie.is-playing .nathalie-dancer { opacity: 1; }
+.nathalie-original { display: none; object-fit: contain; }
+.nathalie.is-original .nathalie-original { display: block; }
+.nathalie.is-original .nathalie-dancer { visibility: hidden; }
+.nathalie-swap {
+  z-index: 2;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
 }
+.nathalie-swap:focus-visible { outline: 2px solid #5A3D78; outline-offset: -4px; }
 
 /* The way back, always visible from the first glow to the last frame. */
 .nathalie-controls {
   position: absolute;
   top: calc(env(safe-area-inset-top, 0px) + .9rem);
   right: calc(env(safe-area-inset-right, 0px) + .9rem);
+  left: calc(env(safe-area-inset-left, 0px) + .9rem);
   z-index: 5;
   display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
   gap: .5rem;
 }
 .nathalie-controls button {
@@ -180,77 +122,8 @@
 @keyframes nathalie-bloom-in { from { opacity: 0; scale: .4; } to { opacity: 1; scale: 1; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .nathalie, .nathalie *, .nathalie::before, .nathalie::after, .nathalie-bloom {
+  .nathalie, .nathalie *, .nathalie-hypno::before, .nathalie-bloom {
     animation: none !important;
     transition: none !important;
   }
-  .nathalie::before { box-shadow: inset 0 0 4rem .5rem rgba(255,240,166,.3); }
-  .nathalie .hypno-ring { display: none; }
 }
-
-/* The invitation the word reveals: a small card with a butter glow, low on the page. */
-.nathalie-invite {
-  position: fixed;
-  left: 50%;
-  bottom: calc(env(safe-area-inset-bottom, 0px) + 1.5rem);
-  z-index: 100;
-  translate: -50% 0;
-  width: min(22rem, calc(100vw - 2rem));
-  padding: .9rem 1.1rem;
-  border: 1px solid rgba(90,61,120,.3);
-  border-radius: 2px;
-  background: #FFF6FA;
-  color: #5A3D78;
-  box-shadow: 0 0 2.5rem .5rem rgba(255,240,166,.75);
-  text-align: center;
-  animation: nathalie-invite-in .6s ease-out both;
-}
-.nathalie-invite p { margin: 0; font-size: 1rem; line-height: 1.4; }
-.nathalie-invite-buttons { display: flex; justify-content: center; gap: .5rem; margin-top: .7rem !important; }
-.nathalie-invite button {
-  min-height: 44px;
-  padding: .45rem 1rem;
-  border: 1px solid rgba(90,61,120,.35);
-  border-radius: 2px;
-  background: transparent;
-  color: #5A3D78;
-  font: 400 .8rem/1.2 var(--font-mono, monospace);
-  letter-spacing: .03em;
-  cursor: pointer;
-}
-.nathalie-invite button:first-child { background: #5A3D78; color: #FFF6FA; }
-.nathalie-invite button:focus-visible { outline: 2px solid #5A3D78; outline-offset: 2px; }
-@keyframes nathalie-invite-in { from { opacity: 0; translate: -50% .75rem; } to { opacity: 1; translate: -50% 0; } }
-@media (prefers-reduced-motion: reduce) { .nathalie-invite { animation: none; } }
-
-/* The original video, in the dancer's place, framed like a photograph pasted onto the page. */
-.nathalie-original,
-.nathalie-swap {
-  position: absolute;
-  left: 50%;
-  bottom: 0;
-  height: min(72svh, 90vw * 16 / 9);
-  aspect-ratio: 9 / 16;
-  translate: -50% 0;
-}
-@media (max-aspect-ratio: 3/4) {
-  .nathalie-original, .nathalie-swap { height: min(77svh, 90vw * 16 / 9); }
-}
-.nathalie-original {
-  display: none;
-  object-fit: cover;
-  border: 6px solid #FFF6FA;
-  border-bottom: 0;
-  box-shadow: 0 0 18px rgba(90,61,120,.35);
-}
-.nathalie.is-original .nathalie-original { display: block; }
-.nathalie.is-original .nathalie-dancer { visibility: hidden; }
-/* An invisible button over the dancer, so the swap also works from the keyboard. */
-.nathalie-swap {
-  z-index: 2;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  cursor: pointer;
-}
-.nathalie-swap:focus-visible { outline: 2px solid #5A3D78; outline-offset: -4px; }
