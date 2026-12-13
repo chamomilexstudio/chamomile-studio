@@ -28,15 +28,28 @@
   mix-blend-mode: screen;
   pointer-events: none;
 }
+/* Both cover layers use the same center as the foreground eye. */
+.nathalie-swirl,
 .nathalie-flowers {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
+}
+.nathalie-hypno .nathalie-swirl {
+  z-index: 0;
+  mix-blend-mode: soft-light;
+  opacity: .34;
+}
+.nathalie-flowers {
+  z-index: 1;
   opacity: .72;
 }
-/* The source eye's iris spans roughly 50% × 44% of its square frame. */
 .nathalie-gaze {
   position: absolute;
+  z-index: 2;
   inset: 0;
   margin: auto;
   width: min(112vw, 132vh, 78rem);
@@ -50,18 +63,6 @@
   width: 100%;
   height: 100%;
   opacity: .74;
-  -webkit-mask-image: radial-gradient(ellipse 25% 22% at center, transparent 94%, #000 100%);
-  mask-image: radial-gradient(ellipse 25% 22% at center, transparent 94%, #000 100%);
-}
-.nathalie-spiral {
-  position: absolute;
-  inset: 0;
-  margin: auto;
-  width: 57%;
-  height: 50%;
-  object-fit: fill;
-  clip-path: ellipse(43% 43% at center);
-  opacity: .82;
 }
 
 /* All media fits the viewport at its source ratio. The wash fills any extra space. */
