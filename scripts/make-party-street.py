@@ -198,37 +198,6 @@ for k in range(36):
     rays.append(f'<path d="M{cx} {cy}L{cx + 400 * math.sin(a0):.0f} {cy - 400 * math.cos(a0):.0f}L{cx + 400 * math.sin(a1):.0f} {cy - 400 * math.cos(a1):.0f}Z" fill="{col}"/>')
 w(f'<g id="tea-sunburst"><g clip-path="url(#tea-window)" opacity=".55">{"".join(rays)}</g></g>')
 
-# A rain puddle in the road (the street is still wet). It reflects the dusk sky from the start,
-# the lanterns once they are lit, and in the dream turn the paving stones in it turn into the checker
-# tunnel (fx.c effect 1, 24 sectors), as if the street were looking back. Three groups, layered.
-px, py = 1150, 830
-rnd = random.Random(8)
-edge = []
-for n in range(48):
-    t = 2 * math.pi * n / 48
-    wob = 1 + .035 * math.sin(2 * t + .7) + .025 * math.sin(5 * t + 2.1) + rnd.uniform(-.008, .008)
-    edge.append((px + 190 * wob * math.cos(t), py + 40 * wob * math.sin(t)))
-puddle_d = "M" + "L".join(f"{x:.1f} {y:.1f}" for x, y in edge) + "Z"
-s_defs = f'<clipPath id="puddle-clip"><path d="{puddle_d}"/></clipPath>'
-w(f'<defs><linearGradient id="puddle-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{PEACH}"/><stop offset=".5" stop-color="{PINK}"/><stop offset="1" stop-color="{LAV}"/></linearGradient>{s_defs}</defs>')
-w(f'<g id="puddle"><path d="{puddle_d}" fill="url(#puddle-sky)" fill-opacity=".5"/>'
-  f'<path d="{puddle_d}" fill="none" stroke="{CREAM}" stroke-opacity=".55" stroke-width="2"/>'
-  f'<path d="M{px - 120} {py - 18}h90M{px + 30} {py - 24}h60" stroke="{CREAM}" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/></g>')
-# soft, blurred reflections of the three lanterns
-glows = "".join(f'<radialGradient id="reflect-{n}"><stop offset="0" stop-color="{col}" stop-opacity=".85"/><stop offset="1" stop-color="{col}" stop-opacity="0"/></radialGradient>' for n, col in (("pink", PINK), ("peach", PEACH), ("mint", MINT)))
-lights = "".join(f'<ellipse cx="{px + dx}" cy="{py + 4}" rx="26" ry="34" fill="url(#reflect-{n})"/>' for dx, n in ((-110, "pink"), (0, "peach"), (110, "mint")))
-w(f'<g id="puddle-lights"><defs>{glows}</defs><g clip-path="url(#puddle-clip)">{lights}</g></g>')
-tiles = []
-for ring in range(9):
-    r0, r1 = 8 + ring * ring * 3.2, 8 + (ring + 1) ** 2 * 3.2
-    for k in range(24):
-        if (k + ring) % 2: continue
-        a0, a1 = math.radians(k * 15), math.radians(k * 15 + 15)
-        pts = [(r0, a0), (r1, a0), (r1, a1), (r0, a1)]
-        d = "M" + "L".join(f"{px + r * math.cos(a):.1f} {py + r * math.sin(a) * .22:.1f}" for r, a in pts) + "Z"
-        tiles.append(f'<path d="{d}"/>')
-w(f'<g id="puddle-tiles"><g clip-path="url(#puddle-clip)" fill="{PLUM}" fill-opacity=".55">{"".join(tiles)}</g></g>')
-
 # Phrase 3: the hypnotic turn. A two-arm spiral (fx.c effect 2) centred on the middle lantern,
 # and the lantern opening like an eye (fx2.c effect 0).
 ex, ey = 820, 195
