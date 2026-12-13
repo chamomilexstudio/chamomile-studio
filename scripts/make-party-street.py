@@ -51,9 +51,10 @@ w(f'''<!-- The party scene's dusk street, after Eilene's idea (Dec 2026): a litt
      Palette: the pastel library, with plum ink {PLUM} and night plum {NIGHT}. -->''')
 w(f'''<defs>
   <linearGradient id="sky-grad" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="{LAV}"/><stop offset=".5" stop-color="{PINK}"/>
-    <stop offset=".68" stop-color="{PEACH}"/><stop offset=".8" stop-color="{BUTTER}"/>
+    <stop offset="0" stop-color="#A3A8D8"/><stop offset=".4" stop-color="{LAV}"/><stop offset=".55" stop-color="{PINK}"/>
+    <stop offset=".68" stop-color="{PEACH}"/><stop offset=".78" stop-color="{BUTTER}"/>
   </linearGradient>
+  <radialGradient id="lamp-glow"><stop offset="0" stop-color="#FFD98A" stop-opacity=".9"/><stop offset="1" stop-color="#FFD98A" stop-opacity="0"/></radialGradient>
   <linearGradient id="sky-dream" x1="0" y1="0" x2="0" y2="1">
     <stop offset="0" stop-color="#6E4F9E"/><stop offset=".55" stop-color="#B58BD8"/><stop offset=".8" stop-color="{PINK}"/>
   </linearGradient>
@@ -69,10 +70,41 @@ w(f'''<defs>
 # ---------------- backdrop ----------------
 w('<rect id="sky" width="1600" height="900" fill="url(#sky-grad)"/>')
 w(f'<g id="backdrop" stroke="{PLUM}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">')
+w('  <!-- After a photograph of the court I grew up on, at dusk: pink streaks across the sky,')
+w('       a thin crescent moon, two-storey houses with their first lights on, a street lamp and a bare tree. -->')
+streaks = [(-40, 470, 1700, 430, 7, .45), (200, 505, 1650, 480, 5, .5), (80, 535, 1500, 520, 4, .35), (-100, 440, 1200, 400, 3, .3)]
+w('  <g fill="none" stroke="#FF8FB1" stroke-linecap="round">' + "".join(
+    f'<path d="M{x0} {y0}Q800 {(y0 + y1) / 2 - 20:.0f} {x1} {y1}" stroke-width="{sw}" stroke-opacity="{op}"/>' for x0, y0, x1, y1, sw, op in streaks) + '</g>')
+w(f'  <path d="M612 38a16 16 0 1 0 14 24a13 13 0 1 1-14-24Z" fill="{CREAM}" stroke="none"/>')
+# a bare tree on the right, drawn as branching strokes
+rnd = random.Random(21)
+branches = []
+def branch(x, y, angle, length, width, depth):
+    if depth == 0 or length < 6: return
+    x2, y2 = x + length * math.sin(angle), y - length * math.cos(angle)
+    branches.append(f'<path d="M{x:.0f} {y:.0f}L{x2:.0f} {y2:.0f}" stroke-width="{width:.1f}"/>')
+    for turn in (-.42, .38):
+        branch(x2, y2, angle + turn + rnd.uniform(-.15, .15), length * rnd.uniform(.66, .78), width * .68, depth - 1)
+branch(1082, 705, .06, 120, 11, 8)
+w(f'  <g stroke="{PLUM}" stroke-linecap="round" opacity=".85">' + "".join(branches) + '</g>')
 w(f'  <!-- A low, pale sun behind the Polissia pines -->')
 w(f'  <circle cx="800" cy="575" r="70" fill="{CREAM}" fill-opacity=".75" stroke="none"/>')
 w(f'  <path d="{pines(380, 1220, 610, 7)}" fill="{PLUM}" fill-opacity=".55" stroke="none"/>')
 w(f'  <path d="{pines(420, 1180, 640, 3)}" fill="{PLUM}" stroke="none"/>')
+# the court's houses in the middle distance, in front of the pines, a few windows lit
+w('  <!-- The court in the middle distance -->')
+# kept to two houses either side of the dancer, so she and the lantern-eye have the middle
+for hx, hw, hh, lit in [(530, 120, 62, (0,)), (945, 140, 76, (2,))]:
+    base = 700
+    w(f'  <path d="M{hx} {base}V{base - hh}L{hx + hw / 2:.0f} {base - hh - 34}L{hx + hw} {base - hh}V{base}Z" fill="#7A5F9E" stroke="none"/>')
+    for k in lit:
+        wx = hx + 18 + k * (hw - 44) / 2
+        w(f'  <rect x="{wx:.0f}" y="{base - hh + 16}" width="14" height="18" fill="{BUTTER}" stroke="none"/>')
+w(f'  <rect x="500" y="700" width="610" height="60" fill="#5F4880" stroke="none"/>')
+# a street lamp at the kerb
+w(f'  <circle cx="1052" cy="612" r="60" fill="url(#lamp-glow)" stroke="none"/>')
+w(f'  <path d="M1052 760V618" stroke="{NIGHT}" stroke-width="5"/>')
+w(f'  <path d="M1040 618h24l-4-16h-16Z" fill="#FFE7A8" stroke="{NIGHT}" stroke-width="2.5"/>')
 # street and kerb
 w(f'  <rect y="760" width="1600" height="140" fill="url(#street)" stroke="none"/>')
 w(f'  <path d="M0 760H1600" stroke="{CREAM}" stroke-width="4"/>')
