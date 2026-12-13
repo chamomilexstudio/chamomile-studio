@@ -22,8 +22,8 @@
   <link rel="stylesheet" href="notebook.css?v=2">
   <script src="mark-spin.js" defer></script>
   <script src="notebook.js?v=2" defer></script>
-  <link rel="stylesheet" href="nathalie.css?v=12">
-  <script src="nathalie.js?v=11" defer></script>
+  <link rel="stylesheet" href="nathalie.css?v=13">
+  <script src="nathalie.js?v=12" defer></script>
 </head>
 <body class="section-projects">
   <a class="skip" href="#content">Skip to content</a>
@@ -141,7 +141,9 @@
   <!-- Typing “nathalie” opens the Notebook dance. -->
   <template id="nathalie">
     <div class="nathalie" role="dialog" aria-modal="true" aria-label="A little dance" tabindex="-1">
-      <div class="nathalie-hypno" aria-hidden="true"></div>
+      <div class="nathalie-hypno" aria-hidden="true">
+        <video class="nathalie-flowers" data-src="assets/media/notebook-pastel-flowers.mp4" loop muted playsinline preload="none"></video>
+      </div>
       <!-- Clicking the dancer opens the original clip, loaded only then. -->
       <video class="nathalie-original" data-src="assets/media/nathalie-original.mp4?v=2" loop muted playsinline preload="none" aria-label="Original Nathalie dance video"></video>
       <div class="nathalie-dancer" role="img" aria-label="A friend in a white sweatshirt, dancing" data-frames="assets/images/editorial/home-dance-frames-1.webp?v=6 assets/images/editorial/home-dance-frames-2.webp?v=6"></div>

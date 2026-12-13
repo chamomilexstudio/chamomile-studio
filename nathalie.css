@@ -1,4 +1,4 @@
-/* Four two-bar phrases at 121.6 BPM. The wash stays still as the rings breathe. */
+/* The pastel wash shows through the black areas of the Screen-blended flowers. */
 .nathalie {
   position: fixed;
   inset: 0;
@@ -18,32 +18,17 @@
   inset: 0;
   overflow: hidden;
   pointer-events: none;
+  isolation: isolate;
   background: radial-gradient(ellipse at 48% 49%, #FFF0A6 0%, transparent 62%),
               linear-gradient(145deg, #FFB3D1, #CDB8FF 52%, #A9DDFF);
 }
-.nathalie-hypno::before {
-  content: "";
-  position: absolute;
-  top: 43%;
-  left: 57%;
-  width: min(90vmax, 72rem);
-  aspect-ratio: 1;
-  translate: -50% -50%;
-  border-radius: 50%;
-  background: radial-gradient(circle,
-    transparent 0 20%, #CDB8FF 21% 24%, transparent 25% 32%,
-    #FFB3D1 33% 36%, transparent 37% 44%, #B9F3DA 45% 48%, transparent 49%);
-  opacity: .32;
-}
-.nathalie.is-playing .nathalie-hypno::before {
-  animation: nathalie-rings 15.789s ease-in-out both;
-}
-@keyframes nathalie-rings {
-  0% { opacity: .32; scale: 1; }
-  25% { opacity: .58; scale: 1; }
-  50% { opacity: .58; scale: 1.06; }
-  75% { opacity: .58; scale: 1; }
-  100% { opacity: .32; scale: 1; }
+.nathalie-flowers {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mix-blend-mode: screen;
+  opacity: .72;
 }
 
 /* All media fits the viewport at its source ratio. The wash fills any extra space. */
@@ -135,8 +120,9 @@
 @keyframes nathalie-bloom-in { from { opacity: 0; scale: .4; } to { opacity: 1; scale: 1; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .nathalie, .nathalie *, .nathalie-hypno::before, .nathalie-bloom {
+  .nathalie, .nathalie *, .nathalie-bloom {
     animation: none !important;
     transition: none !important;
   }
+  .nathalie-flowers { display: none; }
 }

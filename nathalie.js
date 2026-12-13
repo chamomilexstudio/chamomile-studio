@@ -55,6 +55,7 @@
     const scrollPosition = [scrollX, scrollY];
     const scene = template.content.firstElementChild.cloneNode(true);
     const dancer = scene.querySelector('.nathalie-dancer');
+    const flowers = scene.querySelector('.nathalie-flowers');
     const audio = scene.querySelector('audio');
     const status = scene.querySelector('.nathalie-status');
     const original = scene.querySelector('.nathalie-original');
@@ -92,6 +93,7 @@
       cancelAnimationFrame(nextFrame);
       audio.pause();
       original.pause();
+      flowers.pause();
       document.removeEventListener('keydown', onKey, true);
       scene.classList.add('is-leaving');
       setTimeout(() => {
@@ -183,6 +185,10 @@
     audio.addEventListener('ended', end);
     audio.addEventListener('error', end);
     document.body.append(scene);
+    if (!calm.matches) {
+      flowers.src = flowers.dataset.src;
+      flowers.play().catch(() => {});
+    }
     // Everything behind the scene is inert while it is open, so Tab stays inside it.
     behind = [...document.body.children].filter(element => element !== scene && !element.inert);
     behind.forEach(element => { element.inert = true; });
