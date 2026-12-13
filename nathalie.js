@@ -1,5 +1,5 @@
 /* Typing “nathalie” opens the Notebook dance once per visit. Sound is optional.
-   Selecting the dancer swaps between the cutout and the silent video. */
+   Selecting the dancer swaps between the cutout and the original video. */
 (() => {
   const template = document.getElementById('nathalie');
   if (!template) return;
@@ -145,7 +145,7 @@
     const restoreCutout = () => {
       scene.classList.remove('is-original');
       swap.setAttribute('aria-pressed', 'false');
-      swap.setAttribute('aria-label', 'Show the silent video');
+      swap.setAttribute('aria-label', 'Show the original video');
       original.pause();
       sound.disabled = false;
       setSound();
@@ -156,7 +156,7 @@
       }
     };
 
-    // Give the silent video its own playback time, starting at the beginning.
+    // Give the original video its own playback time, starting at the beginning.
     swap.addEventListener('click', event => {
       event.stopPropagation();
       if (scene.classList.contains('is-original')) {
@@ -174,7 +174,7 @@
       original.play().catch(error => {
         if (!active || error.name === 'AbortError' || !scene.classList.contains('is-original')) return;
         restoreCutout();
-        status.textContent = 'The silent video could not play.';
+        status.textContent = 'The original video could not play.';
       });
     });
 
@@ -198,7 +198,7 @@
       swap.disabled = false;
       sound.disabled = false;
       scene.classList.add('is-playing');
-      status.textContent = 'A little dance. Play sound, select the dancer for the silent video, or press Escape to return.';
+      status.textContent = 'A little dance. Play sound, select the dancer for the original video, or press Escape to return.';
       draw();
     }).catch(end);
   };
