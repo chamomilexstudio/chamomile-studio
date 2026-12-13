@@ -37,11 +37,11 @@
   from { box-shadow: inset 0 0 0 0 rgba(255,240,166,0); }
   to { box-shadow: inset 0 0 5rem 1.25rem rgba(255,240,166,.8); }
 }
-.nathalie :is(.nathalie-street, .nathalie-dancer, .nathalie-ghost, .nathalie-swap) {
+.nathalie :is(.nathalie-street, .nathalie-dancer, .nathalie-ghost) {
   opacity: 0;
   transition: opacity .9s ease;
 }
-.nathalie.is-playing :is(.nathalie-street, .nathalie-dancer, .nathalie-ghost, .nathalie-swap) { opacity: 1; }
+.nathalie.is-playing :is(.nathalie-street, .nathalie-dancer, .nathalie-ghost) { opacity: 1; }
 
 /* Film grain over everything, like film-grain-for-overlay.mp4 at Overlay 10-20%. */
 .nathalie::after {
@@ -155,9 +155,8 @@
   transform-origin: 50% 100%;
   background-repeat: no-repeat;
   background-size: 1600% 600%;
-  /* The CapCut chalk outline is faded to a soft rim in the frame sheets themselves (about a third of
-     its strength), and a faint lavender glow settles it into the scene. A thin fade at the sides
-     softens arms that leave the video frame. */
+  /* The cutout from her original video. A faint lavender glow settles it into the scene, and a thin
+     fade at the sides softens arms that leave the video frame. */
   filter: drop-shadow(0 0 10px rgba(205,184,255,.4));
   -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
   mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
@@ -268,34 +267,3 @@
 @keyframes nathalie-invite-in { from { opacity: 0; translate: -50% .75rem; } to { opacity: 1; translate: -50% 0; } }
 @media (prefers-reduced-motion: reduce) { .nathalie-invite { animation: none; } }
 
-/* The original video, in the dancer's place, framed like a photograph pasted into the street. */
-.nathalie-original,
-.nathalie-swap {
-  position: absolute;
-  left: 50%;
-  bottom: 0;
-  height: min(72svh, 90vw * 16 / 9);
-  aspect-ratio: 9 / 16;
-  translate: -50% 0;
-}
-@media (max-aspect-ratio: 3/4) {
-  .nathalie-original, .nathalie-swap { height: min(77svh, 90vw * 16 / 9); }
-}
-.nathalie-original {
-  display: none;
-  object-fit: cover;
-  border: 6px solid #FFF6FA;
-  border-bottom: 0;
-  box-shadow: 0 0 18px rgba(90,61,120,.35);
-}
-.nathalie.is-original .nathalie-original { display: block; }
-.nathalie.is-original .nathalie-dancer { visibility: hidden; }
-/* An invisible button over the dancer, so the swap also works from the keyboard. */
-.nathalie-swap {
-  z-index: 2;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  cursor: pointer;
-}
-.nathalie-swap:focus-visible { outline: 2px solid #5A3D78; outline-offset: -4px; }

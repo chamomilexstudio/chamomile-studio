@@ -3,8 +3,7 @@
    as the final "e" lands. Only if the writer chooses Play does the 16-second scene begin, once per visit:
    a dusk street that turns dreamlike, with my friend dancing to the music. Nothing is saved or sent;
    the word stays only where it was typed. "Not now", "Back to writing", a click anywhere or Esc returns
-   the writer to the same field and cursor. During the scene, clicking the dancer swaps in her original
-   video with its own sound (assets/media/nathalie-original.mp4, loaded only then); clicking again swaps back.
+   the writer to the same field and cursor.
 
    Markup: the <template id="nathalie"> at the end of notebook.html. Styles: nathalie.css.
    Street drawing: assets/images/web/party-street.svg (made by scripts/make-party-street.py). */
@@ -68,8 +67,6 @@
     const dancer = scene.querySelector('.nathalie-dancer');
     const audio = scene.querySelector('audio');
     const status = scene.querySelector('.nathalie-status');
-    const original = scene.querySelector('.nathalie-original');
-    const swap = scene.querySelector('.nathalie-swap');
     const sheets = sheetsOf(scene);
     let active = true;
     let frame = -1;
@@ -101,7 +98,6 @@
       active = false;
       cancelAnimationFrame(nextFrame);
       audio.pause();
-      original.pause();
       document.removeEventListener('keydown', onKey, true);
       scene.classList.add('is-leaving');
       setTimeout(() => {
@@ -130,23 +126,6 @@
       event.stopPropagation();
       end();
     };
-
-    // Clicking the dancer swaps in her original video with its own sound; the music goes quiet but keeps
-    // running, so the scene stays in time. Clicking again swaps back and the music returns.
-    swap.addEventListener('click', event => {
-      event.stopPropagation();
-      const showing = scene.classList.toggle('is-original');
-      swap.setAttribute('aria-pressed', String(showing));
-      swap.setAttribute('aria-label', showing ? 'Show the cutout again' : 'Show the original video');
-      audio.muted = showing;
-      if (!showing) { original.pause(); return; }
-      if (!original.getAttribute('src')) original.src = original.dataset.src;
-      // Start playing inside the click itself, so phones allow the sound; line it up with the music
-      // as soon as its length is known.
-      const lineUp = () => { if (!calm.matches) original.currentTime = audio.currentTime % original.duration; };
-      if (original.readyState >= 1) lineUp(); else original.addEventListener('loadedmetadata', lineUp, { once: true });
-      original.play().catch(() => {});
-    });
 
     document.addEventListener('keydown', onKey, true);
     scene.addEventListener('click', end);
