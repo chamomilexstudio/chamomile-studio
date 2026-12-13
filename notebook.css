@@ -80,3 +80,13 @@ body.nb-focus .page { padding-top: 1.5rem; }
   #nb-body { padding-left: 2.3rem; background-position: -.4rem .25rem, 0 .25rem; }
 }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* On desktop, keep New entry and Search on the first screen: a shorter title band and less air
+   between the introduction, the privacy note, the views and the notebook itself. */
+@media (min-width: 761px) {
+  main:has(#nb-app) .back-link { margin-block-end: .5rem; }
+  .layout-shell .section-heading--notebook { min-block-size: 6.5rem; padding-block: .5rem; margin-block-end: 1rem; }
+  main:has(#nb-app) .section-description { margin-block-end: .5rem; }
+  .nb-privacy:not(.nb-subjects) { margin-block-end: .25rem; }
+  .nb-views { margin-block-end: .75rem; }
+}

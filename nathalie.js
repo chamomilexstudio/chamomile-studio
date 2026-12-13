@@ -2,7 +2,7 @@
    Typing the word "nathalie" (then a space, punctuation or Enter) in the Search box, an entry's title or its body plays a
    16-second scene over the page, once per visit: a dusk street that turns dreamlike, with my friend
    dancing to the music. Nothing is saved or sent; the word stays only where it was typed.
-   A click or Esc ends it early, and the writer goes back to the same field and cursor.
+   The "Back to writing" button, a click anywhere or Esc ends it early, and the writer goes back to the same field and cursor.
 
    Markup: the <template id="nathalie"> at the end of notebook.html. Styles: nathalie.css.
    Street drawing: assets/images/web/party-street.svg (made by scripts/make-party-street.py). */
@@ -117,7 +117,8 @@
     audio.addEventListener('ended', end);
     audio.addEventListener('error', end);
     document.body.append(scene);
-    scene.focus({ preventScroll: true });
+    // The close button holds focus, so Enter or Space also returns to the writing.
+    scene.querySelector('.nathalie-close').focus({ preventScroll: true });
 
     // The typing is the gesture that lets the music play. Start it silently while the frames
     // decode, then rewind and begin together.
@@ -127,7 +128,7 @@
       audio.currentTime = 0;
       audio.muted = false;
       scene.classList.add('is-playing');
-      status.textContent = 'A little dance. Click anywhere or press Escape to go back to your writing.';
+      status.textContent = 'A little dance. Press Back to writing, click anywhere or press Escape to return.';
       draw();
     }).catch(error => {
       console.warn('The dance could not start:', error.name, error.message);

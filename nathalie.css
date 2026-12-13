@@ -5,8 +5,8 @@
       and a soft pastel sunburst glows behind the tea-house window
    1  the lanterns light one every two beats, the kettle's steam makes a face,
       and the checker tunnel appears as paving stones reflected in a puddle
-   2  the hypnotic turn: the sky deepens, a translucent two-arm spiral makes a slow quarter-turn,
-      the middle lantern opens like an eye, and a faint mandala ripples out from it
+   2  the dream turn: the middle lantern opens like an eye; a bar later a faint two-arm spiral
+      makes a slow quarter-turn around it and a mandala ripples out
    3  the ripple settles, every window glows for a beat, stars come out, a petal skates along the kerb,
       and the street dissolves back into the Notebook
    Every change fades; nothing flashes. Colours are the pastel library's, with plum ink #5A3D78. */
@@ -37,11 +37,11 @@
   from { box-shadow: inset 0 0 0 0 rgba(255,240,166,0); }
   to { box-shadow: inset 0 0 5rem 1.25rem rgba(255,240,166,.8); }
 }
-.nathalie :is(.nathalie-street, .nathalie-dancer, .nathalie-message, .nathalie-ghost) {
+.nathalie :is(.nathalie-street, .nathalie-dancer, .nathalie-ghost) {
   opacity: 0;
   transition: opacity .9s ease;
 }
-.nathalie.is-playing :is(.nathalie-street, .nathalie-dancer, .nathalie-message, .nathalie-ghost) { opacity: 1; }
+.nathalie.is-playing :is(.nathalie-street, .nathalie-dancer, .nathalie-ghost) { opacity: 1; }
 
 /* Film grain over everything, like film-grain-for-overlay.mp4 at Overlay 10-20%. */
 .nathalie::after {
@@ -108,20 +108,25 @@
 }
 
 /* Phrase 2: the hypnotic turn */
-.nathalie[data-phrase="2"] .street-dream { opacity: .8; transition-duration: 1.4s; }
-.nathalie[data-phrase="2"] .street-eye { opacity: 1; transition-duration: 1.2s; }
+.nathalie[data-phrase="2"] .street-dream { opacity: .65; transition-duration: 1.4s; }
+/* The lantern-eye leads: it opens first, on the downbeat ... */
+.street-eye { transform-box: fill-box; transform-origin: center; }
+.nathalie[data-phrase="2"] .street-eye { opacity: 1; transition-duration: .5s; animation: nathalie-eye-open .9s ease-out both; }
+@keyframes nathalie-eye-open { from { scale: 1 .1; } to { scale: 1 1; } }
+/* ... then, a bar later, a faint spiral turns around it, so Nathalie still holds the eye. */
 .nathalie[data-phrase="2"] .street-spiral {
-  opacity: .35;
+  opacity: .14;
+  transition: opacity 1.4s ease 1s;
   transform-box: fill-box;
   transform-origin: center;
   animation: nathalie-quarter 3.947s ease-in-out both;
 }
 @keyframes nathalie-quarter { from { rotate: 0deg; } to { rotate: 90deg; } }
 .street-ripple { transform-box: fill-box; transform-origin: center; }
-.nathalie[data-phrase="2"] .street-ripple { animation: nathalie-ripple 3.947s ease-out both; }
+.nathalie[data-phrase="2"] .street-ripple { animation: nathalie-ripple 2.96s ease-out .987s both; }
 @keyframes nathalie-ripple {
   0% { opacity: 0; scale: .5; }
-  20% { opacity: .45; }
+  20% { opacity: .3; }
   100% { opacity: 0; scale: 2.6; }
 }
 
@@ -150,9 +155,10 @@
   transform-origin: 50% 100%;
   background-repeat: no-repeat;
   background-size: 1600% 600%;
-  /* The chalk outline is drawn into the frames; a soft plum shadow keeps it off the pastels.
-     A thin fade at the sides softens arms that leave the video frame. */
-  filter: drop-shadow(0 0 7px rgba(90,61,120,.45));
+  /* The CapCut chalk outline is faded to a soft rim in the frame sheets themselves (about a third of
+     its strength), and a faint lavender glow settles it into the scene. A thin fade at the sides
+     softens arms that leave the video frame. */
+  filter: drop-shadow(0 0 10px rgba(205,184,255,.4));
   -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
   mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
 }
@@ -163,15 +169,25 @@
   .nathalie-dancer { height: min(77svh, 90vw * 16 / 9); }
 }
 
-.nathalie-message {
+/* The way back: always visible, from the first glow to the last frame. */
+.nathalie-close {
   position: absolute;
-  inset: calc(env(safe-area-inset-top, 0px) + 1.25rem) 1rem auto;
-  z-index: 1;
-  margin: 0;
-  text-align: center;
-  font: 400 clamp(1.17rem, 2.3vw, 1.42rem)/1.4 var(--font-body, serif);
-  text-shadow: 0 0 2px #FFF6FA, 0 0 .5rem #FFF6FA;
+  top: calc(env(safe-area-inset-top, 0px) + .9rem);
+  right: calc(env(safe-area-inset-right, 0px) + .9rem);
+  z-index: 5;
+  min-height: 44px;
+  padding: .45rem .85rem;
+  border: 1px solid rgba(90,61,120,.35);
+  border-radius: 2px;
+  background: rgba(255,246,250,.88);
+  color: #5A3D78;
+  font: 400 .8rem/1.2 var(--font-mono, monospace);
+  letter-spacing: .03em;
+  cursor: pointer;
 }
+.nathalie-close span { margin-inline-start: .35em; font-size: 1rem; }
+.nathalie-close:hover { background: #FFF6FA; border-color: #5A3D78; }
+.nathalie-close:focus-visible { outline: 2px solid #5A3D78; outline-offset: 2px; }
 
 .nathalie-ghost {
   position: absolute;
