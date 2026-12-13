@@ -88,6 +88,8 @@
       nextFrame = requestAnimationFrame(draw);
     };
 
+    let behind = [];   // the page behind the scene, made inert while it is open
+
     const end = () => {
       if (!active) return;
       active = false;
@@ -97,6 +99,7 @@
       scene.classList.add('is-leaving');
       setTimeout(() => {
         scene.remove();
+        behind.forEach(element => { element.inert = false; });
         field.focus({ preventScroll: true });
         try { field.setSelectionRange(...caret); } catch { /* some fields have no caret */ }
         scrollTo(...scrollPosition);
@@ -105,7 +108,16 @@
     };
 
     // Esc ends the scene without also leaving the Notebook's quiet-writing mode.
+    // Tab and Shift+Tab move only between the scene's own buttons.
     const onKey = event => {
+      if (event.key === 'Tab') {
+        event.preventDefault();
+        const buttons = [...scene.querySelectorAll('button:not([hidden])')];
+        const here = buttons.indexOf(document.activeElement);
+        const next = (here + (event.shiftKey ? -1 : 1) + buttons.length) % buttons.length;
+        buttons[next].focus();
+        return;
+      }
       if (event.key !== 'Escape') return;
       event.preventDefault();
       event.stopPropagation();
@@ -117,8 +129,29 @@
     audio.addEventListener('ended', end);
     audio.addEventListener('error', end);
     document.body.append(scene);
+    // Everything behind the scene is inert while it is open, so Tab stays inside it.
+    behind = [...document.body.children].filter(element => element !== scene && !element.inert);
+    behind.forEach(element => { element.inert = true; });
     // The close button holds focus, so Enter or Space also returns to the writing.
     scene.querySelector('.nathalie-close').focus({ preventScroll: true });
+
+    // With reduced motion: a still scene, and the music only if the visitor chooses it.
+    if (calm.matches) {
+      const playButton = scene.querySelector('.nathalie-play');
+      playButton.hidden = false;
+      playButton.addEventListener('click', event => {
+        event.stopPropagation();
+        playButton.hidden = true;
+        audio.play().catch(end);
+      });
+      loadFrames(sheets).then(() => {
+        if (!active) return;
+        scene.classList.add('is-playing');
+        status.textContent = 'A still scene. Play the music, or press Back to writing or Escape to return.';
+        draw();
+      }).catch(end);
+      return;
+    }
 
     // The typing is the gesture that lets the music play. Start it silently while the frames
     // decode, then rewind and begin together.
@@ -151,6 +184,8 @@
   document.addEventListener('keydown', event => {
     const field = event.target;
     if (played || event.key !== 'Enter' || !field.matches || !field.matches('#nb-search, #nb-title')) return;
-    if (word.test(typedIn(field))) play(field);
+    if (!word.test(typedIn(field))) return;
+    event.preventDefault();   // so the same Enter does not also press Back to writing
+    play(field);
   });
 })();

@@ -2,7 +2,14 @@
   const button = document.querySelector('.daisy-switch');
   const status = document.querySelector('.theme-status');
   if (!button) return;
+  // Load the light scene's curtain photograph only when the switch is approached or used.
+  const curtain = document.querySelector('.secret-background');
+  const readyCurtain = () => { if (curtain) curtain.classList.add('curtain-ready'); };
+  for (const type of ['pointerenter', 'focus', 'touchstart']) {
+    button.addEventListener(type, readyCurtain, { once: true, passive: true });
+  }
   button.addEventListener('click', () => {
+    readyCurtain();
     const sunny = document.body.classList.toggle('sunny-side');
     const mark = button.querySelector('.gammadion');
     if (mark && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {

@@ -109,7 +109,7 @@ kbd { font: 400 .68rem/1 var(--font-mono); border: 1px solid var(--border); bord
   .sd-two { grid-template-columns: 1fr; }
   .sd-ratings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sd-history li { grid-template-columns: 1fr; gap: 0; }
-  .sd-tabs { justify-content: flex-start; overflow-x: auto; flex-wrap: nowrap; }
+  .sd-tabs { justify-content: flex-start; } /* the tabs wrap onto a second row, so none start offscreen */
   .sd-tabs a { white-space: nowrap; padding-inline: .6rem; }
   .sd-face { font-size: 1.2rem; }
   kbd { display: none; }

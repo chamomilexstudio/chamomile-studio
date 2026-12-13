@@ -31,6 +31,9 @@
   opacity:0;transition:opacity .5s ease;
 }
 .sunny-side .secret-background {opacity:1}
+/* The curtain photograph loads only when a visitor reaches for the switch (home.js adds .curtain-ready),
+   so the dark scene does not download the light scene's background. */
+.secret-background:not(.curtain-ready) {background-image:none}
 .field-home .home-line [hidden] { display: none; }
 .field-home .home {
   display:grid;grid-template-columns:minmax(0,31rem);place-content:center;

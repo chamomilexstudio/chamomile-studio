@@ -169,12 +169,17 @@
   .nathalie-dancer { height: min(77svh, 90vw * 16 / 9); }
 }
 
-/* The way back: always visible, from the first glow to the last frame. */
-.nathalie-close {
+/* The way back, always visible from the first glow to the last frame; with reduced motion,
+   a Play the music button beside it, because the music then waits for the visitor. */
+.nathalie-controls {
   position: absolute;
   top: calc(env(safe-area-inset-top, 0px) + .9rem);
   right: calc(env(safe-area-inset-right, 0px) + .9rem);
   z-index: 5;
+  display: flex;
+  gap: .5rem;
+}
+.nathalie-controls button {
   min-height: 44px;
   padding: .45rem .85rem;
   border: 1px solid rgba(90,61,120,.35);
@@ -185,9 +190,10 @@
   letter-spacing: .03em;
   cursor: pointer;
 }
+.nathalie-controls [hidden] { display: none; }
 .nathalie-close span { margin-inline-start: .35em; font-size: 1rem; }
-.nathalie-close:hover { background: #FFF6FA; border-color: #5A3D78; }
-.nathalie-close:focus-visible { outline: 2px solid #5A3D78; outline-offset: 2px; }
+.nathalie-controls button:hover { background: #FFF6FA; border-color: #5A3D78; }
+.nathalie-controls button:focus-visible { outline: 2px solid #5A3D78; outline-offset: 2px; }
 
 .nathalie-ghost {
   position: absolute;
