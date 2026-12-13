@@ -22,8 +22,8 @@
   <link rel="stylesheet" href="notebook.css?v=2">
   <script src="mark-spin.js" defer></script>
   <script src="notebook.js?v=2" defer></script>
-  <link rel="stylesheet" href="nathalie.css?v=6">
-  <script src="nathalie.js?v=6" defer></script>
+  <link rel="stylesheet" href="nathalie.css?v=7">
+  <script src="nathalie.js?v=7" defer></script>
 </head>
 <body class="section-projects">
   <a class="skip" href="#content">Skip to content</a>
@@ -158,7 +158,10 @@
         <use class="street-sunburst" href="assets/images/web/party-street.svg#tea-sunburst"/>
         <use class="street-glow-first" href="assets/images/web/party-street.svg#glow-first"/>
         <use class="street-glow-all" href="assets/images/web/party-street.svg#glow-all"/>
-        <use class="street-puddle" href="assets/images/web/party-street.svg#puddle"/>
+        <!-- A rain puddle: it reflects the sky, then the lanterns, and turns to the checker tunnel in the dream. -->
+        <use href="assets/images/web/party-street.svg#puddle"/>
+        <use class="street-puddle-lights" href="assets/images/web/party-street.svg#puddle-lights"/>
+        <use class="street-puddle-tiles" href="assets/images/web/party-street.svg#puddle-tiles"/>
         <!-- The hypnotic turn: a spiral and a ripple of the mandala, centred on the middle lantern. -->
         <use class="street-spiral" href="assets/images/web/party-street.svg#spiral"/>
         <g class="street-ripple">
@@ -177,7 +180,10 @@
         <use class="street-steam" href="assets/images/web/party-street.svg#steam"/>
         <use class="street-petal" href="assets/images/web/party-street.svg#petal"/>
       </svg>
+      <!-- Clicking the dancer swaps in the original video, loaded only then. -->
+      <video class="nathalie-original" data-src="assets/media/nathalie-original.mp4?v=2" loop playsinline preload="none" aria-label="The original video of a friend in a white sweatshirt, dancing"></video>
       <div class="nathalie-dancer" role="img" aria-label="A friend in a white sweatshirt, dancing" data-frames="assets/images/editorial/home-dance-frames-1.webp?v=6 assets/images/editorial/home-dance-frames-2.webp?v=6"></div>
+      <button class="nathalie-swap" type="button" aria-pressed="false" aria-label="Show the original video"></button>
       <div class="nathalie-controls">
         <button class="nathalie-close" type="button">Back to writing <span aria-hidden="true">×</span></button>
       </div>

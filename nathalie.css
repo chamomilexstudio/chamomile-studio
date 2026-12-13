@@ -1,14 +1,16 @@
 /* The hidden dance in the Notebook (see nathalie.js). Loaded only by notebook.html.
    The song is about 121.6 BPM: a beat is .4935 s, a bar 1.974 s, a phrase (two bars) 3.947 s.
    nathalie.js sets data-phrase on .nathalie from the music's clock:
-   0  the dusk street; the Ромашка sign swings, the shop window catches the light,
-      and a soft pastel sunburst glows behind the tea-house window
-   1  the lanterns light one every two beats, the kettle's steam makes a face,
-      and the checker tunnel appears as paving stones reflected in a puddle
+   Always: the dusk court street after rain. Lamplight glows through the tea-house window as rays,
+      the mandala turns in its round window, and a rain puddle in the road reflects the sky.
+   0  arrival: the Ромашка sign swings and the shop window catches the light
+   1  the lanterns light one every two beats, and their colours appear in the puddle;
+      the kettle's steam briefly makes a face
    2  the dream turn: the middle lantern opens like an eye; a bar later a faint two-arm spiral
-      makes a slow quarter-turn around it and a mandala ripples out
-   3  the ripple settles, every window glows for a beat, stars come out, a petal skates along the kerb,
-      and the street dissolves back into the Notebook
+      turns around it, a mandala ripples out, and the paving in the puddle becomes the checker
+      tunnel, as if the street were looking back. The little ghost arrives.
+   3  it settles: the puddle is water again, every window glows for a beat, stars come out,
+      and a chamomile petal skates along the kerb
    Every change fades; nothing flashes. The scene only begins when the writer accepts the invitation. Colours are the pastel library's, with plum ink #5A3D78. */
 
 .nathalie {
@@ -24,24 +26,27 @@
 .nathalie:focus { outline: none; }
 .nathalie.is-leaving { opacity: 0; }
 
-/* First a butter-yellow glow gathers at the edge of the page, then the street fades in. */
+/* First a butter-yellow glow gathers at the edge of the page; once the street is in, it eases to a faint edge. */
 .nathalie::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: 4;
   pointer-events: none;
-  animation: nathalie-gather .8s ease-out forwards;
+  animation: nathalie-gather 2.6s ease-out forwards;
 }
 @keyframes nathalie-gather {
-  from { box-shadow: inset 0 0 0 0 rgba(255,240,166,0); }
-  to { box-shadow: inset 0 0 5rem 1.25rem rgba(255,240,166,.8); }
+  0% { box-shadow: inset 0 0 0 0 rgba(255,240,166,0); }
+  30% { box-shadow: inset 0 0 5rem 1.25rem rgba(255,240,166,.8); }
+  100% { box-shadow: inset 0 0 4rem .5rem rgba(255,240,166,.3); }
 }
-.nathalie :is(.nathalie-street, .nathalie-dancer, .nathalie-ghost) {
+.nathalie :is(.nathalie-street, .nathalie-dancer, .nathalie-ghost, .nathalie-swap) {
   opacity: 0;
   transition: opacity .9s ease;
 }
-.nathalie.is-playing :is(.nathalie-street, .nathalie-dancer, .nathalie-ghost) { opacity: 1; }
+.nathalie.is-playing :is(.nathalie-street, .nathalie-dancer, .nathalie-swap) { opacity: 1; }
+/* The little ghost is a spirit: it only arrives with the dream turn, and stays to the end. */
+.nathalie.is-playing:is([data-phrase="2"], [data-phrase="3"]) .nathalie-ghost { opacity: 1; }
 
 /* Film grain over everything, like film-grain-for-overlay.mp4 at Overlay 10-20%. */
 .nathalie::after {
@@ -77,7 +82,7 @@
 }
 .nathalie-street use { transform-box: view-box; }
 .nathalie-street :is(.street-dream, .street-stars, .street-sunburst, .street-glow-first, .street-glow-all,
-                     .street-puddle, .street-spiral, .street-ripple, .street-light, .street-eye,
+                     .street-puddle-lights, .street-puddle-tiles, .street-spiral, .street-ripple, .street-light, .street-eye,
                      .street-steam, .street-petal) {
   opacity: 0;
   transition: opacity .8s ease;
@@ -85,7 +90,7 @@
 
 /* Phrase 0 */
 .nathalie[data-phrase] .street-glow-first { opacity: .55; }
-.nathalie:is([data-phrase="0"], [data-phrase="1"], [data-phrase="2"]) .street-sunburst { opacity: 1; }
+.nathalie[data-phrase] .street-sunburst { opacity: 1; }
 .nathalie[data-phrase="0"] .street-sign {
   transform-origin: 515px 222px;
   animation: nathalie-swing 1.974s ease-in-out both;
@@ -94,8 +99,8 @@
   0% { rotate: 0deg; } 20% { rotate: 7deg; } 45% { rotate: -5deg; } 70% { rotate: 2.5deg; } 100% { rotate: 0deg; }
 }
 
-/* Phrase 1: the lanterns stay lit from here on, and the puddle stays */
-.nathalie:is([data-phrase="1"], [data-phrase="2"], [data-phrase="3"]) :is(.street-light, .street-puddle) { opacity: 1; }
+/* Phrase 1: the lanterns stay lit from here on, and their colours stay in the puddle */
+.nathalie:is([data-phrase="1"], [data-phrase="2"], [data-phrase="3"]) :is(.street-light, .street-puddle-lights) { opacity: 1; }
 .nathalie[data-phrase="1"] .street-light { animation: nathalie-on .35s ease-out both; }
 .nathalie[data-phrase="1"] .street-light-2 { animation-delay: .987s; }
 .nathalie[data-phrase="1"] .street-light-3 { animation-delay: 1.974s; }
@@ -107,7 +112,8 @@
   100% { opacity: 0; translate: 0 -24px; }
 }
 
-/* Phrase 2: the hypnotic turn */
+/* Phrase 2: the dream turn */
+.nathalie[data-phrase="2"] .street-puddle-tiles { opacity: 1; transition-duration: 1.4s; }
 .nathalie[data-phrase="2"] .street-dream { opacity: .65; transition-duration: 1.4s; }
 /* The lantern-eye leads: it opens first, on the downbeat ... */
 .street-eye { transform-box: fill-box; transform-origin: center; }
@@ -155,8 +161,8 @@
   transform-origin: 50% 100%;
   background-repeat: no-repeat;
   background-size: 1600% 600%;
-  /* The cutout from her original video. A faint lavender glow settles it into the scene, and a thin
-     fade at the sides softens arms that leave the video frame. */
+  /* Solid cutout frames, rebuilt from her original video (Dec 11); a faint lavender glow settles her
+     into the scene. A thin fade at the sides softens arms that leave the video frame. */
   filter: drop-shadow(0 0 10px rgba(205,184,255,.4));
   -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
   mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
@@ -229,7 +235,7 @@
     animation: none !important;
     transition: none !important;
   }
-  .nathalie::before { box-shadow: inset 0 0 5rem 1.25rem rgba(255,240,166,.8); }
+  .nathalie::before { box-shadow: inset 0 0 4rem .5rem rgba(255,240,166,.3); }
 }
 
 /* The invitation the word reveals: a small card with a butter glow, low on the page. */
@@ -267,3 +273,34 @@
 @keyframes nathalie-invite-in { from { opacity: 0; translate: -50% .75rem; } to { opacity: 1; translate: -50% 0; } }
 @media (prefers-reduced-motion: reduce) { .nathalie-invite { animation: none; } }
 
+/* The original video, in the dancer's place, framed like a photograph pasted into the street. */
+.nathalie-original,
+.nathalie-swap {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  height: min(72svh, 90vw * 16 / 9);
+  aspect-ratio: 9 / 16;
+  translate: -50% 0;
+}
+@media (max-aspect-ratio: 3/4) {
+  .nathalie-original, .nathalie-swap { height: min(77svh, 90vw * 16 / 9); }
+}
+.nathalie-original {
+  display: none;
+  object-fit: cover;
+  border: 6px solid #FFF6FA;
+  border-bottom: 0;
+  box-shadow: 0 0 18px rgba(90,61,120,.35);
+}
+.nathalie.is-original .nathalie-original { display: block; }
+.nathalie.is-original .nathalie-dancer { visibility: hidden; }
+/* An invisible button over the dancer, so the swap also works from the keyboard. */
+.nathalie-swap {
+  z-index: 2;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.nathalie-swap:focus-visible { outline: 2px solid #5A3D78; outline-offset: -4px; }

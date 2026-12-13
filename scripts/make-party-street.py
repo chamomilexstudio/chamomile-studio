@@ -64,7 +64,6 @@ w(f'''<defs>
   <radialGradient id="glow"><stop offset="0" stop-color="{BUTTER}" stop-opacity=".95"/><stop offset=".45" stop-color="{BUTTER}" stop-opacity=".45"/><stop offset="1" stop-color="{BUTTER}" stop-opacity="0"/></radialGradient>
   <radialGradient id="lamp"><stop offset="0" stop-color="#FF9A6B"/><stop offset="1" stop-color="#FF9A6B" stop-opacity="0"/></radialGradient>
   <clipPath id="tea-window"><rect x="1150" y="470" width="210" height="200"/></clipPath>
-  <clipPath id="puddle-clip"><ellipse cx="1150" cy="830" rx="190" ry="42"/></clipPath>
 </defs>''')
 
 # ---------------- backdrop ----------------
@@ -190,17 +189,35 @@ w(f'<g id="steam" fill="none" stroke="{LAV}" stroke-width="6" stroke-linecap="ro
   f'<text x="1362" y="440" font-family="system-ui, sans-serif" font-size="26" text-anchor="middle" fill="{PLUM}" stroke="{CREAM}" stroke-width="5" paint-order="stroke">(˶ᵔ ᵕ ᵔ˶)</text></g>')
 
 w('\n<!-- The hypnotic parts, from the pastel overlay library (fx.c and fx2.c), drawn here for the street. -->')
-# Phrase 1: a soft sunburst behind the tea-house window, like lamplight through paper (36 rays, fx.c effect 0)
+# From the start: warm lamplight through the tea-house window's paper, as rays (36 rays, fx.c effect 0)
 cx, cy = 1255, 590
 rays = []
 for k in range(36):
     a0, a1 = math.radians(k * 10 - 2.5), math.radians(k * 10 + 2.5)
-    col = [PINK, LAV, BLUE, MINT, BUTTER, PEACH][k % 6]
+    col = [BUTTER, PEACH][k % 2]
     rays.append(f'<path d="M{cx} {cy}L{cx + 400 * math.sin(a0):.0f} {cy - 400 * math.cos(a0):.0f}L{cx + 400 * math.sin(a1):.0f} {cy - 400 * math.cos(a1):.0f}Z" fill="{col}"/>')
-w(f'<g id="tea-sunburst"><g clip-path="url(#tea-window)" opacity=".5">{"".join(rays)}</g></g>')
+w(f'<g id="tea-sunburst"><g clip-path="url(#tea-window)" opacity=".55">{"".join(rays)}</g></g>')
 
-# Phrase 2: the checker tunnel as paving stones reflected in a puddle (fx.c effect 1, 24 sectors)
+# A rain puddle in the road (the street is still wet). It reflects the dusk sky from the start,
+# the lanterns once they are lit, and in the dream turn the paving stones in it turn into the checker
+# tunnel (fx.c effect 1, 24 sectors), as if the street were looking back. Three groups, layered.
 px, py = 1150, 830
+rnd = random.Random(8)
+edge = []
+for n in range(48):
+    t = 2 * math.pi * n / 48
+    wob = 1 + .035 * math.sin(2 * t + .7) + .025 * math.sin(5 * t + 2.1) + rnd.uniform(-.008, .008)
+    edge.append((px + 190 * wob * math.cos(t), py + 40 * wob * math.sin(t)))
+puddle_d = "M" + "L".join(f"{x:.1f} {y:.1f}" for x, y in edge) + "Z"
+s_defs = f'<clipPath id="puddle-clip"><path d="{puddle_d}"/></clipPath>'
+w(f'<defs><linearGradient id="puddle-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{PEACH}"/><stop offset=".5" stop-color="{PINK}"/><stop offset="1" stop-color="{LAV}"/></linearGradient>{s_defs}</defs>')
+w(f'<g id="puddle"><path d="{puddle_d}" fill="url(#puddle-sky)" fill-opacity=".5"/>'
+  f'<path d="{puddle_d}" fill="none" stroke="{CREAM}" stroke-opacity=".55" stroke-width="2"/>'
+  f'<path d="M{px - 120} {py - 18}h90M{px + 30} {py - 24}h60" stroke="{CREAM}" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/></g>')
+# soft, blurred reflections of the three lanterns
+glows = "".join(f'<radialGradient id="reflect-{n}"><stop offset="0" stop-color="{col}" stop-opacity=".85"/><stop offset="1" stop-color="{col}" stop-opacity="0"/></radialGradient>' for n, col in (("pink", PINK), ("peach", PEACH), ("mint", MINT)))
+lights = "".join(f'<ellipse cx="{px + dx}" cy="{py + 4}" rx="26" ry="34" fill="url(#reflect-{n})"/>' for dx, n in ((-110, "pink"), (0, "peach"), (110, "mint")))
+w(f'<g id="puddle-lights"><defs>{glows}</defs><g clip-path="url(#puddle-clip)">{lights}</g></g>')
 tiles = []
 for ring in range(9):
     r0, r1 = 8 + ring * ring * 3.2, 8 + (ring + 1) ** 2 * 3.2
@@ -210,9 +227,7 @@ for ring in range(9):
         pts = [(r0, a0), (r1, a0), (r1, a1), (r0, a1)]
         d = "M" + "L".join(f"{px + r * math.cos(a):.1f} {py + r * math.sin(a) * .22:.1f}" for r, a in pts) + "Z"
         tiles.append(f'<path d="{d}"/>')
-w(f'<g id="puddle"><ellipse cx="{px}" cy="{py}" rx="190" ry="42" fill="{LAV}" fill-opacity=".35"/>'
-  f'<g clip-path="url(#puddle-clip)" fill="{PINK}" fill-opacity=".7">{"".join(tiles)}</g>'
-  f'<ellipse cx="{px}" cy="{py}" rx="190" ry="42" fill="none" stroke="{CREAM}" stroke-opacity=".6" stroke-width="2"/></g>')
+w(f'<g id="puddle-tiles"><g clip-path="url(#puddle-clip)" fill="{PLUM}" fill-opacity=".55">{"".join(tiles)}</g></g>')
 
 # Phrase 3: the hypnotic turn. A two-arm spiral (fx.c effect 2) centred on the middle lantern,
 # and the lantern opening like an eye (fx2.c effect 0).
