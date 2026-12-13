@@ -1,14 +1,17 @@
 /* A hidden dance in the Notebook, after Eilene's idea (Dec 2026).
-   Typing the word "nathalie" (then a space, punctuation or Enter) in the Search box, an entry's title or its body plays a
-   16-second scene over the page, once per visit: a dusk street that turns dreamlike, with my friend
-   dancing to the music. Nothing is saved or sent; the word stays only where it was typed.
-   The "Back to writing" button, a click anywhere or Esc ends it early, and the writer goes back to the same field and cursor.
+   Typing the word "nathalie" in the Search box, an entry's title or its body reveals a small invitation
+   as the final "e" lands. Only if the writer chooses Play does the 16-second scene begin, once per visit:
+   a dusk street that turns dreamlike, with my friend dancing to the music. Nothing is saved or sent;
+   the word stays only where it was typed. "Not now", "Back to writing", a click anywhere or Esc returns
+   the writer to the same field and cursor. During the scene, clicking the dancer swaps in her original
+   video with its own sound (assets/media/nathalie-original.mp4, loaded only then); clicking again swaps back.
 
    Markup: the <template id="nathalie"> at the end of notebook.html. Styles: nathalie.css.
    Street drawing: assets/images/web/party-street.svg (made by scripts/make-party-street.py). */
 (() => {
   const template = document.getElementById('nathalie');
-  if (!template) return;
+  const inviteTemplate = document.getElementById('nathalie-invite');
+  if (!template || !inviteTemplate) return;
 
   const fields = '#nb-search, #nb-title, #nb-body';
   const word = /(^|[^\p{L}])nathalie$/iu;   // the word, right before the caret
@@ -23,6 +26,7 @@
   let framesReady;      // decoded frame sheets, shared between preparing and playing
   let keepSheets;       // keeps the decoded images in memory
   let bloom;
+  let invitation;     // the open invitation, if any
 
   const sheetsOf = scene => scene.querySelector('.nathalie-dancer').dataset.frames.trim().split(/\s+/);
 
@@ -64,6 +68,8 @@
     const dancer = scene.querySelector('.nathalie-dancer');
     const audio = scene.querySelector('audio');
     const status = scene.querySelector('.nathalie-status');
+    const original = scene.querySelector('.nathalie-original');
+    const swap = scene.querySelector('.nathalie-swap');
     const sheets = sheetsOf(scene);
     let active = true;
     let frame = -1;
@@ -95,6 +101,7 @@
       active = false;
       cancelAnimationFrame(nextFrame);
       audio.pause();
+      original.pause();
       document.removeEventListener('keydown', onKey, true);
       scene.classList.add('is-leaving');
       setTimeout(() => {
@@ -124,6 +131,23 @@
       end();
     };
 
+    // Clicking the dancer swaps in her original video with its own sound; the music goes quiet but keeps
+    // running, so the scene stays in time. Clicking again swaps back and the music returns.
+    swap.addEventListener('click', event => {
+      event.stopPropagation();
+      const showing = scene.classList.toggle('is-original');
+      swap.setAttribute('aria-pressed', String(showing));
+      swap.setAttribute('aria-label', showing ? 'Show the cutout again' : 'Show the original video');
+      audio.muted = showing;
+      if (!showing) { original.pause(); return; }
+      if (!original.getAttribute('src')) original.src = original.dataset.src;
+      // Start playing inside the click itself, so phones allow the sound; line it up with the music
+      // as soon as its length is known.
+      const lineUp = () => { if (!calm.matches) original.currentTime = audio.currentTime % original.duration; };
+      if (original.readyState >= 1) lineUp(); else original.addEventListener('loadedmetadata', lineUp, { once: true });
+      original.play().catch(() => {});
+    });
+
     document.addEventListener('keydown', onKey, true);
     scene.addEventListener('click', end);
     audio.addEventListener('ended', end);
@@ -135,19 +159,12 @@
     // The close button holds focus, so Enter or Space also returns to the writing.
     scene.querySelector('.nathalie-close').focus({ preventScroll: true });
 
-    // With reduced motion: a still scene, and the music only if the visitor chooses it.
+    // With reduced motion the picture stays still: the dancer's first frame and the last phrase.
     if (calm.matches) {
-      const playButton = scene.querySelector('.nathalie-play');
-      playButton.hidden = false;
-      playButton.addEventListener('click', event => {
-        event.stopPropagation();
-        playButton.hidden = true;
-        audio.play().catch(end);
-      });
-      loadFrames(sheets).then(() => {
+      Promise.all([audio.play(), loadFrames(sheets)]).then(() => {
         if (!active) return;
         scene.classList.add('is-playing');
-        status.textContent = 'A still scene. Play the music, or press Back to writing or Escape to return.';
+        status.textContent = 'A still scene with music. Press Back to writing or Escape to return.';
         draw();
       }).catch(end);
       return;
@@ -169,23 +186,54 @@
     });
   };
 
+  // The word reveals an invitation; the writer decides whether to leave their writing for a moment.
+  const invite = field => {
+    if (invitation) return;
+    const caret = [field.selectionStart, field.selectionEnd];
+    invitation = inviteTemplate.content.firstElementChild.cloneNode(true);
+    const [playButton, laterButton] = invitation.querySelectorAll('button');
+    const close = choice => {
+      document.removeEventListener('keydown', onKey, true);
+      invitation.remove();
+      invitation = undefined;
+      if (choice === 'play') { play(field); return; }
+      field.focus({ preventScroll: true });
+      try { field.setSelectionRange(...caret); } catch { /* some fields have no caret */ }
+    };
+    const shownAt = performance.now();
+    const onKey = event => {
+      // An Enter straight after the word is a new line, not a choice.
+      if (event.key === 'Enter' && performance.now() - shownAt < 700) { close('later'); return; }
+      // Carrying on typing means "not now": the invitation closes and the keystroke lands in the
+      // writing as usual. Only Enter or a click on Play starts the scene.
+      if (event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey || event.key === 'Backspace') {
+        close('later');
+        return;
+      }
+      if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); close('later'); }
+      if (event.key === 'Tab') {
+        event.preventDefault();
+        (document.activeElement === playButton ? laterButton : playButton).focus();
+      }
+    };
+    playButton.addEventListener('click', () => close('play'));
+    laterButton.addEventListener('click', () => close('later'));
+    document.addEventListener('keydown', onKey, true);
+    document.body.append(invitation);
+    playButton.focus({ preventScroll: true });
+    loadFrames(sheetsOf(template.content)).catch(() => {});
+  };
+
   const typedIn = field => field.value.slice(0, field.selectionStart ?? field.value.length);
 
-  // The word counts once it is finished: followed by a space, punctuation or a new line ...
+  // The invitation appears as the final "e" is typed. Carrying on typing simply closes it again.
   document.addEventListener('input', event => {
     removeBloom();
     const field = event.target;
     if (played || !field.matches || !field.matches(fields)) return;
+    if (event.inputType && !event.inputType.startsWith('insert')) return;   // not on deleting back to the word
     const typed = typedIn(field);
     if (/nath$/i.test(typed)) loadFrames(sheetsOf(template.content)).catch(() => {});
-    if (/[^\p{L}]$/u.test(typed) && word.test(typed.slice(0, -1))) play(field);
-  });
-  // ... or by Enter in the Search box or the title, where Enter adds nothing.
-  document.addEventListener('keydown', event => {
-    const field = event.target;
-    if (played || event.key !== 'Enter' || !field.matches || !field.matches('#nb-search, #nb-title')) return;
-    if (!word.test(typedIn(field))) return;
-    event.preventDefault();   // so the same Enter does not also press Back to writing
-    play(field);
+    if (word.test(typed)) invite(field);
   });
 })();

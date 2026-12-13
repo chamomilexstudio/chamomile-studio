@@ -9,7 +9,7 @@
       makes a slow quarter-turn around it and a mandala ripples out
    3  the ripple settles, every window glows for a beat, stars come out, a petal skates along the kerb,
       and the street dissolves back into the Notebook
-   Every change fades; nothing flashes. Colours are the pastel library's, with plum ink #5A3D78. */
+   Every change fades; nothing flashes. The scene only begins when the writer accepts the invitation. Colours are the pastel library's, with plum ink #5A3D78. */
 
 .nathalie {
   position: fixed;
@@ -37,11 +37,11 @@
   from { box-shadow: inset 0 0 0 0 rgba(255,240,166,0); }
   to { box-shadow: inset 0 0 5rem 1.25rem rgba(255,240,166,.8); }
 }
-.nathalie :is(.nathalie-street, .nathalie-dancer, .nathalie-ghost) {
+.nathalie :is(.nathalie-street, .nathalie-dancer, .nathalie-ghost, .nathalie-swap) {
   opacity: 0;
   transition: opacity .9s ease;
 }
-.nathalie.is-playing :is(.nathalie-street, .nathalie-dancer, .nathalie-ghost) { opacity: 1; }
+.nathalie.is-playing :is(.nathalie-street, .nathalie-dancer, .nathalie-ghost, .nathalie-swap) { opacity: 1; }
 
 /* Film grain over everything, like film-grain-for-overlay.mp4 at Overlay 10-20%. */
 .nathalie::after {
@@ -169,8 +169,7 @@
   .nathalie-dancer { height: min(77svh, 90vw * 16 / 9); }
 }
 
-/* The way back, always visible from the first glow to the last frame; with reduced motion,
-   a Play the music button beside it, because the music then waits for the visitor. */
+/* The way back, always visible from the first glow to the last frame. */
 .nathalie-controls {
   position: absolute;
   top: calc(env(safe-area-inset-top, 0px) + .9rem);
@@ -233,3 +232,70 @@
   }
   .nathalie::before { box-shadow: inset 0 0 5rem 1.25rem rgba(255,240,166,.8); }
 }
+
+/* The invitation the word reveals: a small card with a butter glow, low on the page. */
+.nathalie-invite {
+  position: fixed;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 1.5rem);
+  z-index: 100;
+  translate: -50% 0;
+  width: min(22rem, calc(100vw - 2rem));
+  padding: .9rem 1.1rem;
+  border: 1px solid rgba(90,61,120,.3);
+  border-radius: 2px;
+  background: #FFF6FA;
+  color: #5A3D78;
+  box-shadow: 0 0 2.5rem .5rem rgba(255,240,166,.75);
+  text-align: center;
+  animation: nathalie-invite-in .6s ease-out both;
+}
+.nathalie-invite p { margin: 0; font-size: 1rem; line-height: 1.4; }
+.nathalie-invite-buttons { display: flex; justify-content: center; gap: .5rem; margin-top: .7rem !important; }
+.nathalie-invite button {
+  min-height: 44px;
+  padding: .45rem 1rem;
+  border: 1px solid rgba(90,61,120,.35);
+  border-radius: 2px;
+  background: transparent;
+  color: #5A3D78;
+  font: 400 .8rem/1.2 var(--font-mono, monospace);
+  letter-spacing: .03em;
+  cursor: pointer;
+}
+.nathalie-invite button:first-child { background: #5A3D78; color: #FFF6FA; }
+.nathalie-invite button:focus-visible { outline: 2px solid #5A3D78; outline-offset: 2px; }
+@keyframes nathalie-invite-in { from { opacity: 0; translate: -50% .75rem; } to { opacity: 1; translate: -50% 0; } }
+@media (prefers-reduced-motion: reduce) { .nathalie-invite { animation: none; } }
+
+/* The original video, in the dancer's place, framed like a photograph pasted into the street. */
+.nathalie-original,
+.nathalie-swap {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  height: min(72svh, 90vw * 16 / 9);
+  aspect-ratio: 9 / 16;
+  translate: -50% 0;
+}
+@media (max-aspect-ratio: 3/4) {
+  .nathalie-original, .nathalie-swap { height: min(77svh, 90vw * 16 / 9); }
+}
+.nathalie-original {
+  display: none;
+  object-fit: cover;
+  border: 6px solid #FFF6FA;
+  border-bottom: 0;
+  box-shadow: 0 0 18px rgba(90,61,120,.35);
+}
+.nathalie.is-original .nathalie-original { display: block; }
+.nathalie.is-original .nathalie-dancer { visibility: hidden; }
+/* An invisible button over the dancer, so the swap also works from the keyboard. */
+.nathalie-swap {
+  z-index: 2;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.nathalie-swap:focus-visible { outline: 2px solid #5A3D78; outline-offset: -4px; }
