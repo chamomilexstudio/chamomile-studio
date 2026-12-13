@@ -1,4 +1,4 @@
-/* The pastel wash shows through the black areas of the Screen-blended flowers. */
+/* The dance is shown directly over the Notebook. */
 .nathalie {
   position: fixed;
   inset: 0;
@@ -6,66 +6,14 @@
   display: grid;
   place-items: center;
   overflow: hidden;
-  background: #CDB8FF;
+  background: transparent;
   color: #5A3D78;
   transition: opacity .9s ease;
 }
 .nathalie:focus { outline: none; }
 .nathalie.is-leaving { opacity: 0; }
 
-.nathalie-hypno {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  isolation: isolate;
-  background: radial-gradient(ellipse at 48% 49%, #FFF0A6 0%, transparent 62%),
-              linear-gradient(145deg, #FFB3D1, #CDB8FF 52%, #A9DDFF);
-}
-/* Black is neutral under Screen blending, so the wash remains visible. */
-.nathalie-hypno video {
-  display: block;
-  mix-blend-mode: screen;
-  pointer-events: none;
-}
-/* Both cover layers use the same center as the foreground eye. */
-.nathalie-swirl,
-.nathalie-flowers {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-}
-.nathalie-hypno .nathalie-swirl {
-  z-index: 0;
-  mix-blend-mode: soft-light;
-  opacity: .34;
-}
-.nathalie-flowers {
-  z-index: 1;
-  opacity: .72;
-}
-.nathalie-gaze {
-  position: absolute;
-  z-index: 2;
-  inset: 0;
-  margin: auto;
-  width: min(112vw, 132vh, 78rem);
-  width: min(112vw, 132dvh, 78rem);
-  height: min(112vw, 132vh, 78rem);
-  height: min(112vw, 132dvh, 78rem);
-}
-.nathalie-eye {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: .74;
-}
-
-/* All media fits the viewport at its source ratio. The wash fills any extra space. */
+/* Keep the full source frame visible at every viewport size. */
 .nathalie-dancer,
 .nathalie-original,
 .nathalie-swap {
@@ -162,5 +110,4 @@
     animation: none !important;
     transition: none !important;
   }
-  .nathalie-hypno video { display: none; }
 }

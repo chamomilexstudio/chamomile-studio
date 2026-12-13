@@ -55,7 +55,6 @@
     const scrollPosition = [scrollX, scrollY];
     const scene = template.content.firstElementChild.cloneNode(true);
     const dancer = scene.querySelector('.nathalie-dancer');
-    const backgroundVideos = scene.querySelectorAll('.nathalie-hypno video');
     const audio = scene.querySelector('audio');
     const status = scene.querySelector('.nathalie-status');
     const original = scene.querySelector('.nathalie-original');
@@ -93,7 +92,6 @@
       cancelAnimationFrame(nextFrame);
       audio.pause();
       original.pause();
-      backgroundVideos.forEach(video => video.pause());
       document.removeEventListener('keydown', onKey, true);
       scene.classList.add('is-leaving');
       setTimeout(() => {
@@ -126,6 +124,7 @@
     const setSound = () => {
       const showingOriginal = scene.classList.contains('is-original');
       audio.muted = !soundEnabled || showingOriginal;
+      original.muted = !soundEnabled || !showingOriginal;
       sound.textContent = soundEnabled ? 'Mute sound' : 'Play sound';
     };
 
@@ -133,8 +132,11 @@
       event.stopPropagation();
       soundEnabled = !soundEnabled;
       setSound();
-      if (!soundEnabled || !audio.paused) return;
-      audio.play().then(() => {
+      const showingOriginal = scene.classList.contains('is-original');
+      const media = showingOriginal ? original : audio;
+      if (!soundEnabled || !media.paused) return;
+      media.play().then(() => {
+        if (!active || showingOriginal || scene.classList.contains('is-original')) return;
         cancelAnimationFrame(nextFrame);
         draw();
       }).catch(() => {
@@ -149,7 +151,6 @@
       swap.setAttribute('aria-pressed', 'false');
       swap.setAttribute('aria-label', 'Show the original video');
       original.pause();
-      sound.disabled = false;
       setSound();
       if (!calm.matches || soundEnabled) {
         audio.play().then(() => {
@@ -168,7 +169,7 @@
       scene.classList.add('is-original');
       swap.setAttribute('aria-pressed', 'true');
       swap.setAttribute('aria-label', 'Show the cutout again');
-      sound.disabled = true;
+      setSound();
       audio.pause();
       cancelAnimationFrame(nextFrame);
       if (!original.getAttribute('src')) original.src = original.dataset.src;
@@ -185,12 +186,6 @@
     audio.addEventListener('ended', end);
     audio.addEventListener('error', end);
     document.body.append(scene);
-    if (!calm.matches) {
-      backgroundVideos.forEach(video => {
-        video.src = video.dataset.src;
-        video.play().catch(() => {});
-      });
-    }
     // Everything behind the scene is inert while it is open, so Tab stays inside it.
     behind = [...document.body.children].filter(element => element !== scene && !element.inert);
     behind.forEach(element => { element.inert = true; });
