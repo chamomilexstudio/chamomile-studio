@@ -1,0 +1,155 @@
+/* A hidden dance in the Notebook, after Eilene's idea (Dec 2026).
+   Typing the word "nathalie" (then a space, punctuation or Enter) in the Search box, an entry's title or its body plays a
+   16-second scene over the page, once per visit: a dusk street that turns dreamlike, with my friend
+   dancing to the music. Nothing is saved or sent; the word stays only where it was typed.
+   A click or Esc ends it early, and the writer goes back to the same field and cursor.
+
+   Markup: the <template id="nathalie"> at the end of notebook.html. Styles: nathalie.css.
+   Street drawing: assets/images/web/party-street.svg (made by scripts/make-party-street.py). */
+(() => {
+  const template = document.getElementById('nathalie');
+  if (!template) return;
+
+  const fields = '#nb-search, #nb-title, #nb-body';
+  const word = /(^|[^\p{L}])nathalie$/iu;   // the word, right before the caret
+  const phraseLength = 4 * 2 * 60 / 121.6;  // two bars of the song (about 121.6 BPM), in seconds
+  const framesPerSecond = 20;
+  const frameCount = 172;                    // 16 columns x 6 rows on each of two sheets
+  const columns = 16;
+  const rows = 6;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+
+  let played = false;   // once per visit
+  let framesReady;      // decoded frame sheets, shared between preparing and playing
+  let keepSheets;       // keeps the decoded images in memory
+  let bloom;
+
+  const sheetsOf = scene => scene.querySelector('.nathalie-dancer').dataset.frames.trim().split(/\s+/);
+
+  // Decode both frame sheets before the dance starts, so switching between them never flickers.
+  const loadFrames = sources => {
+    if (!framesReady) {
+      framesReady = Promise.all(sources.map(src => {
+        const sheet = new Image();
+        sheet.src = src;
+        return sheet.decode().then(() => sheet);
+      })).then(sheets => { keepSheets = sheets; }).catch(error => {
+        framesReady = undefined;
+        throw error;
+      });
+    }
+    return framesReady;
+  };
+
+  const removeBloom = () => { if (bloom) { bloom.remove(); bloom = undefined; } };
+
+  // A small chamomile bloom in the margin beside the field, until the writer types again.
+  const leaveBloom = field => {
+    removeBloom();
+    const box = field.getBoundingClientRect();
+    bloom = document.createElement('span');
+    bloom.className = 'nathalie-bloom';
+    bloom.textContent = '✿';
+    bloom.setAttribute('aria-hidden', 'true');
+    bloom.style.top = `${box.top + scrollY + 4}px`;
+    bloom.style.left = `${Math.max(4, box.left + scrollX - 22)}px`;
+    document.body.append(bloom);
+  };
+
+  const play = field => {
+    played = true;
+    const caret = [field.selectionStart, field.selectionEnd];
+    const scrollPosition = [scrollX, scrollY];
+    const scene = template.content.firstElementChild.cloneNode(true);
+    const dancer = scene.querySelector('.nathalie-dancer');
+    const audio = scene.querySelector('audio');
+    const status = scene.querySelector('.nathalie-status');
+    const sheets = sheetsOf(scene);
+    let active = true;
+    let frame = -1;
+    let sheet = -1;
+    let phrase = -1;
+    let nextFrame;
+
+    const draw = () => {
+      if (!active) return;
+      const time = audio.currentTime;
+      const now = calm.matches ? 0 : Math.floor(time * framesPerSecond) % frameCount;
+      if (now !== frame) {
+        const onSheet = Math.floor(now / (columns * rows));
+        if (onSheet !== sheet) { dancer.style.backgroundImage = `url("${sheets[onSheet]}")`; sheet = onSheet; }
+        const cell = now % (columns * rows);
+        dancer.style.backgroundPosition =
+          `${100 * (cell % columns) / (columns - 1)}% ${100 * Math.floor(cell / columns) / (rows - 1)}%`;
+        frame = now;
+      }
+      const nextPhrase = calm.matches ? 3 : Math.min(3, Math.floor(time / phraseLength));
+      if (nextPhrase !== phrase) { scene.dataset.phrase = nextPhrase; phrase = nextPhrase; }
+      nextFrame = requestAnimationFrame(draw);
+    };
+
+    const end = () => {
+      if (!active) return;
+      active = false;
+      cancelAnimationFrame(nextFrame);
+      audio.pause();
+      document.removeEventListener('keydown', onKey, true);
+      scene.classList.add('is-leaving');
+      setTimeout(() => {
+        scene.remove();
+        field.focus({ preventScroll: true });
+        try { field.setSelectionRange(...caret); } catch { /* some fields have no caret */ }
+        scrollTo(...scrollPosition);
+        leaveBloom(field);
+      }, calm.matches ? 0 : 900);
+    };
+
+    // Esc ends the scene without also leaving the Notebook's quiet-writing mode.
+    const onKey = event => {
+      if (event.key !== 'Escape') return;
+      event.preventDefault();
+      event.stopPropagation();
+      end();
+    };
+
+    document.addEventListener('keydown', onKey, true);
+    scene.addEventListener('click', end);
+    audio.addEventListener('ended', end);
+    audio.addEventListener('error', end);
+    document.body.append(scene);
+    scene.focus({ preventScroll: true });
+
+    // The typing is the gesture that lets the music play. Start it silently while the frames
+    // decode, then rewind and begin together.
+    audio.muted = true;
+    Promise.all([audio.play(), loadFrames(sheets)]).then(() => {
+      if (!active) return;
+      audio.currentTime = 0;
+      audio.muted = false;
+      scene.classList.add('is-playing');
+      status.textContent = 'A little dance. Click anywhere or press Escape to go back to your writing.';
+      draw();
+    }).catch(error => {
+      console.warn('The dance could not start:', error.name, error.message);
+      end();
+    });
+  };
+
+  const typedIn = field => field.value.slice(0, field.selectionStart ?? field.value.length);
+
+  // The word counts once it is finished: followed by a space, punctuation or a new line ...
+  document.addEventListener('input', event => {
+    removeBloom();
+    const field = event.target;
+    if (played || !field.matches || !field.matches(fields)) return;
+    const typed = typedIn(field);
+    if (/nath$/i.test(typed)) loadFrames(sheetsOf(template.content)).catch(() => {});
+    if (/[^\p{L}]$/u.test(typed) && word.test(typed.slice(0, -1))) play(field);
+  });
+  // ... or by Enter in the Search box or the title, where Enter adds nothing.
+  document.addEventListener('keydown', event => {
+    const field = event.target;
+    if (played || event.key !== 'Enter' || !field.matches || !field.matches('#nb-search, #nb-title')) return;
+    if (word.test(typedIn(field))) play(field);
+  });
+})();

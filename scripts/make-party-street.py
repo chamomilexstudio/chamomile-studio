@@ -46,7 +46,7 @@ w = out.append
 w('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">')
 w(f'''<!-- The party scene's dusk street, after Eilene's idea (Dec 2026): a little street where the shops
      wake up while Nathalie dances. Made by scripts/make-party-street.py; change it there and run it again, or edit here by hand.
-     "sky" and "backdrop" never move. Every other top-level group has an id that index.html places with <use>
+     "sky" and "backdrop" never move; "sky-dream" darkens the sky for the hypnotic phrase. Every other top-level group has an id that index.html places with <use>
      and home-party-lite.css animates by phrase. Coordinates: 1600 x 900, street level at y 760.
      Palette: the pastel library, with plum ink {PLUM} and night plum {NIGHT}. -->''')
 w(f'''<defs>
@@ -54,15 +54,16 @@ w(f'''<defs>
     <stop offset="0" stop-color="{LAV}"/><stop offset=".5" stop-color="{PINK}"/>
     <stop offset=".68" stop-color="{PEACH}"/><stop offset=".8" stop-color="{BUTTER}"/>
   </linearGradient>
-  <linearGradient id="sky-blue" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#8FB8E8"/><stop offset=".75" stop-color="{BLUE}"/>
+  <linearGradient id="sky-dream" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#6E4F9E"/><stop offset=".55" stop-color="#B58BD8"/><stop offset=".8" stop-color="{PINK}"/>
   </linearGradient>
   <linearGradient id="street" x1="0" y1="0" x2="0" y2="1">
     <stop offset="0" stop-color="{PLUM}"/><stop offset="1" stop-color="{NIGHT}"/>
   </linearGradient>
   <radialGradient id="glow"><stop offset="0" stop-color="{BUTTER}" stop-opacity=".95"/><stop offset=".45" stop-color="{BUTTER}" stop-opacity=".45"/><stop offset="1" stop-color="{BUTTER}" stop-opacity="0"/></radialGradient>
   <radialGradient id="lamp"><stop offset="0" stop-color="#FF9A6B"/><stop offset="1" stop-color="#FF9A6B" stop-opacity="0"/></radialGradient>
-  <clipPath id="windshield"><path d="M150 690L205 640H330L372 690Z"/></clipPath>
+  <clipPath id="tea-window"><rect x="1150" y="470" width="210" height="200"/></clipPath>
+  <clipPath id="puddle-clip"><ellipse cx="1150" cy="830" rx="190" ry="42"/></clipPath>
 </defs>''')
 
 # ---------------- backdrop ----------------
@@ -119,7 +120,7 @@ w(f'  <rect x="1392" y="470" width="128" height="290" fill="#E9DDF6"/>')
 w(f'  <path d="M1392 470h62v86h-62ZM1458 470h62v86h-62Z" fill="{LAV}"/>')
 w(f'  <g font-family="{CJK}" font-size="34" text-anchor="middle" fill="{PLUM}" stroke="none"><text x="1423" y="526">花</text><text x="1489" y="526">茶</text></g>')
 # car on the left of the street
-w('  <!-- A parked car; rain runs over its windshield in the third phrase (#rain) -->')
+w('  <!-- A parked car -->')
 w(f'  <path d="M70 760V712q0-20 22-22H150L205 640H330L372 690H430q22 2 22 22V760Z" fill="{BLUE}"/>')
 w(f'  <path d="M150 690L205 640H330L372 690Z" fill="{CREAM}" fill-opacity=".6"/>')
 w(f'  <path d="M262 640V690"/>')
@@ -156,16 +157,50 @@ w(f'<g id="steam" fill="none" stroke="{LAV}" stroke-width="6" stroke-linecap="ro
   f'<path d="M1356 600q-14-22 6-40t-4-44q-18-22 4-44"/>'
   f'<text x="1362" y="440" font-family="system-ui, sans-serif" font-size="26" text-anchor="middle" fill="{PLUM}" stroke="{CREAM}" stroke-width="5" paint-order="stroke">(˶ᵔ ᵕ ᵔ˶)</text></g>')
 
-w('\n<!-- Phrase 3: the street goes baby blue and rain runs over the windshield -->')
-w('<rect id="sky-rain" width="1600" height="760" fill="url(#sky-blue)"/>')
-rnd = random.Random(11)
-streaks = "".join(f'<path d="M{rnd.uniform(140, 380):.0f} {rnd.uniform(560, 690):.0f}l-8 26"/>' for _ in range(26))
-w(f'<g id="rain" stroke="{CREAM}" stroke-width="2.5" stroke-linecap="round" opacity=".9">'
-  f'<g clip-path="url(#windshield)">{streaks}</g></g>')
-rnd = random.Random(5)
-w(f'<g id="drizzle" stroke="{CREAM}" stroke-width="2" stroke-linecap="round" opacity=".55">'
-  + "".join(f'<path d="M{rnd.uniform(0, 1600):.0f} {rnd.uniform(-60, 760):.0f}l-10 34"/>' for _ in range(70)) + '</g>')
+w('\n<!-- The hypnotic parts, from the pastel overlay library (fx.c and fx2.c), drawn here for the street. -->')
+# Phrase 1: a soft sunburst behind the tea-house window, like lamplight through paper (36 rays, fx.c effect 0)
+cx, cy = 1255, 590
+rays = []
+for k in range(36):
+    a0, a1 = math.radians(k * 10 - 2.5), math.radians(k * 10 + 2.5)
+    col = [PINK, LAV, BLUE, MINT, BUTTER, PEACH][k % 6]
+    rays.append(f'<path d="M{cx} {cy}L{cx + 400 * math.sin(a0):.0f} {cy - 400 * math.cos(a0):.0f}L{cx + 400 * math.sin(a1):.0f} {cy - 400 * math.cos(a1):.0f}Z" fill="{col}"/>')
+w(f'<g id="tea-sunburst"><g clip-path="url(#tea-window)" opacity=".5">{"".join(rays)}</g></g>')
 
+# Phrase 2: the checker tunnel as paving stones reflected in a puddle (fx.c effect 1, 24 sectors)
+px, py = 1150, 830
+tiles = []
+for ring in range(9):
+    r0, r1 = 8 + ring * ring * 3.2, 8 + (ring + 1) ** 2 * 3.2
+    for k in range(24):
+        if (k + ring) % 2: continue
+        a0, a1 = math.radians(k * 15), math.radians(k * 15 + 15)
+        pts = [(r0, a0), (r1, a0), (r1, a1), (r0, a1)]
+        d = "M" + "L".join(f"{px + r * math.cos(a):.1f} {py + r * math.sin(a) * .22:.1f}" for r, a in pts) + "Z"
+        tiles.append(f'<path d="{d}"/>')
+w(f'<g id="puddle"><ellipse cx="{px}" cy="{py}" rx="190" ry="42" fill="{LAV}" fill-opacity=".35"/>'
+  f'<g clip-path="url(#puddle-clip)" fill="{PINK}" fill-opacity=".7">{"".join(tiles)}</g>'
+  f'<ellipse cx="{px}" cy="{py}" rx="190" ry="42" fill="none" stroke="{CREAM}" stroke-opacity=".6" stroke-width="2"/></g>')
+
+# Phrase 3: the hypnotic turn. A two-arm spiral (fx.c effect 2) centred on the middle lantern,
+# and the lantern opening like an eye (fx2.c effect 0).
+ex, ey = 820, 195
+arm = []
+for n in range(0, 181):
+    t = n / 180 * 4 * math.pi
+    r = 6 + t * 46
+    arm.append(f"{ex + r * math.cos(t):.1f} {ey + r * math.sin(t):.1f}")
+arm_d = "M" + "L".join(arm)
+w(f'<g id="spiral" fill="none" stroke-width="34" stroke-linecap="round">'
+  f'<path d="{arm_d}" stroke="{PINK}"/>'
+  f'<path d="{arm_d}" stroke="{LAV}" transform="rotate(180 {ex} {ey})"/></g>')
+lashes = "".join(f'<path d="M{ex + 30 * math.cos(math.radians(a)):.1f} {ey - 13 * math.sin(math.radians(a)):.1f}l{7 * math.cos(math.radians(a)):.1f} {-9 * math.sin(math.radians(a)) - 2:.1f}"/>' for a in (25, 55, 90, 125, 155))
+w(f'<g id="eye" stroke="{PLUM}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">'
+  f'<path d="M{ex - 32} {ey}Q{ex} {ey - 30} {ex + 32} {ey}Q{ex} {ey + 30} {ex - 32} {ey}Z" fill="{CREAM}"/>'
+  f'<circle cx="{ex}" cy="{ey}" r="12" fill="{LAV}"/>'
+  f'<path d="M{ex} {ey}m0-7a7 7 0 1 1-7 7" fill="none" stroke="{PINK}" stroke-width="2.5"/>'
+  f'<circle cx="{ex}" cy="{ey}" r="3.5" fill="{PLUM}" stroke="none"/>{lashes}</g>')
+w('<rect id="sky-dream" width="1600" height="760" fill="url(#sky-dream)"/>')
 w('\n<!-- Last phrase: stars come out (星), and one chamomile petal skates along the kerb -->')
 rnd = random.Random(2)
 def star(x, y, r):

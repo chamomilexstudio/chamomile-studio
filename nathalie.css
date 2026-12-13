@@ -1,0 +1,213 @@
+/* The hidden dance in the Notebook (see nathalie.js). Loaded only by notebook.html.
+   The song is about 121.6 BPM: a beat is .4935 s, a bar 1.974 s, a phrase (two bars) 3.947 s.
+   nathalie.js sets data-phrase on .nathalie from the music's clock:
+   0  the dusk street; the Ромашка sign swings, the shop window catches the light,
+      and a soft pastel sunburst glows behind the tea-house window
+   1  the lanterns light one every two beats, the kettle's steam makes a face,
+      and the checker tunnel appears as paving stones reflected in a puddle
+   2  the hypnotic turn: the sky deepens, a translucent two-arm spiral makes a slow quarter-turn,
+      the middle lantern opens like an eye, and a faint mandala ripples out from it
+   3  the ripple settles, every window glows for a beat, stars come out, a petal skates along the kerb,
+      and the street dissolves back into the Notebook
+   Every change fades; nothing flashes. Colours are the pastel library's, with plum ink #5A3D78. */
+
+.nathalie {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: hidden;
+  background: transparent;
+  color: #5A3D78;
+  cursor: pointer;
+  transition: opacity .9s ease;
+}
+.nathalie:focus { outline: none; }
+.nathalie.is-leaving { opacity: 0; }
+
+/* First a butter-yellow glow gathers at the edge of the page, then the street fades in. */
+.nathalie::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  animation: nathalie-gather .8s ease-out forwards;
+}
+@keyframes nathalie-gather {
+  from { box-shadow: inset 0 0 0 0 rgba(255,240,166,0); }
+  to { box-shadow: inset 0 0 5rem 1.25rem rgba(255,240,166,.8); }
+}
+.nathalie :is(.nathalie-street, .nathalie-dancer, .nathalie-message, .nathalie-ghost) {
+  opacity: 0;
+  transition: opacity .9s ease;
+}
+.nathalie.is-playing :is(.nathalie-street, .nathalie-dancer, .nathalie-message, .nathalie-ghost) { opacity: 1; }
+
+/* Film grain over everything, like film-grain-for-overlay.mp4 at Overlay 10-20%. */
+.nathalie::after {
+  content: "";
+  position: absolute;
+  inset: -90px;
+  z-index: 3;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22180%22 height=%22180%22%3E%3Cfilter id=%22n%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%22.85%22 numOctaves=%222%22 stitchTiles=%22stitch%22/%3E%3CfeColorMatrix type=%22saturate%22 values=%220%22/%3E%3C/filter%3E%3Crect width=%22180%22 height=%22180%22 filter=%22url%28%23n%29%22/%3E%3C/svg%3E") 0 0 / 180px;
+  mix-blend-mode: overlay;
+  opacity: .16;
+  animation: nathalie-grain .5s steps(1) infinite;
+}
+@keyframes nathalie-grain {
+  0% { translate: 0 0; } 25% { translate: -47px 31px; } 50% { translate: 23px -61px; } 75% { translate: -71px -17px; }
+}
+
+/* ---------- The street ---------- */
+.nathalie-street {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* On phones the street is wider than the screen: keep the sign and the first lanterns in view. */
+@media (max-aspect-ratio: 3/4) {
+  .nathalie-street {
+    width: auto;
+    aspect-ratio: 16 / 9;
+    left: 50%;
+    translate: -41% 0; /* x = 660 of 1600 sits in the middle of the screen */
+  }
+}
+.nathalie-street use { transform-box: view-box; }
+.nathalie-street :is(.street-dream, .street-stars, .street-sunburst, .street-glow-first, .street-glow-all,
+                     .street-puddle, .street-spiral, .street-ripple, .street-light, .street-eye,
+                     .street-steam, .street-petal) {
+  opacity: 0;
+  transition: opacity .8s ease;
+}
+
+/* Phrase 0 */
+.nathalie[data-phrase] .street-glow-first { opacity: .55; }
+.nathalie:is([data-phrase="0"], [data-phrase="1"], [data-phrase="2"]) .street-sunburst { opacity: 1; }
+.nathalie[data-phrase="0"] .street-sign {
+  transform-origin: 515px 222px;
+  animation: nathalie-swing 1.974s ease-in-out both;
+}
+@keyframes nathalie-swing {
+  0% { rotate: 0deg; } 20% { rotate: 7deg; } 45% { rotate: -5deg; } 70% { rotate: 2.5deg; } 100% { rotate: 0deg; }
+}
+
+/* Phrase 1: the lanterns stay lit from here on, and the puddle stays */
+.nathalie:is([data-phrase="1"], [data-phrase="2"], [data-phrase="3"]) :is(.street-light, .street-puddle) { opacity: 1; }
+.nathalie[data-phrase="1"] .street-light { animation: nathalie-on .35s ease-out both; }
+.nathalie[data-phrase="1"] .street-light-2 { animation-delay: .987s; }
+.nathalie[data-phrase="1"] .street-light-3 { animation-delay: 1.974s; }
+@keyframes nathalie-on { from { opacity: 0; } to { opacity: 1; } }
+.nathalie[data-phrase="1"] .street-steam { animation: nathalie-steam 3.6s ease-out .4s both; }
+@keyframes nathalie-steam {
+  0% { opacity: 0; translate: 0 24px; }
+  25%, 75% { opacity: 1; translate: 0 0; }
+  100% { opacity: 0; translate: 0 -24px; }
+}
+
+/* Phrase 2: the hypnotic turn */
+.nathalie[data-phrase="2"] .street-dream { opacity: .8; transition-duration: 1.4s; }
+.nathalie[data-phrase="2"] .street-eye { opacity: 1; transition-duration: 1.2s; }
+.nathalie[data-phrase="2"] .street-spiral {
+  opacity: .35;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nathalie-quarter 3.947s ease-in-out both;
+}
+@keyframes nathalie-quarter { from { rotate: 0deg; } to { rotate: 90deg; } }
+.street-ripple { transform-box: fill-box; transform-origin: center; }
+.nathalie[data-phrase="2"] .street-ripple { animation: nathalie-ripple 3.947s ease-out both; }
+@keyframes nathalie-ripple {
+  0% { opacity: 0; scale: .5; }
+  20% { opacity: .45; }
+  100% { opacity: 0; scale: 2.6; }
+}
+
+/* Phrase 3: the street settles */
+.nathalie[data-phrase="3"] .street-glow-all { opacity: .6; animation: nathalie-window-beat .987s ease-in-out both; }
+@keyframes nathalie-window-beat { 0% { opacity: 0; } 50% { opacity: 1; } 100% { opacity: .6; } }
+.nathalie[data-phrase="3"] .street-stars { opacity: 1; transition-duration: 1.2s; }
+.nathalie[data-phrase="3"] .street-petal { opacity: 1; animation: nathalie-petal 3.6s ease-in-out both; }
+@keyframes nathalie-petal { from { translate: 0 0; } to { translate: 640px 6px; } }
+
+/* The mandala window turns slowly, its rings against each other, as in the CapCut loop. */
+.nathalie-street svg use { transform-box: fill-box; transform-origin: center; }
+.nathalie .ring-centre   { animation: nathalie-turn 47.37s linear infinite reverse; }
+.nathalie .ring-petals   { animation: nathalie-turn 126.3s linear infinite; }
+.nathalie .ring-scallops { animation: nathalie-turn 189.5s linear infinite reverse; }
+@keyframes nathalie-turn { to { transform: rotate(360deg); } }
+
+/* ---------- The dancer, the greeting and the ghost ---------- */
+.nathalie-dancer {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  height: min(72svh, 90vw * 16 / 9);
+  aspect-ratio: 9 / 16;
+  translate: -50% 0;
+  transform-origin: 50% 100%;
+  background-repeat: no-repeat;
+  background-size: 1600% 600%;
+  /* The chalk outline is drawn into the frames; a soft plum shadow keeps it off the pastels.
+     A thin fade at the sides softens arms that leave the video frame. */
+  filter: drop-shadow(0 0 7px rgba(90,61,120,.45));
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+}
+/* A small pulse on every downbeat (one bar = 1.974 s). */
+.nathalie.is-playing .nathalie-dancer { animation: nathalie-pulse 1.974s cubic-bezier(.2,.7,.3,1) infinite; }
+@keyframes nathalie-pulse { 0% { scale: 1.035; } 35%, 100% { scale: 1; } }
+@media (max-aspect-ratio: 3/4) {
+  .nathalie-dancer { height: min(77svh, 90vw * 16 / 9); }
+}
+
+.nathalie-message {
+  position: absolute;
+  inset: calc(env(safe-area-inset-top, 0px) + 1.25rem) 1rem auto;
+  z-index: 1;
+  margin: 0;
+  text-align: center;
+  font: 400 clamp(1.17rem, 2.3vw, 1.42rem)/1.4 var(--font-body, serif);
+  text-shadow: 0 0 2px #FFF6FA, 0 0 .5rem #FFF6FA;
+}
+
+.nathalie-ghost {
+  position: absolute;
+  right: 1rem;
+  bottom: .75rem;
+  z-index: 1;
+  margin: 0;
+  color: #5A3D78;
+  font: 400 clamp(.4rem, 1vw, .66rem)/1.08 monospace;
+  white-space: pre;
+  pointer-events: none;
+  transform-origin: 50% 100%;
+  animation: nathalie-ghost-sway .987s ease-in-out infinite alternate; /* two beats each way */
+}
+@keyframes nathalie-ghost-sway {
+  from { transform: translateY(0) rotate(-3deg); }
+  to { transform: translateY(-5px) rotate(3deg); }
+}
+@media (max-height: 620px) { .nathalie-ghost { display: none; } }
+
+/* What it leaves behind: a chamomile bloom in the margin until the writer types again. */
+.nathalie-bloom {
+  position: absolute;
+  z-index: 5;
+  color: #D6B66C;
+  font-size: 1.1rem;
+  line-height: 1;
+  pointer-events: none;
+  animation: nathalie-bloom-in 1.2s ease-out both;
+}
+@keyframes nathalie-bloom-in { from { opacity: 0; scale: .4; } to { opacity: 1; scale: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .nathalie, .nathalie *, .nathalie::before, .nathalie::after, .nathalie-bloom {
+    animation: none !important;
+    transition: none !important;
+  }
+  .nathalie::before { box-shadow: inset 0 0 5rem 1.25rem rgba(255,240,166,.8); }
+}

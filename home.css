@@ -11,7 +11,7 @@
   background:var(--home-bg); color:var(--home-text);
   transition:background-color .45s ease,color .45s ease;
 }
-.field-home.sunny-side:not(.is-party) {
+.field-home.sunny-side {
   --home-bg:#f5f1e8;
   --home-text:#30332f;
   --home-accent:#30332f;
@@ -31,35 +31,6 @@
   opacity:0;transition:opacity .5s ease;
 }
 .sunny-side .secret-background {opacity:1}
-/* Steady charcoal tint on the wallpaper. The dance lettering uses the dark scene’s ivory palette. */
-.party-wallpaper-photo {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 41%;
-  filter: brightness(.46);
-  visibility: hidden;
-  pointer-events: none;
-}
-.field-home.is-party,
-.field-home.is-party .home-discovery {
-  cursor: pointer;
-}
-.is-party .party-wallpaper-photo { visibility: visible; }
-@media (max-aspect-ratio: 4/5) {
-  .party-wallpaper-photo { object-position: 58% 57%; }
-}
-
-.field-home.is-party .daisy-switch .gammadion {
-  animation: home-party-spin 3.95s linear infinite; /* one turn every two bars of the song */
-}
-@keyframes home-party-spin { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) {
-  .field-home.is-party .daisy-switch .gammadion { animation: none; }
-}
 .field-home .home-line [hidden] { display: none; }
 .field-home .home {
   display:grid;grid-template-columns:minmax(0,31rem);place-content:center;
@@ -108,43 +79,7 @@
   object-fit: cover;
   object-position: 52% center;
 }
-.field-home .home-dancer {
-  position: absolute;
-  inset-block-start: 0;
-  inset-inline-start: 50%;
-  transform: translateX(-50%);
-  height: 100%;
-  width: auto;
-  max-width: none;
-  aspect-ratio: 9 / 16;
-  background-repeat: no-repeat;
-  background-size: 1600% 600%;
-  opacity: 1;
-  filter: brightness(.92); /* settles her into the dimmed wallpaper without looking see-through */
-  z-index: 0;
-  pointer-events: none;
-  /* A thin fade at the sides only, so arms leaving the video frame don't end in a hard line. */
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
-}
-/* Sticker cut-out: an ivory outline and a soft shadow around the dancer during the party. */
-.field-home.is-party .home-photo {
-  filter: drop-shadow(1px 0 0 #f5f1e8) drop-shadow(-1px 0 0 #f5f1e8)
-          drop-shadow(0 1px 0 #f5f1e8) drop-shadow(0 -1px 0 #f5f1e8)
-          drop-shadow(0 6px 10px rgba(0, 0, 0, .45));
-}
-/* During the dance the wordmark steps aside so it doesn't cross the dancer. */
-.field-home .home-wordmark { transition: translate .7s cubic-bezier(.33,0,.2,1); }
-.field-home.is-party .home-wordmark { translate: -2rem 0; }
-@media (prefers-reduced-motion: reduce) { .field-home .home-wordmark { transition: none; } }
-.field-home.is-party :is(.home-wordmark, .home-greeting) {
-  position: relative;
-  z-index: 1;
-  text-shadow: 0 1px 2px var(--home-bg), 0 0 .45rem var(--home-bg);
-}
 .field-home .home-nav {writing-mode:horizontal-tb;display:block;justify-self:center;white-space:nowrap;}
-.field-home:is(.is-party, .is-party-loading) :is(.home-nav, .skip) { visibility: hidden; }
-.field-home.is-party-loading { cursor: progress; }
 .field-home .home-nav-list {display:flex;flex-direction:column;align-items:flex-start;list-style:none;margin:0;padding:0;}
 .field-home .home-nav-list li {margin:0;padding:0;list-style:none;}
 .field-home .home-nav a {
@@ -180,7 +115,7 @@
 }
 
 /* Ron Lach summer photograph; only the darker scene changes. */
-.field-home:not(.sunny-side, .is-party) {
+.field-home:not(.sunny-side) {
   background-color: #302c29;
   background-image: linear-gradient(145deg, rgba(32,29,26,.66), rgba(23,27,29,.72)), url('assets/images/editorial/pexels-ron-lach-10608208-full.webp');
   background-position: center, center 64%;
@@ -188,82 +123,10 @@
   background-repeat: no-repeat;
 }
 @media (max-aspect-ratio: 1/1) {
-  .field-home:not(.sunny-side, .is-party) { background-position: center, 49% center; }
+  .field-home:not(.sunny-side) { background-position: center, 49% center; }
 }
 
-.field-home .home-greeting.has-discovery::before { content: none; }
-.field-home .home-discovery[hidden] { display: none; }
-.field-home .home-discovery {
-  position: relative;
-  display: block;
-  width: var(--home-row);
-  height: 2px;
-  border: 0;
-  padding: 0;
-  margin: 0 auto calc(var(--home-rhythm) / 2);
-  background: var(--home-rule);
-  color: var(--home-accent);
-  cursor: pointer;
-}
-.field-home .home-discovery::after {
-  position: absolute;
-  inset-inline: 0;
-  inset-block-start: -32px;
-  block-size: 44px;
-  content: "";
-}
-.field-home:not(.is-party) .home-discovery:hover { background: currentColor; opacity: .72; }
-.field-home.is-party .home-discovery { background: transparent; }
-.field-home.is-party .daisy-switch { pointer-events: none; }
-.field-home .home-discovery:focus-visible { outline: none; }
-.field-home .home-discovery:focus-visible::after {
-  outline: 2px solid currentColor;
-  outline-offset: 3px;
-}
 
 /* Keyboard navigation must remain visible in either entrance theme. */
 .field-home .skip { color:var(--home-bg); background:var(--home-text); }
 .field-home .skip:focus { z-index:10; }
-
-/* A small decorative visitor, visible only during the dance. It occupies no layout space. */
-.field-home .home-party-ghost { display: none; }
-.field-home.is-party .home-party-ghost {
-  display: block;
-  position: fixed;
-  inset-inline-end: 1rem;
-  inset-block-end: .75rem;
-  margin: 0;
-  color: var(--home-accent);
-  font: 400 clamp(.4rem, 1vw, .66rem)/1.08 monospace;
-  white-space: pre;
-  pointer-events: none;
-  z-index: 1;
-  transform-origin: 50% 100%;
-  animation: home-ghost-sway .987s ease-in-out infinite alternate; /* two beats each way at ~121.6 BPM */
-}
-@keyframes home-ghost-sway {
-  from { transform: translateY(0) rotate(-3deg); }
-  to   { transform: translateY(-5px) rotate(3deg); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .field-home.is-party .home-party-ghost { animation: none; }
-}
-@media (max-height: 620px) {
-  .field-home.is-party .home-party-ghost { display: none; }
-}
-
-
-/* A quiet entrance: the asterisk starts immediately while media loads;
-   the dancer fades in without zooming, so the change feels like a scene, not a pop. */
-@media (prefers-reduced-motion: no-preference) {
-  .field-home.is-party-loading .daisy-switch .gammadion {
-    animation: home-party-spin .7s linear infinite;
-  }
-  .field-home.is-party .home-dancer {
-    animation: home-party-entrance .7s cubic-bezier(.33,0,.2,1) both;
-  }
-}
-@keyframes home-party-entrance {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
