@@ -1,13 +1,13 @@
 /* A hidden dance in the Notebook, after Eilene's idea (Dec 2026).
    Typing the word "nathalie" in the Search box, an entry's title or its body reveals a small invitation
    as the final "e" lands. Only if the writer chooses Play does the 16-second scene begin, once per visit:
-   a dusk street that turns dreamlike, with my friend dancing to the music. Nothing is saved or sent;
+   a minimalist hypnotic background, with my friend dancing to the music. Nothing is saved or sent;
    the word stays only where it was typed. "Not now", "Back to writing", a click anywhere or Esc returns
    the writer to the same field and cursor. During the scene, clicking the dancer swaps in her original
    video with its own sound (assets/media/nathalie-original.mp4, loaded only then); clicking again swaps back.
 
    Markup: the <template id="nathalie"> at the end of notebook.html. Styles: nathalie.css.
-   Street drawing: assets/images/web/party-street.svg (made by scripts/make-party-street.py). */
+   Spiral: assets/images/web/hypno-spiral.svg. */
 (() => {
   const template = document.getElementById('nathalie');
   const inviteTemplate = document.getElementById('nathalie-invite');

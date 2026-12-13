@@ -22,8 +22,8 @@
   <link rel="stylesheet" href="notebook.css?v=2">
   <script src="mark-spin.js" defer></script>
   <script src="notebook.js?v=2" defer></script>
-  <link rel="stylesheet" href="nathalie.css?v=8">
-  <script src="nathalie.js?v=7" defer></script>
+  <link rel="stylesheet" href="nathalie.css?v=10">
+  <script src="nathalie.js?v=8" defer></script>
 </head>
 <body class="section-projects">
   <a class="skip" href="#content">Skip to content</a>
@@ -138,44 +138,17 @@
 
   </div>
 
-  <!-- A hidden dance: typing "nathalie" in this Notebook plays it once per visit (see nathalie.js).
-       The street is assets/images/web/party-street.svg; each <use> is one part of it, back to front.
-       nathalie.css says when each part moves, one two-bar phrase at a time. -->
+  <!-- A hidden dance: typing "nathalie" in this Notebook reveals an invitation (see nathalie.js).
+       nathalie.css draws the hypnotic background and says when each part moves. -->
   <template id="nathalie">
     <div class="nathalie" role="dialog" aria-label="A little dance" tabindex="-1">
-      <svg class="nathalie-street" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
-        <use href="assets/images/web/party-street.svg#sky"/>
-        <use class="street-dream" href="assets/images/web/party-street.svg#sky-dream"/>
-        <use class="street-stars" href="assets/images/web/party-street.svg#stars"/>
-        <use href="assets/images/web/party-street.svg#backdrop"/>
-        <!-- The tea house's round window is the library mandala. -->
-        <svg class="street-mandala" x="1186" y="211" width="108" height="108" viewBox="-160 -160 320 320">
-          <use class="ring-scallops" href="assets/images/web/party-mandala.svg#ring-scallops"/>
-          <use class="ring-beads" href="assets/images/web/party-mandala.svg#ring-beads"/>
-          <use class="ring-petals" href="assets/images/web/party-mandala.svg#ring-petals"/>
-          <use class="ring-centre" href="assets/images/web/party-mandala.svg#ring-centre"/>
-        </svg>
-        <use class="street-sunburst" href="assets/images/web/party-street.svg#tea-sunburst"/>
-        <use class="street-glow-first" href="assets/images/web/party-street.svg#glow-first"/>
-        <use class="street-glow-all" href="assets/images/web/party-street.svg#glow-all"/>
-        <!-- The hypnotic turn: a spiral and a ripple of the mandala, centred on the middle lantern. -->
-        <use class="street-spiral" href="assets/images/web/party-street.svg#spiral"/>
-        <g class="street-ripple">
-          <svg x="670" y="45" width="300" height="300" viewBox="-160 -160 320 320">
-          <use class="ring-scallops" href="assets/images/web/party-mandala.svg#ring-scallops"/>
-          <use class="ring-beads" href="assets/images/web/party-mandala.svg#ring-beads"/>
-          <use class="ring-petals" href="assets/images/web/party-mandala.svg#ring-petals"/>
-          <use class="ring-centre" href="assets/images/web/party-mandala.svg#ring-centre"/>
-          </svg>
-        </g>
-        <use class="street-light street-light-1" href="assets/images/web/party-street.svg#lantern-1-light"/><use href="assets/images/web/party-street.svg#lantern-1"/>
-        <use class="street-light street-light-2" href="assets/images/web/party-street.svg#lantern-2-light"/><use href="assets/images/web/party-street.svg#lantern-2"/>
-        <use class="street-light street-light-3" href="assets/images/web/party-street.svg#lantern-3-light"/><use href="assets/images/web/party-street.svg#lantern-3"/>
-        <use class="street-eye" href="assets/images/web/party-street.svg#eye"/>
-        <use class="street-sign" href="assets/images/web/party-street.svg#sign"/>
-        <use class="street-steam" href="assets/images/web/party-street.svg#steam"/>
-        <use class="street-petal" href="assets/images/web/party-street.svg#petal"/>
-      </svg>
+      <!-- A minimalist hypnotic background: a soft wash, a slowly turning two-arm spiral, a ring on every
+           downbeat, and in the third phrase a second spiral turning the other way (a moiré). See nathalie.css. -->
+      <div class="nathalie-hypno" aria-hidden="true">
+        <div class="hypno-spiral"></div>
+        <div class="hypno-spiral hypno-counter"></div>
+        <div class="hypno-ring"></div>
+      </div>
       <!-- Clicking the dancer swaps in the original video, loaded only then. -->
       <video class="nathalie-original" data-src="assets/media/nathalie-original.mp4?v=2" loop playsinline preload="none" aria-label="The original video of a friend in a white sweatshirt, dancing"></video>
       <div class="nathalie-dancer" role="img" aria-label="A friend in a white sweatshirt, dancing" data-frames="assets/images/editorial/home-dance-frames-1.webp?v=6 assets/images/editorial/home-dance-frames-2.webp?v=6"></div>
@@ -183,19 +156,6 @@
       <div class="nathalie-controls">
         <button class="nathalie-close" type="button">Back to writing <span aria-hidden="true">×</span></button>
       </div>
-      <pre class="nathalie-ghost" aria-hidden="true">⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⣤⣾⠿⠿⠿⠿⠶⠶⢤⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⢀⠌⠋⠁⠀⠀⠀⠀⠀⠀⠀⠀⠈⠙⠳⣄⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⡰⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⠍⡀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠠⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⡟⡀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⡅⠀⠀⠀⠀⣴⣶⡆⠀⠀⠀⠀⣶⣶⡄⠀⠀⠀⠀⠓⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠇⠀⠀⠀⠀⠙⠛⠁⠰⢦⠴⠀⠙⠛⠁⠀⠀⠀⠀⡄⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠸⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠠⢠⠁⠀⠀⠀⠀⠀
-⠀⠀⠀⡠⢔⢜⠱⣤⠈⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠠⠤⠄⠓⠃⠐⠠⢀⠀⠀⠀
-⢀⠔⠁⠈⢀⠎⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⢆⠀⠀⠑⢄⠀
-⡇⠤⠒⡨⠁⠀⠀⠀⠀⢁⣴⠄⠀⠀⠀⠀⠀⠈⢖⠄⠀⠀⠀⠀⠀⢃⠢⢄⡀⡅
-⠘⠒⠒⣇⠀⠀⠀⠀⡠⣺⣿⠀⠀⠀⠀⠀⠀⠀⣸⣎⠄⡀⠀⠀⠀⠀⡗⣒⡺⠂
-⠀⠀⠀⠀⠛⠂⠙⠓⠛⠉⢏⣢⡄⠀⠀⠀⢀⣰⠛⠛⠳⠮⠥⠶⣒⠎⠁⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⠉⠉⠉⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</pre>
       <!-- Audio: Crystal Castles, “Good Time”, 63.7–80.1 s (eight bars at about 121.6 BPM). -->
       <audio src="assets/media/home-dance-good-time.m4a?v=2" preload="none"></audio>
       <p class="nathalie-status visually-hidden" aria-live="polite"></p>
