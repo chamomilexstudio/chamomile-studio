@@ -1,0 +1,125 @@
+<!doctype html>
+<!--
+  Small Boat & Canoe Workshop — design study (DRAFT, December 14, 2026).
+  Material reference: a boatbuilder's lines plan and table of offsets; cream drafting paper, timber brown, river green.
+  Brief: Eilene (ChatGPT), December 14, 2026, adapted. Drawings are inline SVG made in code with AI assistance.
+  No photographs, clients, prices, classes, addresses or credentials. Edit wording inside each <section>.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="A design study for a small workshop building and restoring wooden canoes and small boats. Not an operating business.">
+<title>Small Boat &amp; Canoe Workshop — design study</title>
+<link rel="icon" href="../../gammadion.svg" type="image/svg+xml">
+<style>
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}a{color:inherit;text-underline-offset:.2em}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;padding:.5rem .8rem;z-index:2;background:#fff;color:#000}
+.wrap{max-width:1080px;margin:0 auto;padding-inline:clamp(1.1rem,5vw,3rem)}
+.top,.foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.25rem 1.5rem;padding-block:.6rem}
+.top a,.top span,.foot a{display:inline-flex;align-items:center;min-height:44px}
+.foot{padding-block:1.5rem 2.5rem;border-top:1px solid #b9ad8f}
+nav.sections{display:flex;flex-wrap:wrap;gap:0 1.4rem}nav.sections a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}nav.sections a:hover{text-decoration:underline}
+figure svg{display:block;width:100%;height:auto}figure{margin-bottom:1.8rem}figcaption{margin-top:.5rem}
+body{background:#f1ead8;color:#2b241d;font:1.06rem/1.7 Georgia,'Times New Roman',serif;
+ background-image:linear-gradient(#e6dcc3 1px,transparent 1px),linear-gradient(90deg,#e6dcc3 1px,transparent 1px);background-size:32px 32px}
+.mono,.top,nav.sections,figcaption,.foot,th{font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;font-size:.82rem;letter-spacing:.04em}
+a:focus-visible{outline:2px solid #2f5d50;outline-offset:3px}
+header.title{border:1.5px solid #5b3a24;background:#f6f1e3;margin-block:1rem 0;display:grid;grid-template-columns:1fr auto}
+header.title .name{padding:clamp(1.4rem,4vw,2.4rem)}
+header.title .block{border-left:1.5px solid #5b3a24;padding:1rem 1.2rem;display:grid;align-content:space-between;gap:.4rem;min-width:12rem}
+h1{font:400 clamp(2.1rem,5vw,3.3rem)/1.08 Georgia,serif;color:#5b3a24;margin:.4rem 0 .8rem}
+h2{font:400 1.7rem/1.2 Georgia,serif;color:#5b3a24;margin-bottom:1rem}
+h3{font:400 1.2rem/1.3 Georgia,serif;color:#2f5d50;margin-bottom:.3rem}
+.lede{max-width:38rem}
+section.sheet{padding-block:clamp(2.4rem,6vw,3.8rem);border-top:1px solid #b9ad8f}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem}
+.grid > div{background:#f6f1e3;border:1px solid #cdbf9c;padding:1.1rem}
+.steps{list-style:none;padding:0;counter-reset:s;max-width:44rem}
+.steps li{counter-increment:s;display:grid;grid-template-columns:3rem 1fr;padding:.7rem 0;border-bottom:1px dashed #b9ad8f}
+.steps li::before{content:"0" counter(s);font-family:ui-monospace,Menlo,monospace;color:#2f5d50}
+table{border-collapse:collapse;width:100%;max-width:36rem;font-size:.95rem;background:#f6f1e3}
+th,td{border:1px solid #cdbf9c;padding:.35rem .6rem;text-align:right}th{color:#2f5d50;font-weight:400}td:first-child,th:first-child{text-align:left}
+.note{color:#5d5446;font-size:.95rem;max-width:44rem;margin-top:1rem}
+@media(max-width:760px){.grid{grid-template-columns:1fr}header.title{grid-template-columns:1fr}header.title .block{border-left:0;border-top:1.5px solid #5b3a24}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap top"><a href="../../projects.html#design-studies">← Chamomile projects</a><span>Design study · draft</span></div>
+<div class="wrap">
+<header class="title">
+  <div class="name">
+    <p class="mono">Sheet 1 · Lines and purpose</p>
+    <h1>Small Boat &amp; Canoe Workshop</h1>
+    <p class="lede">A study for a small shop that builds and restores wooden canoes and rowing boats, and teaches the joinery behind them. The boats would be few, and each would go on the water before it is called finished.</p>
+  </div>
+  <div class="block mono"><span>Scale · as drawn</span><span>Material · wood, canvas, copper, epoxy</span><span>Status · design study</span></div>
+</header>
+<nav class="sections" aria-label="Sections"><a href="#boats">Boats</a><a href="#materials">Materials</a><a href="#restoration">Restoration</a><a href="#offsets">Offsets</a><a href="#limits">Limits</a></nav>
+</div>
+<main id="main">
+<section class="wrap sheet" id="boats">
+  <figure>
+    <svg viewBox="0 0 900 260" role="img" aria-labelledby="b-t b-d"><title id="b-t">Lines drawing of an open canoe</title><desc id="b-d">A profile view of a canoe with raised ends, waterline and station lines, and above it a half-breadth plan showing the curve of the hull from bow to stern.</desc>
+      <g fill="none" stroke="#5b3a24" stroke-linecap="round">
+        <path d="M60 70C220 112 680 112 840 70" stroke-width="1.8"/><path d="M60 70C70 96 92 110 120 118M840 70C830 96 808 110 780 118" stroke-width="1.4"/>
+        <path d="M120 118C300 132 600 132 780 118" stroke-width="1.8"/>
+        <path d="M80 104H820" stroke="#2f5d50" stroke-dasharray="8 5"/>
+        <g stroke="#9c8e6f" stroke-width=".8"><path d="M150 60V140M240 60V140M330 60V140M420 60V140M510 60V140M600 60V140M690 60V140M750 60V140"/></g>
+        <path d="M60 200C220 160 680 160 840 200C680 240 220 240 60 200Z" stroke-width="1.6"/>
+        <path d="M60 200H840" stroke="#2f5d50" stroke-dasharray="8 5"/>
+        <g stroke="#9c8e6f" stroke-width=".8"><path d="M150 172V228M240 166V234M330 163V237M420 162V238M510 162V238M600 163V237M690 166V234M750 170V230"/></g>
+      </g>
+      <g font-family="ui-monospace,Menlo,monospace" font-size="12" fill="#2f5d50"><text x="146" y="54">1</text><text x="236" y="54">2</text><text x="326" y="54">3</text><text x="416" y="54">4</text><text x="506" y="54">5</text><text x="596" y="54">6</text><text x="686" y="54">7</text><text x="746" y="54">8</text><text x="822" y="98">DWL</text></g>
+    </svg>
+    <figcaption>Illustrative lines · drawn in code with AI assistance · not a buildable plan</figcaption>
+  </figure>
+  <h2>Boats</h2>
+  <div class="grid">
+    <div><h3>Open canoes</h3><p>Tripping and day canoes, paddled from a kneeling or seated position. Light enough to carry over a portage.</p></div>
+    <div><h3>Rowing boats</h3><p>Small skiffs and dinghies for lakes and sheltered water, rowed with a pair of oars from a fixed seat.</p></div>
+    <div><h3>Tenders and prams</h3><p>Short, stable boats for getting to a mooring or teaching a child to row.</p></div>
+  </div>
+</section>
+<section class="wrap sheet" id="materials">
+  <h2>Materials and methods</h2>
+  <div class="grid">
+    <div><h3>Wood and canvas</h3><p>Thin cedar planking over steam-bent ribs, covered in canvas that is filled and painted. A traditional North American canoe, and the kind most often in need of restoration.</p></div>
+    <div><h3>Cedar strip</h3><p>Narrow strips of cedar edge-glued over moulds, then sheathed inside and out in fibreglass cloth and epoxy. Strong and light, with the wood visible.</p></div>
+    <div><h3>Plywood</h3><p>Stitch-and-glue or glued-lap construction from marine plywood. The most approachable method for a first boat.</p></div>
+  </div>
+  <p class="note">Gunwales, thwarts and seats in ash or oak; copper or bronze fastenings; varnish and paint renewed each season.</p>
+</section>
+<section class="wrap sheet" id="restoration">
+  <h2>Restoration</h2>
+  <ol class="steps">
+    <li>Record the boat as it arrived: photographs, measurements, maker’s marks and what the owner knows of its history.</li>
+    <li>Strip the canvas or finish and examine every rib and plank before deciding what to replace.</li>
+    <li>Keep original wood wherever it is sound; replace only what has failed, in the same species where possible.</li>
+    <li>Recanvas, fill, paint and varnish, then test on the water before returning it.</li>
+  </ol>
+</section>
+<section class="wrap sheet" id="offsets">
+  <h2>Table of offsets</h2>
+  <table>
+    <caption class="mono" style="text-align:left;padding-bottom:.5rem;color:#5d5446">An empty sheet. Measurements are taken from the boat, never invented.</caption>
+    <thead><tr><th scope="col">Station</th><th scope="col">Sheer height</th><th scope="col">Half-breadth</th><th scope="col">Depth</th></tr></thead>
+    <tbody><tr><td>1</td><td>—</td><td>—</td><td>—</td></tr><tr><td>2</td><td>—</td><td>—</td><td>—</td></tr><tr><td>3</td><td>—</td><td>—</td><td>—</td></tr></tbody>
+  </table>
+</section>
+<section class="wrap sheet" id="limits">
+  <h2>Limits</h2>
+  <ol class="steps">
+    <li>No boat goes to anyone without flotation, a water test and honest notes on what it is suited for.</li>
+    <li>Anyone on the water wears a life jacket; teaching happens on calm, sheltered water first.</li>
+    <li>Epoxy, solvents and fine dust need ventilation, gloves and proper masks.</li>
+    <li>Questions to answer before this becomes real: a workshop space, insurance, and the rules for selling small boats.</li>
+  </ol>
+</section>
+</main>
+<footer class="wrap foot"><p>An independent design study by Chamomile Studio. Not an operating business or an offer of boats, repairs or classes.</p><a href="../../projects.html#design-studies">← Chamomile projects</a></footer>
+</body>
+</html>
