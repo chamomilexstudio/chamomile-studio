@@ -268,6 +268,7 @@ body > .page.layout-shell {
   column-gap: var(--space-medium);
 }
 .section-listen .track-list h2 { margin: 0 0 .25rem; line-height: 1.5rem; }
+.section-listen .track-list h3 { margin: 0 0 .25rem; line-height: 1.5rem; }
 
 /* Radix / entrance: one origin at the centre of the photograph.
    Eight equal navigation rows radiate in pairs from the horizontal axis;
