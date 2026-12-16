@@ -3,7 +3,7 @@
   const panel = document.getElementById('music-player');
   const container = document.getElementById('player-frame');
   const title = document.getElementById('player-track');
-  const ids = new Set(['3666474117', '2095283683', '1779946536']);
+  const ids = new Set(['3922547206', '3666474117', '2095283683', '1779946536', '3428373555']);
   let active = null;
   function close() {
     container.replaceChildren(); panel.hidden = true; title.textContent = '';
