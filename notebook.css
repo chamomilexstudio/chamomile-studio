@@ -1,7 +1,7 @@
 /* Notebook: a ruled exercise book on warm paper. Uses the site's tokens (style.css). */
 /* The heading photograph follows the category on the page: data-photo is set by notebook.js. */
 .section-heading--notebook { --section-photo: url('assets/images/editorial/pexels-cottonbro-7047430.webp'); --photo-focus: 55% 60%; }
-.section-heading--notebook::before { transition: opacity .6s ease; }
+.section-heading--notebook::after { transition: opacity .6s ease; }
 [data-photo="reflections"] .section-heading--notebook { --section-photo: url('assets/images/editorial/pexels-cottonbro-7118794.webp'); --photo-focus: 30% 40%; }
 [data-photo="observations"] .section-heading--notebook { --section-photo: url('assets/images/editorial/pexels-anna-urlapova-2975443.webp'); --photo-focus: center 72%; }
 [data-photo="study"] .section-heading--notebook { --section-photo: url('assets/images/editorial/pexels-cottonbro-7047435.webp'); --photo-focus: 30% 75%; }

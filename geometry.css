@@ -222,29 +222,12 @@ body > .page.layout-shell {
 .section-gallery-curated .gallery-intro {
   max-width: 100%;
 }
-.section-gallery-curated .work-section {
-  margin-bottom: var(--space-section);
-}
-.section-gallery-curated .work-section h2 {
-  margin: 0 0 var(--space-medium);
-}
-.section-gallery-curated .gallery-intro {
-  gap: var(--space-medium);
-  margin-bottom: var(--space-large);
-  padding-bottom: var(--space-medium);
-}
-.section-gallery-curated :is(.work-wide, .work-pair, .work-mixed) {
-  margin-bottom: var(--space-section);
-}
-.section-gallery-curated :is(.work-pair, .work-mixed) { gap: var(--space-large); }
+
 .section-gallery-curated .work figcaption { margin-top: var(--unit); }
-.section-gallery-curated .work-pair { max-width: 48rem; }
-.section-gallery-curated .work-pair .work:nth-child(2) { margin-top: var(--space-large); }
-.section-gallery-curated .work-inset { max-width: 48rem; }
-.section-gallery-curated .work-pair-last { max-width: 44rem; }
+
 .section-gallery-curated .archive-links h2 { margin: 0 0 var(--space-medium); }
 @media (max-width: 620px) {
-  .section-gallery-curated .work-pair .work:nth-child(2) { margin-top: 0; }
+
 }
 
 /* The project directory keeps its original colored blocks. */
@@ -365,26 +348,8 @@ body > .page.layout-shell {
   .field-home .home-line { font-size: 1.1875rem; line-height: 1.75rem; }
 }
 
-
 /* Editorial rooms — a common frame, distinct reading surfaces. */
-.layout-shell .study-catalogue {
-  margin-block: var(--space-medium) var(--space-large);
-  border-top: var(--rule);
-}
-.layout-shell .study-catalogue > div {
-  display: grid;
-  grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
-  gap: var(--space-medium);
-  padding-block: var(--space-medium);
-  border-bottom: var(--rule);
-  scroll-margin-top: var(--space-medium);
-}
-.layout-shell .study-catalogue dt {
-  font: 400 1.25rem/1.6 var(--font-display);
-  color: var(--ink);
-}
-.layout-shell .study-catalogue dd { margin: 0; color: var(--ink-soft); }
-.layout-shell .study-catalogue > div:target dt { color: var(--ember); }
+
 .section-about .layout-shell .entries li {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 12rem);

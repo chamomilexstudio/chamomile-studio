@@ -17,10 +17,7 @@
   --font-body: 'EB Garamond', Georgia, serif;
   --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
   --measure: 66ch;
-  --space-small: .65rem;
-  --space-medium: 1.15rem;
-  --space-large: 1.85rem;
-  --space-section: 3rem;
+  /* Spacing lives in geometry.css (one 8px scale for the whole site). */
 }
 
 *, *::before, *::after {
@@ -457,15 +454,9 @@ h3 { font-size: 1.15rem; }
 blockquote { border-left: 1px solid var(--gold); padding-left: 1.4rem; }
 figcaption { letter-spacing: .025em; }
 .gallery-feature img { border: 1px solid var(--border); }
-.archival-print { max-width: 31rem; margin: 1.65rem auto 2.5rem; }
-.archival-print img { width: 100%; height: auto; }
-.archival-print figcaption { text-transform: none; color: var(--ink-faint); }
-.archival-print figcaption span { color: var(--gold); }
+
 .gallery-section + .gallery-section { padding-top: 1.1rem; border-top: 1px solid var(--border); }
 .entries li { padding-block: .8rem; }
-
-.archive-opening h2 { text-align: center; }
-.archive-opening { border-top: 1px solid var(--border); padding-top: 1.1rem; }
 
 /* ---- Section-specific editorial layouts ---- */
 
@@ -494,9 +485,7 @@ h3 { font-weight:500; letter-spacing:0; }
 .section-gallery .gallery-section h2 { font: .9rem/1.5 var(--font-mono);letter-spacing:.08em;color:var(--forest);text-transform:uppercase; }
 .section-gallery .gallery-section { margin-top:3.3rem;border:0;padding:0; }
 .section-gallery .gallery-section + .gallery-section { border-top:1px solid var(--border);padding-top:1.25rem; }
-.section-gallery .archive-opening { background:#e4e2d5;padding:1.4rem clamp(1rem,4vw,3rem); }
-.section-gallery .archival-print { max-width:29rem;margin:1.4rem auto 0; }
-.section-gallery .archival-print figcaption { margin:1rem 0 .5rem; }
+
 .section-gallery .gallery { gap:clamp(.75rem,2vw,1.3rem);--tile-width:calc((100% - clamp(.75rem,2vw,1.3rem))/2); }
 @media(min-width:860px){.section-gallery .gallery { --tile-width:calc((100% - 2 * clamp(.75rem,2vw,1.3rem))/3); }}
 .section-gallery .gallery-feature img { max-height:70vh;object-fit:contain; }
@@ -508,9 +497,7 @@ h3 { font-weight:500; letter-spacing:0; }
 .section-quotes blockquote + blockquote { border-top:1px solid var(--border);padding-top:1.25rem; }
 .section-quotes .attribution { font-size:.73rem; }
 /* Journal: an index of writing, not a news feed. */
-.section-blog .lead-entry { display:block;border-block:1px solid var(--border);padding:1.5rem 0; }
-.section-blog .lead-entry a { display:block;font-size:1.65rem; }
-.section-blog .lead-entry span { font: .73rem var(--font-mono);color:var(--forest); }
+
 .section-article h1 { font-size:clamp(2.05rem,3.8vw,3rem); }
 .section-article .article { max-width:64ch;margin-inline:auto; }
 .section-article .article ul,.section-article .article ol { padding-inline-start:1.5rem; }
@@ -570,7 +557,7 @@ footer nav a:hover {text-decoration:underline;text-underline-offset:4px}
 .field-record-photo {margin:1.7rem auto 2.6rem;max-width:23rem;}
 .field-record-photo img {width:100%;max-height:24rem;object-fit:contain;}
 .field-record-photo figcaption {font-size:.76rem;}
-.project-note {font:.72rem/1.5 var(--font-mono);color:var(--forest);text-transform:uppercase;letter-spacing:.07em;margin:.1rem 0 .85rem;}
+
 .section-projects .page {--page-measure:47rem;}
 .section-projects h2 {margin-bottom:.6rem;}
 @media(max-width:560px){
@@ -580,7 +567,7 @@ footer nav a:hover {text-decoration:underline;text-underline-offset:4px}
 }
 
 /* Listening page (listen.html). Moved here from listen.css. */
-.section-listen .page{--page-measure:41rem}.section-listen .listening-intro{margin:.1rem 0 .35rem;font-size:1.2rem;text-align:center}.listener-note{font:.78rem/1.65 var(--font-mono);color:var(--ink-faint)}.section-listen main>.listener-note{text-align:center;max-width:54ch;margin:0 auto 1.5rem}.track-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--border)}.track-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.7rem 1rem;padding:.9rem 0;border-bottom:1px solid var(--border)}.track-list h2{font:400 1.2rem/1.35 var(--font-display);margin:0 0 .25rem;letter-spacing:0}.track-list p{font:400 .77rem/1.6 var(--font-mono);color:var(--ink-soft);margin:0;overflow-wrap:anywhere}.album{color:var(--ink-faint)}.track-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:0 .75rem}.track-actions a,.track-actions button,.player-head button{display:inline-flex;justify-content:center;align-items:center;min-height:44px;font:400 .77rem/1.4 var(--font-mono);padding:.25rem .3rem;color:var(--forest);text-decoration:underline;text-underline-offset:3px}.track-actions button,.player-head button{border:0;background:none;color:var(--ink-faint);cursor:pointer}.track-actions button:hover,.player-head button:hover{color:var(--ember)}.music-player{grid-column:1/-1;margin:.25rem 0 .35rem;border-top:1px solid var(--border);padding-top:.65rem}.player-head{display:flex;align-items:center;justify-content:space-between;gap:1rem}.player-head h2{font-size:1.2rem;margin:0}.music-player iframe{width:100%;max-width:520px;height:42px;border:0;display:block;margin:.65rem 0}.music-player .listener-note{margin:.35rem 0}.listening-elsewhere{margin:2rem 0 0;text-align:center;font:.82rem/1.5 var(--font-mono);color:var(--forest)}.section-listen button:focus-visible{outline:2px solid var(--ember);outline-offset:3px}@media(max-width:550px){.track-list li{grid-template-columns:1fr;gap:.2rem}.track-actions{justify-content:flex-start;gap:0 .9rem}.track-list h2{font-size:1.15rem}.track-list p{font-size:.76rem}.section-listen .page{padding-inline:1.15rem}}
+.section-listen .page{--page-measure:41rem}.section-listen .listening-intro{margin:.1rem 0 .35rem;font-size:1.2rem;text-align:center}.listener-note{font:.78rem/1.65 var(--font-mono);color:var(--ink-faint)}.section-listen main>.listener-note{text-align:center;max-width:54ch;margin:0 auto 1.5rem}.track-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--border)}.track-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.7rem 1rem;padding:.9rem 0;border-bottom:1px solid var(--border)}.track-list h2{font:400 1.2rem/1.35 var(--font-display);margin:0 0 .25rem;letter-spacing:0}.track-list p{font:400 .77rem/1.6 var(--font-mono);color:var(--ink-soft);margin:0;overflow-wrap:anywhere}.album{color:var(--ink-faint)}.track-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:0 .75rem}.track-actions a,.track-actions button,.player-head button{display:inline-flex;justify-content:center;align-items:center;min-height:44px;font:400 .77rem/1.4 var(--font-mono);padding:.25rem .3rem;color:var(--forest);text-decoration:underline;text-underline-offset:3px}.track-actions button,.player-head button{border:0;background:none;color:var(--ink-faint);cursor:pointer}.track-actions button:hover,.player-head button:hover{color:var(--ember)}.music-player{grid-column:1/-1;margin:.25rem 0 .35rem;border-top:1px solid var(--border);padding-top:.65rem}.player-head{display:flex;align-items:center;justify-content:space-between;gap:1rem}.player-head h2{font-size:1.2rem;margin:0}.music-player iframe{width:100%;max-width:520px;height:42px;border:0;display:block;margin:.65rem 0}.music-player .listener-note{margin:.35rem 0}.section-listen button:focus-visible{outline:2px solid var(--ember);outline-offset:3px}@media(max-width:550px){.track-list li{grid-template-columns:1fr;gap:.2rem}.track-actions{justify-content:flex-start;gap:0 .9rem}.track-list h2{font-size:1.15rem}.track-list p{font-size:.76rem}.section-listen .page{padding-inline:1.15rem}}
 
 /* The masthead mark is an independent, keyboard-accessible little interaction. */
 .wordmark > span > a {
@@ -661,3 +648,27 @@ a { transition: color .4s var(--ease-calm), text-decoration-color .4s var(--ease
 /* Review fixes: no colour fades for visitors who prefer reduced motion. */
 @media (prefers-reduced-motion: reduce) { a { transition: none; } }
 .track-list h3{font:400 1.2rem/1.35 var(--font-display);margin:0 0 .25rem;letter-spacing:0;color:var(--ink)}.section-listen .shelf-heading{font:400 1.45rem/1.3 var(--font-display);text-align:center;margin:2.5rem 0 .25rem}.section-listen .shelf-note{text-align:center;margin:0 0 1rem}@media(max-width:550px){.track-list h3{font-size:1.15rem}}
+
+/* ---- Night paper ----
+   Inner pages follow the visitor's light or dark setting. The night palette comes
+   from the homepage's dark scene: forest-black ground, cream ink, candle-gold
+   accents. Photographs and project cards keep their own colours. */
+@media (prefers-color-scheme: dark) {
+  html { color-scheme: dark; }
+  body:not(.home-page) {
+    --paper: #212922;
+    --ink: #ece4cf;
+    --ink-soft: #d2c9b2;
+    --ink-faint: #aaa38f;
+    --gold: #e2b571;
+    --ember: #e9a27d;
+    --moss: #a9bfa1;
+    --forest: #bdd1b4;
+    --border: #3d473f;
+    --print-mat: #2e372f;
+    --rule: 1px solid var(--border);
+  }
+  /* The asterisk is a drawn file in warm ink; lift it to candle-gold at night. */
+  body:not(.home-page) .wordmark .gammadion { filter: brightness(2.05); }
+  body.section-quotes .quote-section { background: #2a332c; }
+}

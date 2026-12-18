@@ -1,6 +1,6 @@
 # Copilot instructions: chamomile.studio
 
-Roman Sokół's personal website: photography, journal, library, vocation, projects and small browser-only tools. Read `README.md` first.
+Roman Sokół's personal website: photography, journal, library, vocation, projects and small browser-only tools. Read `README.md` and `DESIGN.md` first.
 
 ## Structure
 - Pages are the top-level `.html` files; journal entries in `blog/`; concept pages in `projects/<name>/index.html` (self-contained, placeholder names only).

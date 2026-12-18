@@ -666,40 +666,31 @@
   .essay-book .edition-chapter { margin-bottom:3rem; }
 }
 
-/* ==== Photographs at the top of section pages (About, Journal, Library, Gallery...) (was section-photographs.css) ==== */
-/* Keep the section title on the site's centerline and the photo off to one side. */
+/* ==== Photographs at the top of section pages (About, Journal, Library...) ==== */
+/* A small, sharp print tipped in beside the title, the way a photograph sits in a
+   book or on a contact sheet. The title stays on the centerline; the print sits to
+   its right. The photograph is shown whole, never faded or feathered. */
 .layout-shell .section-heading {
-  position: relative;
-  isolation: isolate;
   display: grid;
-  place-items: center;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  column-gap: clamp(1rem, 3vw, 1.75rem);
   width: min(100%, 44rem);
-  min-block-size: clamp(7rem, 17vw, 10rem);
   margin-inline: auto;
   padding: var(--space-medium) .5rem;
 }
 
-.section-heading::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 0 auto;
-  z-index: -1;
-  inline-size: var(--photo-width, min(65%, 26rem));
-  pointer-events: none;
-  background: var(--section-photo) var(--photo-focus, center) / cover no-repeat;
-  opacity: var(--photo-opacity, .68);
-  mask-image: linear-gradient(90deg, transparent, #000 62%, #000 91%, transparent),
-    linear-gradient(180deg, transparent, #000 24%, #000 65%, transparent);
-  mask-composite: intersect;
-}
+.section-heading::before { content: ""; }
 
 .section-heading::after {
   content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0;
+  justify-self: start;
+  inline-size: var(--print-width, clamp(4.75rem, 9vw, 6.25rem));
+  aspect-ratio: 4 / 5;
+  background: var(--section-photo) var(--photo-focus, center) / cover no-repeat;
+  border: .3rem solid var(--print-mat, #f8f6ef);
+  box-shadow: 0 0 0 1px var(--border);
   pointer-events: none;
-  background: radial-gradient(ellipse 33% 50% at center, var(--paper) 18%, transparent 100%);
 }
 
 .gallery-masthead-title { width: 100%; }
@@ -709,21 +700,11 @@
 .section-heading--about {
   --section-photo: url('assets/images/editorial/pexels-ron-lach-10608212.webp');
   --photo-focus: center 13%;
-  --photo-opacity: .76;
 }
-
-.section-heading--about::before { inline-size: min(68%, 22rem); }
 
 .section-heading--journal {
   --section-photo: url('assets/images/editorial/pexels-cottonbro-7117521.webp');
   --photo-focus: center 60%;
-}
-
-.section-heading--gallery {
-  --section-photo: url('assets/images/editorial/pexels-ron-lach-10608200.webp');
-  --photo-width: min(58%, 15rem);
-  --photo-focus: center 39%;
-  --photo-opacity: .76;
 }
 
 .section-heading--listening {
@@ -745,7 +726,6 @@
   /* Cottonbro studio, Pexels 7047427. Frame the faces in the portrait crop. */
   --section-photo: url('assets/images/editorial/pexels-cottonbro-7047427.webp');
   --photo-focus: center 15%;
-  --photo-opacity: .8;
 }
 
 .section-heading--studies {
@@ -753,15 +733,9 @@
   --photo-focus: center 75%;
 }
 
-.section-heading--innocentia {
-  --section-photo: url('assets/images/editorial/pexels-cottonbro-7086374.webp');
-  --photo-focus: 70% 41%;
-}
-
 .section-heading--orthodox {
   --section-photo: url('assets/images/editorial/orthodox-cross-dried-flowers.webp');
   --photo-focus: 50% 45%;
-  --photo-opacity: .7;
 }
 
 .section-heading--physical-culture {
@@ -770,11 +744,10 @@
 }
 
 @media (max-width: 32rem) {
-  .section-heading::before { inline-size: var(--photo-width, 77%); }
-  .section-heading--vocation { --photo-width: 60%; }
-  .section-heading::after {
-    background: radial-gradient(ellipse 53% 48% at center, var(--paper) 22%, transparent 100%);
-  }
+  /* On a phone the print sits above the title instead. */
+  .layout-shell .section-heading { grid-template-columns: auto; justify-content: center; row-gap: .75rem; }
+  .section-heading::before { display: none; }
+  .section-heading::after { grid-row: 1; justify-self: center; --print-width: 4.5rem; }
 }
 
 /* A concise exhibition followed by expandable sequences on the main gallery only. */
@@ -927,3 +900,14 @@
 .gallery-viewer figcaption { font:.8rem/1.5 var(--font-mono,monospace); text-align:center; margin:.75rem 0; overflow-wrap:anywhere; }
 .gallery-viewer-status { font:.75rem/1.5 var(--font-mono,monospace); margin:0; }
 .gallery-viewer-controls { display:flex; gap:.5rem; }
+
+@media (prefers-color-scheme: dark) {
+  body:not(.home-page) .sheet-image { background: #2a332c; }
+  /* The essay book's printed inks, lightened for night paper. */
+  body.essay-book,
+  body.essay-book .photo-edition {
+    --book-jade: #8cc3b6;
+    --book-vermilion: #e8939a;
+    --book-blue: #9db9d4;
+  }
+}
