@@ -743,7 +743,7 @@
 
 .section-heading--physical-culture {
   --section-photo: url('assets/images/editorial/pexels-ron-lach-10608198.webp');
-  --photo-focus: 62% 30%; /* girl jumping on the bed: movement, not rest */
+  --photo-focus: 62% 30%; /* Keep: movement as play (climbing, swimming, hiking, biking, judo), not lifting for its own sake. */
 }
 
 @media (max-width: 32rem) {
