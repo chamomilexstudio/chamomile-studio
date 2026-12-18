@@ -681,6 +681,8 @@
 }
 
 .section-heading::before { content: ""; }
+/* Pages without a section photograph show the title alone. */
+.section-heading:not([class*="section-heading--"])::after { display: none; }
 
 .section-heading::after {
   content: "";
@@ -744,6 +746,12 @@
 .section-heading--physical-culture {
   --section-photo: url('assets/images/editorial/pexels-ron-lach-10608198.webp');
   --photo-focus: 62% 30%; /* Keep: movement as play (climbing, swimming, hiking, biking, judo), not lifting for its own sake. */
+}
+
+.section-heading--floor-living {
+  /* My own photograph: Shamma sandals on a wooden floor, Seattle, June 2026. */
+  --section-photo: url('assets/images/editorial/floor-living-sandals.webp');
+  --photo-focus: 50% 50%;
 }
 
 @media (max-width: 32rem) {
