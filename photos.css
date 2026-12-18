@@ -708,8 +708,9 @@
 }
 
 .section-heading--listening {
-  --section-photo: url('assets/images/editorial/pexels-ron-lach-10608225.webp');
-  --photo-focus: center 23%;
+  /* Ron Lach, Summer Story: lying back by the window, the way people listen. */
+  --section-photo: url('assets/images/editorial/pexels-ron-lach-10607990.webp');
+  --photo-focus: 55% 62%;
 }
 
 .section-heading--projects {
@@ -729,13 +730,15 @@
 }
 
 .section-heading--studies {
-  --section-photo: url('assets/images/editorial/pexels-ron-lach-10608208.webp');
-  --photo-focus: center 75%;
+  /* cottonbro studio, Grandparents: learning from an elder. */
+  --section-photo: url('assets/images/editorial/pexels-cottonbro-7047435.webp');
+  --photo-focus: 72% 15%;
 }
 
 .section-heading--orthodox {
-  --section-photo: url('assets/images/editorial/orthodox-cross-dried-flowers.webp');
-  --photo-focus: 50% 45%;
+  /* Ron Lach: before the iconostasis, frontal and symmetric. */
+  --section-photo: url('assets/images/editorial/pexels-ron-lach-10618225.webp');
+  --photo-focus: 50% 50%;
 }
 
 .section-heading--physical-culture {
