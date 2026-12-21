@@ -11,7 +11,7 @@
   button.addEventListener('click', () => {
     readyCurtain();
     const sunny = document.body.classList.toggle('sunny-side');
-    const mark = button.querySelector('.gammadion');
+    const mark = button.querySelector('.asterisk');
     if (mark && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       mark.getAnimations().forEach(animation => animation.cancel());
       mark.animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(360deg)' }],
@@ -28,7 +28,7 @@
   if (today.getMonth() === 0 && today.getDate() >= 6 && today.getDate() <= 19) {
     const greeting = document.querySelector('.home-koliada-greeting');
     const line = document.querySelector('.home-welcome');
-    const star = document.querySelector('.gammadion path');
+    const star = document.querySelector('.asterisk path');
     if (greeting && line) line.replaceChildren(greeting.content.cloneNode(true));
     if (star) star.setAttribute('d', 'M16 5.5V26.5M5.5 16H26.5M8.6 8.6 23.4 23.4M23.4 8.6 8.6 23.4');
   }

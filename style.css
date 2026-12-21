@@ -163,7 +163,7 @@ img {
 
 a.wordmark:hover { color: var(--ember); }
 
-.gammadion {
+.asterisk {
   width: 0.9em;
   height: 0.9em;
 }
@@ -440,7 +440,7 @@ h3 { font-size: 1.15rem; }
 .page h1 { margin-bottom: 2.1rem; }
 .site-header { margin-bottom: 2.4rem; }
 .wordmark { font-size: 1.2rem; letter-spacing: .01em; }
-.gammadion {
+.asterisk {
   width: .93em;
   height: .93em;
   padding: 0;
@@ -591,7 +591,7 @@ footer nav a:hover {text-decoration:underline;text-underline-offset:4px}
   outline: 2px solid var(--ember);
   outline-offset: 2px;
 }
-.wordmark .mark-spin .gammadion { display: block; }
+.wordmark .mark-spin .asterisk { display: block; }
 
 /* ---- Quiet refinements, December 9 ----
    Slower, gentler page changes; careful typesetting; Cyrillic in headings.
@@ -669,6 +669,6 @@ a { transition: color .4s var(--ease-calm), text-decoration-color .4s var(--ease
     --rule: 1px solid var(--border);
   }
   /* The asterisk is a drawn file in warm ink; lift it to candle-gold at night. */
-  body:not(.home-page) .wordmark .gammadion { filter: brightness(2.05); }
+  body:not(.home-page) .wordmark .asterisk { filter: brightness(2.05); }
   body.section-quotes .quote-section { background: #2a332c; }
 }

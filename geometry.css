@@ -80,7 +80,7 @@ body > .page.layout-shell {
 }
 .layout-shell .wordmark > span:first-child { text-align: end; }
 .layout-shell .wordmark > span:last-child { text-align: start; }
-.layout-shell .wordmark .gammadion {
+.layout-shell .wordmark .asterisk {
   justify-self: center;
   width: 1.125rem;
   height: 1.125rem;
@@ -388,7 +388,7 @@ body > .page.layout-shell {
    Keep the entrance geometry identical in both color modes. */
 .field-home .home-wordmark { block-size:max-content; max-width:none; width:auto; }
 .field-home .daisy-switch { writing-mode:horizontal-tb; align-self:center; justify-self:center; }
-.field-home .daisy-switch .gammadion { margin:auto; flex:none; }
+.field-home .daisy-switch .asterisk { margin:auto; flex:none; }
 .field-home .home-nav-list li { min-width:0; }
 .field-home .home-nav a { white-space:nowrap; }
 /* The greeting follows the same vertical axis, with modular spacing. */

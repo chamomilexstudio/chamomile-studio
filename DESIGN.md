@@ -69,6 +69,24 @@ One 8px scale in `geometry.css`: `--space-small` 8px, `--space-medium` 16px, `--
 5. Every link and button works with a keyboard, text passes contrast in both day and night, and video never plays by itself.
 6. Friends' businesses stay concepts with placeholder names until they agree. Nothing from `Personal/`.
 
+## Ornament: say which kind it is
+
+Every border, sign or pattern we use should be one of the first three kinds. Decide which before using it, and describe it that way.
+
+| Kind | What it is | What it needs | How to describe it |
+|---|---|---|---|
+| Documented traditional motif | Copied faithfully from a real object | Object, place, approximate date, where it is held or who made it, a link or citation, and permission to use it | "Border from a woven rushnyk, Middle Polissia, late 19th century, [museum and number]" |
+| Historically informed interpretation | My own drawing, based on sources I studied | The sources, and what I changed | "Drawn by me after [source]; colours and spacing are mine" |
+| Original contemporary ornament | Work we actually made ourselves | We know who made it and how; no historical claim | "Original ornament, drawn by [name], [year]" |
+| Unattributed | We can't verify where it came from | Avoid it; if it stays, say plainly that the origin is unknown | "Unattributed decorative border" |
+
+- Not knowing the source doesn't make something original. If we can't verify the origin, call it unattributed or don't use it. Never call it traditional, folk, Polissian or Ukrainian.
+- If AI drew it, say so.
+- Don't state what a motif means unless a source says so. Say whose reading it is.
+- Look up a sign's other meanings before using it.
+- Keep the source beside the file: a comment in the SVG or CSS, or a line in the README.
+- Studying an object is not permission to reproduce it. Check the museum's terms or ask the maker.
+
 ## Before publishing
 
 1. Preview: `python3 scripts/serve-preview.py`, then http://localhost:8000/ in light and dark.

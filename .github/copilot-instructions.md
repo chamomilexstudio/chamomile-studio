@@ -19,7 +19,7 @@ Roman Sokół's personal website: photography, journal, library, vocation, proje
     TZ=America/Los_Angeles node scripts/test-study.js
 
 ## Keep
-- The homepage, its party-scene easter egg, the gammadion mark, fonts (EB Garamond, Shippori Mincho, IBM Plex Mono) and palette: paper `#f0ede4`, ink `#252a25`, forest `#304e3e`, ember `#75392b`, border `#c9cbbd`.
+- The homepage, its party-scene easter egg, the asterisk mark, fonts (EB Garamond, Shippori Mincho, IBM Plex Mono) and palette: paper `#f0ede4`, ink `#252a25`, forest `#304e3e`, ember `#75392b`, border `#c9cbbd`.
 - Friends' and family businesses appear only as concepts under placeholder names until they agree.
 
 ## How Roman works (applies to every repository)

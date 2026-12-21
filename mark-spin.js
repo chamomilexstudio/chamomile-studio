@@ -2,7 +2,7 @@
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   // Interior marks go home; keep the homepage's own scene switch intact.
   document.querySelectorAll('button.mark-spin').forEach(button => {
-    const mark = button.querySelector('.gammadion');
+    const mark = button.querySelector('.asterisk');
     const home = button.closest('.wordmark')?.querySelector('span a[href]');
     if (!mark || !home) return;
     const link = document.createElement('a');
@@ -21,7 +21,7 @@
     const internal = from && new URL(from).origin === location.origin &&
       new URL(from).pathname !== location.pathname;
     if (!internal && !event.persisted) return;
-    document.querySelectorAll('.wordmark .gammadion').forEach(mark => {
+    document.querySelectorAll('.wordmark .asterisk').forEach(mark => {
       if (typeof mark.animate !== 'function') return;
       mark.getAnimations().forEach(animation => animation.cancel());
       mark.animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(360deg)' }],

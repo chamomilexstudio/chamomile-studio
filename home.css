@@ -61,12 +61,12 @@
   border:0;background:none;cursor:pointer;width:44px;height:44px;padding:0;
   border-radius:50%;color:var(--home-accent);
 }
-.field-home .daisy-switch .gammadion {
+.field-home .daisy-switch .asterisk {
   display:block;width:24px;height:24px;padding:0;
   background:none;border-radius:0;object-fit:contain;
   transition:opacity .2s;
 }
-.daisy-switch:hover .gammadion {opacity:.85}
+.daisy-switch:hover .asterisk {opacity:.85}
 /* One invariant asterisk: its stroke inherits the active theme accent. */
 .field-home .home-photo {
   width:clamp(3.6rem,7.7vw,5.75rem);height:clamp(18.5rem,55svh,29rem);
