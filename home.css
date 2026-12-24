@@ -133,3 +133,18 @@
 /* Keyboard navigation must remain visible in either entrance theme. */
 .field-home .skip { color:var(--home-bg); background:var(--home-text); }
 .field-home .skip:focus { z-index:10; }
+
+/* Optional accompaniment: a link, never an embedded player or autoplay. */
+.field-home .home-listening {
+  margin:var(--space-small) auto 0;
+  color:var(--home-text);
+  font:400 .75rem/1.5 var(--font-mono);
+}
+.field-home .home-listening a {
+  display:inline-block;
+  min-block-size:44px;
+  padding-block:var(--space-small);
+  color:var(--home-text);
+  text-underline-offset:3px;
+}
+.field-home .home-listening a:hover {color:var(--home-accent);}
