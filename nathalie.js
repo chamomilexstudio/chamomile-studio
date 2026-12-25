@@ -1,5 +1,5 @@
 /* Typing “nathalie” opens the Notebook dance once per visit. Sound is optional.
-   Selecting the dancer swaps between the cutout and the original video. */
+   Selecting anywhere, or Escape, returns to the writing. */
 (() => {
   const template = document.getElementById('nathalie');
   if (!template) return;
@@ -57,10 +57,7 @@
     const dancer = scene.querySelector('.nathalie-dancer');
     const audio = scene.querySelector('audio');
     const status = scene.querySelector('.nathalie-status');
-    const original = scene.querySelector('.nathalie-original');
-    const swap = scene.querySelector('.nathalie-swap');
     const sound = scene.querySelector('.nathalie-sound');
-    swap.disabled = true;
     sound.disabled = true;
     const sheets = sheetsOf(scene);
     let active = true;
@@ -91,7 +88,6 @@
       active = false;
       cancelAnimationFrame(nextFrame);
       audio.pause();
-      original.pause();
       document.removeEventListener('keydown', onKey, true);
       scene.classList.add('is-leaving');
       setTimeout(() => {
@@ -122,9 +118,7 @@
     };
 
     const setSound = () => {
-      const showingOriginal = scene.classList.contains('is-original');
-      audio.muted = !soundEnabled || showingOriginal;
-      original.muted = !soundEnabled || !showingOriginal;
+      audio.muted = !soundEnabled;
       sound.textContent = soundEnabled ? 'Mute sound' : 'Play sound';
     };
 
@@ -132,52 +126,15 @@
       event.stopPropagation();
       soundEnabled = !soundEnabled;
       setSound();
-      const showingOriginal = scene.classList.contains('is-original');
-      const media = showingOriginal ? original : audio;
-      if (!soundEnabled || !media.paused) return;
-      media.play().then(() => {
-        if (!active || showingOriginal || scene.classList.contains('is-original')) return;
+      if (!soundEnabled || !audio.paused) return;
+      audio.play().then(() => {
+        if (!active) return;
         cancelAnimationFrame(nextFrame);
         draw();
       }).catch(() => {
         soundEnabled = false;
         setSound();
         status.textContent = 'Sound could not play. You can still view the dance.';
-      });
-    });
-
-    const restoreCutout = () => {
-      scene.classList.remove('is-original');
-      swap.setAttribute('aria-pressed', 'false');
-      swap.setAttribute('aria-label', 'Show the original video');
-      original.pause();
-      setSound();
-      if (!calm.matches || soundEnabled) {
-        audio.play().then(() => {
-          if (active && !scene.classList.contains('is-original')) draw();
-        }).catch(() => {});
-      }
-    };
-
-    // Give the original video its own playback time, starting at the beginning.
-    swap.addEventListener('click', event => {
-      event.stopPropagation();
-      if (scene.classList.contains('is-original')) {
-        restoreCutout();
-        return;
-      }
-      scene.classList.add('is-original');
-      swap.setAttribute('aria-pressed', 'true');
-      swap.setAttribute('aria-label', 'Show the cutout again');
-      setSound();
-      audio.pause();
-      cancelAnimationFrame(nextFrame);
-      if (!original.getAttribute('src')) original.src = original.dataset.src;
-      else original.currentTime = 0;
-      original.play().catch(error => {
-        if (!active || error.name === 'AbortError' || !scene.classList.contains('is-original')) return;
-        restoreCutout();
-        status.textContent = 'The original video could not play.';
       });
     });
 
@@ -198,10 +155,9 @@
     Promise.all([startSoundtrack, loadFrames(sheets)]).then(() => {
       if (!active) return;
       audio.currentTime = 0;
-      swap.disabled = false;
       sound.disabled = false;
       scene.classList.add('is-playing');
-      status.textContent = 'A little dance. Play sound, select the dancer for the original video, or press Escape to return.';
+      status.textContent = 'A little dance. Play sound, or press Escape to return.';
       draw();
     }).catch(end);
   };

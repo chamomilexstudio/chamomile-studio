@@ -14,9 +14,7 @@
 .nathalie.is-leaving { opacity: 0; }
 
 /* Keep the full source frame visible at every viewport size. */
-.nathalie-dancer,
-.nathalie-original,
-.nathalie-swap {
+.nathalie-dancer {
   position: relative;
   grid-area: 1 / 1;
   width: min(100vw, 56.25vh);
@@ -36,34 +34,6 @@
           drop-shadow(0 2px 3px rgba(90,61,120,.24));
 }
 .nathalie.is-playing .nathalie-dancer { opacity: 1; }
-.nathalie-original {
-  display: none;
-  /* Leave enough room for the outline without cropping the portrait video. */
-  width: min(calc(100vw - 12px), calc((100vh - 12px) * .5625));
-  width: min(calc(100vw - 12px), calc((100dvh - 12px) * .5625));
-  height: auto;
-  aspect-ratio: 9 / 16;
-  object-fit: contain;
-  outline: 3px solid #fff;
-  box-shadow: 0 0 16px rgba(90,61,120,.3);
-}
-.nathalie.is-original .nathalie-original { display: block; }
-.nathalie.is-original .nathalie-dancer { visibility: hidden; }
-.nathalie-swap {
-  z-index: 2;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  cursor: pointer;
-}
-.nathalie.is-original .nathalie-swap {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-.nathalie-swap:focus-visible { outline: 2px solid #5A3D78; outline-offset: -4px; }
-
 /* The way back, always visible from the first glow to the last frame. */
 .nathalie-controls {
   position: absolute;
