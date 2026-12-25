@@ -10,6 +10,10 @@ cd "$(dirname "$0")"
 # Only publish what is committed and pushed, so GitHub and the live site always match.
 if [ -n "$(git status --porcelain)" ]; then echo "Commit your changes first."; exit 1; fi
 if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then echo "Run git push first."; exit 1; fi
+# Never publish a broken site: links, images, anchors, then the Notebook and Study desk tests.
+python3 scripts/check-site.py || { echo "Site check failed. Nothing was published."; exit 1; }
+node scripts/test-notebook.js >/dev/null || { echo "Notebook tests failed. Nothing was published."; exit 1; }
+TZ=America/Los_Angeles node scripts/test-study.js >/dev/null || { echo "Study tests failed. Nothing was published."; exit 1; }
 # Stream the backup to the Mac so a release needs no archive space on the VPS.
 backup_dir="$HOME/Opera/Archive/chamomile-live"
 mkdir -p "$backup_dir"
